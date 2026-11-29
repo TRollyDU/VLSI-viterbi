@@ -6,6 +6,7 @@ module pmu (
     input [2:0] pm_new_s1,
     input [2:0] pm_new_s2,
     input [2:0] pm_new_s3,
+
     output reg [2:0] pm_prev_s0,
     output reg [2:0] pm_prev_s1,
     output reg [2:0] pm_prev_s2,

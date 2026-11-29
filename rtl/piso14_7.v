@@ -3,6 +3,7 @@ module piso14_7 (
     input load,
     input shift,
     input [13:0] data_i,
+
     output wire [1:0] data_o
 );
     reg [13:0] shift_reg;
@@ -17,3 +18,4 @@ module piso14_7 (
 
     assign data_o = shift_reg[13:12];
 endmodule
+
