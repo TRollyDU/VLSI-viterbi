@@ -1,0 +1,8 @@
+metric,bins,hits,misses
+Branches,77,77,0
+Conditions,2,2,0
+Expressions,65,65,0
+FSM States,12,12,0
+FSM Transitions,28,28,0
+Statements,91,91,0
+Toggles,524,524,0

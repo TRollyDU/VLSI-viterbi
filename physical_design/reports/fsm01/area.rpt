@@ -1,0 +1,9 @@
+    Hinst Name       Module Name          Inst Count           Total Area
+----------------------------------------------------------------------
+viterbi_top                                      172             2679.491
+ u_bmu               bmu                          11              188.536
+ u_comb              decision_re                  57              775.091
+ u_ctrl              controller                   41              567.511
+ u_ou                result_bank                  16              426.586
+ u_pm                acs_pmu                      41              607.504
+ u_reset             reset_sync                    2               76.176

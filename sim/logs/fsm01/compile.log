@@ -1,0 +1,37 @@
+QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+Start time: 22:21:46 on Dec 19,2026
+vlog -sv "+define+FCOV" /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/tb/tb_top/tb_top.sv 
+-- Compiling module tb
+
+Top level modules:
+	tb
+End time: 22:21:46 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+Start time: 22:21:47 on Dec 19,2026
+vlog "+cover=bcesft" /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/acs_pmu.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/bmu.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/controller.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/decision.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/decision_re.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/iu.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/re_bank.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/reset_sync.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/result_bank.v /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/rtl/viterbi_top.v 
+-- Compiling module acs_pmu
+-- Compiling module bmu
+-- Compiling module controller
+-- Compiling module decision
+-- Compiling module decision_re
+-- Compiling module iu
+-- Compiling module re_bank
+-- Compiling module reset_sync
+-- Compiling module result_bank
+-- Compiling module viterbi_top
+
+Top level modules:
+	iu
+	viterbi_top
+End time: 22:21:47 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+Start time: 22:22:45 on Dec 19,2026
+vlog -sv /mnt/d/HDL_Verilog/viterbi/viterbi_project_v2_0_final/tb/tests/tb_blocks.sv 
+-- Compiling module tb_blocks
+
+Top level modules:
+	tb_blocks
+End time: 22:22:45 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

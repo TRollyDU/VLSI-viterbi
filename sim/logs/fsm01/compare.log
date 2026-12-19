@@ -1,0 +1,53 @@
+Reading pref.tcl
+
+# 2021.2_1
+
+# vsim -c -onfinish stop -do "run -all; quit -f" work.tb work.compare "+N=65536" 
+# Start time: 22:23:11 on Dec 19,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb(fast)
+# Loading work.viterbi_top(fast)
+# Loading work.compare(fast)
+# Loading work.controller_ce01(fast)
+# run -all
+# T3 frames=          1 n=         43
+# T3 frames=       4097 n=         43
+# T3 frames=       8193 n=         43
+# T3 frames=      12289 n=         43
+# T3 frames=      16385 n=         43
+# T3 frames=      20481 n=         43
+# T3 frames=      24577 n=         43
+# T3 frames=      28673 n=         43
+# T3 frames=      32769 n=         43
+# T3 frames=      36865 n=         43
+# T3 frames=      40961 n=         43
+# T3 frames=      45057 n=         43
+# T3 frames=      49153 n=         43
+# T3 frames=      53249 n=         43
+# T3 frames=      57345 n=         43
+# T3 frames=      61441 n=         43
+# UNIQUE input=65536 output=256
+# PASS frames=      65536 max=         43 sum=    2818048
+# ** Note: $finish    : ../../tb/tb_top/tb_top.sv(207)
+#    Time: 10304062424 ps  Iteration: 0  Instance: /tb
+# Break at ../../tb/tb_top/tb_top.sv line 207
+# Stopped at ../../tb/tb_top/tb_top.sv line 207
+#  quit -f
+# Controller cycles checked=2885160
+# End time: 22:23:16 on Dec 19,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 0

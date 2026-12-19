@@ -11,7 +11,7 @@ for a in A0;do
  test -d work || vlib work
  f=""
  
- vlog -sv +define+FCOV $f ../tb_top.sv ../ICGX1.v >compile.log
+ vlog -sv +define+FCOV $f ../tb_top.sv >compile.log
  vlog +cover=bcesft ../rtl/*.v >>compile.log
  vsim -c -coverage -voptargs=+acc -onfinish stop -do 'onerror {quit -code 2}; run -all; coverage save dut.ucdb; quit -f' work.tb +N=65536 >run.log 2>&1
  grep -E 'FCOV decode=|UNIQUE|PASS frames=' run.log
