@@ -1,0 +1,85 @@
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:47:06 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tb_top/tb_viterbi_control.v
+        release_reset();
+                      |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tb_top/tb_viterbi_control.v,136|22): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+            release_reset();
+                          |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tb_top/tb_viterbi_control.v,165|26): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+	module worklib.tb_viterbi_control:v
+		errors: 0, warnings: 2
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/acs.v
+	module worklib.acs:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/bmu.v
+	module worklib.bmu:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/butterfly.v
+	module worklib.butterfly:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/controller.v
+	module worklib.controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/piso14_7.v
+	module worklib.piso14_7:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/pmu.v
+	module worklib.pmu:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/r_sync.v
+	module worklib.r_sync:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/smu.v
+	module worklib.smu:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_viterbi_control
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.smu:v <0x0e412832>
+			streams:  15, words:  4839
+		worklib.pmu:v <0x3229db3f>
+			streams:   3, words:  1950
+		worklib.butterfly:v <0x231080c1>
+			streams:   9, words:  4710
+		worklib.bmu:v <0x380a60cd>
+			streams:   3, words:  1041
+		worklib.piso14_7:v <0x031e8f15>
+			streams:   3, words:   721
+		worklib.controller:v <0x69652f9e>
+			streams:   7, words:  3354
+		worklib.r_sync:v <0x3db6e3cf>
+			streams:   3, words:   793
+		worklib.viterbi_top:v <0x4c32219f>
+			streams:  13, words:  2659
+		worklib.tb_viterbi_control:v <0x2906ab2a>
+			streams:  12, words: 21306
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                11      10
+		Registers:              44      42
+		Scalar wires:           28       -
+		Vectored wires:         33       -
+		Always blocks:          16      15
+		Initial blocks:          3       3
+		Cont. assignments:      34      32
+		Pseudo assignments:      3       -
+		Process Clocks:         11       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_viterbi_control:v
+Loading snapshot worklib.tb_viterbi_control:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: N02 fixed e2f6 -> a7; busy pulses E1-E11, E12 restart, reset E0-E11, R1-R3 ignored, no ghost done; completed=31
+Simulation complete via $finish(1) at time 5022600 PS + 0
+/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tb_top/tb_viterbi_control.v:172         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:47:07 +07  (total: 00:00:01)

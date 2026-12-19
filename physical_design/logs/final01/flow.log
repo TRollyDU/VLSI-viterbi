@@ -1,0 +1,48 @@
+rtl/acs.v: OK
+rtl/bmu.v: OK
+rtl/butterfly.v: OK
+rtl/controller.v: OK
+rtl/piso14_7.v: OK
+rtl/pmu.v: OK
+rtl/r_sync.v: OK
+rtl/smu.v: OK
+rtl/viterbi_top.v: OK
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+PASS: N02 fixed e2f6 -> a7; busy pulses E1-E11, E12 restart, reset E0-E11, R1-R3 ignored, no ghost done; completed=31
+PASS: N01 errors=0 checked=256
+PASS: N01 errors=1 checked=4096
+PASS: N01 errors=2 checked=30720
+PASS: N01 errors=3 checked=143360
+PASS: N01 four file pairs; total=178432; E1/E11/II12
+SYNTH_DONE
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+PASS: N02 fixed e2f6 -> a7; busy pulses E1-E11, E12 restart, reset E0-E11, R1-R3 ignored, no ghost done; completed=31
+PASS: N01 errors=0 checked=256
+PASS: N01 errors=1 checked=4096
+PASS: N01 errors=2 checked=30720
+PASS: N01 errors=3 checked=143360
+PASS: N01 four file pairs; total=178432; E1/E11/II12
+PNR_DONE
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+PASS: N02 fixed e2f6 -> a7; busy pulses E1-E11, E12 restart, reset E0-E11, R1-R3 ignored, no ghost done; completed=31
+PASS: N01 errors=0 checked=256
+PASS: N01 errors=1 checked=4096
+PASS: N01 errors=2 checked=30720
+PASS: N01 errors=3 checked=143360
+PASS: N01 four file pairs; total=178432; E1/E11/II12
+POWER_DONE
+VIEWS_DONE
+ss_view slack 0.123 ns
+tt_view slack 2.242 ns
+ff_view slack 0.110 ns
+setup_ns = 0.123
+hold_ns = 0.110
+cell_um2 = 5939.824
+instances = 399
+ss_mW = 1.04146191
+tt_mW = 1.39789338
+ff_mW = 1.66188500
+die_um2 = 12443.3496
+core_um2 = 8337.4632
+FLAT_CHECKS_PASS
+EXIT=0

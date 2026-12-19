@@ -1,0 +1,206 @@
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:51:02 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tb_top/tb_viterbi_exhaustive.v
+	module worklib.tb_viterbi_exhaustive:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tests/models/clock_xor.v
+	module worklib.CLKXOR2X1:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tests/models/flat_cells.v
+	module worklib.ADDHX1:v
+		errors: 0, warnings: 0
+	module worklib.OR3X1:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX2:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X2:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tests/models/icg.v
+	module worklib.ICGX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tests/models/lib_complete.v
+	module worklib.AND2X1:v
+		errors: 0, warnings: 0
+	module worklib.AND2X2:v
+		errors: 0, warnings: 0
+	module worklib.AND3X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI211X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI221X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI222X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X1:v
+		errors: 0, warnings: 0
+	module worklib.BUFX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKAND2X2:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX4:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX8:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX1:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKMX2X2:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFX1:v
+		errors: 0, warnings: 0
+	module worklib.INVX1:v
+		errors: 0, warnings: 0
+	module worklib.INVX2:v
+		errors: 0, warnings: 0
+	module worklib.MX2X1:v
+		errors: 0, warnings: 0
+	module worklib.MX4X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR4X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI211X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI22X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X1:v
+		errors: 0, warnings: 0
+	module worklib.ANTENNA:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tests/models/top_buffers.v
+	module worklib.BUFX8:v
+		errors: 0, warnings: 0
+	module worklib.BUFX16:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X2:v
+		errors: 0, warnings: 0
+	module worklib.BUFX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/physical_design/outputs/final01/routed.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_viterbi_exhaustive
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.DFFRX1:v <0x044b48e5>
+			streams:   3, words:   578
+		worklib.NOR3X1:v <0x16e35547>
+			streams:   0, words:     0
+		worklib.CLKINVX4:v <0x2fdb0c9b>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x63499280>
+			streams:   0, words:     0
+		worklib.OR3X1:v <0x2220d8da>
+			streams:   0, words:     0
+		worklib.OAI211X1:v <0x29b92dac>
+			streams:   0, words:     0
+		worklib.AOI21X2:v <0x1ea6f24d>
+			streams:   0, words:     0
+		worklib.NAND3X1:v <0x0f1fb543>
+			streams:   0, words:     0
+		worklib.INVX2:v <0x288ea61e>
+			streams:   0, words:     0
+		worklib.NOR3X2:v <0x4f772593>
+			streams:   0, words:     0
+		worklib.AND3X2:v <0x0681c1fc>
+			streams:   0, words:     0
+		worklib.NOR2X2:v <0x2b9aadc8>
+			streams:   0, words:     0
+		worklib.OR2X1:v <0x410584b9>
+			streams:   0, words:     0
+		worklib.AOI222X1:v <0x048673a8>
+			streams:   2, words:   951
+		worklib.MX2X1:v <0x6fc66a69>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x69f44cfa>
+			streams:   0, words:     0
+		worklib.AND2X1:v <0x1d56fb5b>
+			streams:   0, words:     0
+		worklib.NAND2X1:v <0x0b1b8875>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x03711c79>
+			streams:   0, words:     0
+		worklib.ADDHX1:v <0x179702c8>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x67705653>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x4c34336b>
+			streams:   0, words:     0
+		worklib.OAI21X1:v <0x3d6848cb>
+			streams:   0, words:     0
+		worklib.CLKAND2X2:v <0x2365f997>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x006d87c9>
+			streams:   0, words:     0
+		worklib.OAI221X1:v <0x2e10c7ca>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x77f08446>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x25551b1c>
+			streams:   0, words:     0
+		worklib.DFFX1:v <0x5dd266a8>
+			streams:   3, words:   479
+		worklib.BUFX2:v <0x7442fa8c>
+			streams:   0, words:     0
+		worklib.CLKINVX2:v <0x66f4943f>
+			streams:   0, words:     0
+		worklib.CLKBUFX8:v <0x48fdc6ef>
+			streams:   0, words:     0
+		worklib.viterbi_top:v <0x0d09bcb4>
+			streams:   0, words:     0
+		worklib.tb_viterbi_exhaustive:v <0x2749c0cf>
+			streams:   6, words: 27083
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:               401      34
+		Registers:             106      27
+		Scalar wires:          569       -
+		Expanded wires:         16       1
+		Always blocks:          82       3
+		Initial blocks:          2       2
+		Cont. assignments:     119      37
+		Pseudo assignments:      1       -
+		Process Clocks:         81       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_viterbi_exhaustive:v
+Loading snapshot worklib.tb_viterbi_exhaustive:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: N01 errors=0 checked=256
+PASS: N01 errors=1 checked=4096
+PASS: N01 errors=2 checked=30720
+PASS: N01 errors=3 checked=143360
+PASS: N01 four file pairs; total=178432; E1/E11/II12
+Simulation complete via $finish(1) at time 10706012600 PS + 0
+/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_0_final/tb/tb_top/tb_viterbi_exhaustive.v:177         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:51:13 +07  (total: 00:00:11)

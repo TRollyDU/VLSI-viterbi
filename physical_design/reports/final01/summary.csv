@@ -1,0 +1,10 @@
+metric,value
+setup_ns,0.123
+hold_ns,0.110
+cell_um2,5939.824
+instances,399
+ss_mW,1.04146191
+tt_mW,1.39789338
+ff_mW,1.66188500
+die_um2,12443.3496
+core_um2,8337.4632
