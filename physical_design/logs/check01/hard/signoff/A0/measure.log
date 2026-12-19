@@ -1,5 +1,0 @@
-PASS frames=       1024 max=         43 sum=      44032
-  Total annotation coverage for all files of type VCD: 202/202 = 100%
-reports/power_ff_view.rpt:Total Power:                 0.84883099
-reports/power_ss_view.rpt:Total Power:                 0.58244164
-reports/power_tt_view.rpt:Total Power:                 0.72223788

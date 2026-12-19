@@ -30,6 +30,14 @@ set_db design_top_routing_layer met5
 set_db route_design_detail_fix_antenna true
 catch {set_db route_design_detail_end_iteration 6}
 route_design
+if {[file tail [pwd]] eq "A1"} {
+ write_def before_patch.def -routing
+ check_drc -out_file before_patch.rpt
+ exec python3 ../patch.py
+ place_inst u_ou 61.640 0.410 r0 -fixed
+ foreach n {trace[2] trace[5] trace[6]} {delete_routes -net $n}
+ read_def patch.def
+}
 source ../clock0.tcl
 foreach c {ss_dc tt_dc ff_dc} {set_timing_derate -delay_corner $c -early 0.95; set_timing_derate -delay_corner $c -late 1.05}
 set_db delaycal_enable_si true

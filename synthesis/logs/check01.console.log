@@ -12,17 +12,20 @@ SYNTH_OK
 SYNTH_OK
 SYNTH_OK
 SYNTH_OK
+SYNTH_OK
 ECO acs_pmu 0934550d546e
 ECO re_bank fce1bbd19058
 ECO decision 97a793dad1db
 ECO bmu 5447dd9c53e5
 ECO result_bank 710cbd6a3ad5
+ECO iu 97a25c2a5f44
 ECO controller 15bfec8fdbe6
 ECO reset_sync f61e389af800
-WRAPPER hard/A0 5
+WRAPPER hard/A1 6
 blocks/aspd1 19 instances
 blocks/aspd5 10 instances
+blocks/aspi5 41 instances
 blocks/aspl2 26 instances
 blocks/aspn3 11 instances
 blocks/aspx0 39 instances
-hard/A0 45 instances
+hard/A1 45 instances

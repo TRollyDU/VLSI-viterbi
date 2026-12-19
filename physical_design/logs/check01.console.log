@@ -1,21 +1,24 @@
 + bash blocks.sh
-BLOCK_OK aspd5
 BLOCK_OK aspn3
+BLOCK_OK aspd5
+BLOCK_OK aspi5
 BLOCK_OK aspd1
-BLOCK_OK aspx0
 BLOCK_OK aspl2
+BLOCK_OK aspx0
 aspx0/cut.lef 0
 aspd1/cut.lef 0
 aspl2/cut.lef 0
 aspn3/cut.lef 0
 aspd5/cut.lef 0
+aspi5/cut.lef 0
 aspx0 19
 aspd1 16
 aspl2 17
 aspn3 24
 aspd5 12
+aspi5 38
 ABSTRACT_OK
-+ bash top.sh A0
++ bash top.sh A1
 PASS frames=      65536 max=         43 sum=    2818048
 GENUS_LINK_OK
 PASS frames=      65536 max=         43 sum=    2818048
@@ -29,9 +32,9 @@ PASS frames=      65536 max=         43 sum=    2818048
 PASS frames=      65536 max=         43 sum=    2818048
 PASS frames=      65536 max=         43 sum=    2818048
 PASS frames=      65536 max=         43 sum=    2818048
-FINISHED A0
+FINISHED A1
 + python3 audit.py
-A0 LEF setup/hold ps [192, 112] DRC 0 SDF 3 x 65536 PASS IO 16L 8R
-A0 cell 2580.462 die 59.34 46.97
-A0 ECO setup/hold ps [314, 23] DRC 0 SDF 3 x 65536 PASS IO 16L 8R
+A1 LEF setup/hold ps [93, 50] DRC 0 SDF 3 x 65536 PASS IO 16L 8R
+A1 cell 3462.199 die 80.04 46.97
+A1 ECO setup/hold ps [121, 32] DRC 0 SDF 3 x 65536 PASS IO 16L 8R
 ALL_CHECKS_PASS

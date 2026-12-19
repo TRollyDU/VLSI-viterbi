@@ -1,11 +1,11 @@
 VERIFY_CONNECTIVITY use new engine.
 
 ******** Start: VERIFY CONNECTIVITY ********
-Start Time: Thu Dec 17 23:38:10 2026
+Start Time: Thu Dec 17 23:38:29 2026
 
 Design Name: viterbi_top
 Database Units: 1000
-Design Boundary: (0.0000, 0.0000) (59.3400, 46.9700)
+Design Boundary: (0.0000, 0.0000) (80.0400, 46.9700)
 Error Limit = 1000; Warning Limit = 50
 Check specified nets
 Use 3 pthreads
@@ -14,7 +14,7 @@ Begin Summary
   Found no problems or warnings.
 End Summary
 
-End Time: Thu Dec 17 23:38:10 2026
+End Time: Thu Dec 17 23:38:29 2026
 Time Elapsed: 0:00:00.0
 
 ******** End: VERIFY CONNECTIVITY ********

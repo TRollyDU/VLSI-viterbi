@@ -1,4 +1,4 @@
-# Nhóm 12 · A0 · v2_0 · 280 MHz
+# Nhóm 12 · A1 · v2_1 · 280 MHz
 Mở [docs/start.html](docs/start.html) để chọn cách chạy. [Hướng dẫn từng lệnh](docs/index.html) dùng thư mục thực hành độc lập, log của phiên tự gõ nằm tại thư mục mở tool. Gói thực hành độc lập nằm trong docs. Đặt PDK bằng đường dẫn tuyệt đối đến gốc phiên bản trên server.
 
 ## Chạy trên Linux từ thư mục gốc

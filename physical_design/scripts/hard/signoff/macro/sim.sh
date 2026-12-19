@@ -6,7 +6,7 @@ suffix=${3:-}
 cd "$variant"
 python3 ../make.py
 f=""
-
+if [[ $variant = *1 ]]; then f=+define+CHECK_FRAME; fi
 for c in FF TT SS; do
     case "$c" in
     FF) sel=MINIMUM;;

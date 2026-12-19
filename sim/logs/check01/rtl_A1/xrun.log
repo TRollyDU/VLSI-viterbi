@@ -1,0 +1,164 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:16:47 +07
+xrun
+	-64bit
+	-v200x
+	+define+CHECK_FRAME
+	+define+FCOV
+	-coverage all
+	-covdut viterbi_top
+	-covtest A1
+	-covoverwrite
+	../tb_top.sv
+	../ICGX1.v
+	../rtl/acs_pmu.v
+	../rtl/bmu.v
+	../rtl/controller.v
+	../rtl/decision_re.v
+	../rtl/decision.v
+	../rtl/iu.v
+	../rtl/re_bank.v
+	../rtl/reset_sync.v
+	../rtl/result_bank.v
+	../rtl/viterbi_top.v
+	+N=65536
+
+   User defined plus("+") options:
+	+N=65536
+
+file: ../tb_top.sv
+	module worklib.tb:sv
+		errors: 0, warnings: 0
+file: ../ICGX1.v
+	module worklib.ICGX1:v
+		errors: 0, warnings: 0
+file: ../rtl/acs_pmu.v
+	module worklib.acs_pmu:v
+		errors: 0, warnings: 0
+file: ../rtl/bmu.v
+	module worklib.bmu:v
+		errors: 0, warnings: 0
+file: ../rtl/controller.v
+	module worklib.controller:v
+		errors: 0, warnings: 0
+file: ../rtl/decision_re.v
+	module worklib.decision_re:v
+		errors: 0, warnings: 0
+file: ../rtl/decision.v
+	module worklib.decision:v
+		errors: 0, warnings: 0
+file: ../rtl/iu.v
+	module worklib.iu:v
+		errors: 0, warnings: 0
+file: ../rtl/re_bank.v
+	module worklib.re_bank:v
+		errors: 0, warnings: 0
+file: ../rtl/reset_sync.v
+	module worklib.reset_sync:v
+		errors: 0, warnings: 0
+file: ../rtl/result_bank.v
+	module worklib.result_bank:v
+		errors: 0, warnings: 0
+file: ../rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb
+
+	Extracting FSMs for coverage:
+		worklib.reset_sync
+		worklib.controller
+		worklib.iu
+		worklib.bmu
+		worklib.acs_pmu
+		worklib.decision
+		worklib.ICGX1
+		worklib.re_bank
+		worklib.result_bank
+		worklib.viterbi_top
+	Total FSMs extracted = 0
+	Building instance overlay tables: .................... Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+	Generating native compiled code:
+		worklib.result_bank:v <0x62e8b8b0>
+			streams:   2, words:   745
+		worklib.ICGX1:v <0x7bf68272>
+			streams:   3, words:   805
+		worklib.re_bank:v <0x0122d159>
+			streams:   6, words:  3597
+		worklib.decision:v <0x335e8605>
+			streams:   8, words:  2773
+		worklib.acs_pmu:v <0x58424028>
+			streams:  13, words:  7156
+		worklib.bmu:v <0x6ed7f426>
+			streams:   4, words:  2875
+		worklib.iu:v <0x70310a8c>
+			streams:   2, words:   957
+		worklib.reset_sync:v <0x7288746f>
+			streams:   3, words:  1515
+		worklib.tb:sv <0x46400fea>
+			streams:  12, words: 32684
+		worklib.controller:v <0x78ed795c>
+			streams:  10, words:  6876
+		worklib.viterbi_top:v <0x0ef691d8>
+			streams:   0, words:     0
+	Building instance specific data structures.
+xmelab: *W,CGPIDF: Covergroup "per_instance" option , by default, is set as 0.
+xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                   Instances  Unique
+		Modules:                  12      12
+		Registers:                43      37
+		Scalar wires:             48       -
+		Expanded wires:           24       2
+		Vectored wires:           11       -
+		Always blocks:            13      12
+		Initial blocks:            3       3
+		Cont. assignments:        29      40
+		Pseudo assignments:        2       -
+		Assertions:                3       3
+		Covergroup Instances:      0       2
+		Process Clocks:            9       4
+		Simulation timescale:  100fs
+	Writing initial simulation snapshot: worklib.tb:sv
+Loading snapshot worklib.tb:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+T3 frames=          1 n=         43
+T3 frames=       4097 n=         43
+T3 frames=       8193 n=         43
+T3 frames=      12289 n=         43
+T3 frames=      16385 n=         43
+T3 frames=      20481 n=         43
+T3 frames=      24577 n=         43
+T3 frames=      28673 n=         43
+T3 frames=      32769 n=         43
+T3 frames=      36865 n=         43
+T3 frames=      40961 n=         43
+T3 frames=      45057 n=         43
+T3 frames=      49153 n=         43
+T3 frames=      53249 n=         43
+T3 frames=      57345 n=         43
+T3 frames=      61441 n=         43
+FCOV decode=100.000000 reset=100.000000
+UNIQUE input=65536 output=256
+PASS frames=      65536 max=         43 sum=    2818048
+Simulation complete via $finish(1) at time 10299916028600 FS + 0
+../tb_top.sv:199         $finish;
+xcelium> exit
+xmsim: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  tb.dut(viterbi_top)
+  scope    :  scope
+  testname :  A1
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_7370746b_506adb9e.ucm
+  data               :  ./cov_work/scope/A1/icc_7370746b_506adb9e.ucd
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:16:52 +07  (total: 00:00:05)

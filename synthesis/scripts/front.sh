@@ -8,9 +8,9 @@ for d in . blocks hard hard/signoff;do
 done
 for d in hard/signoff hard/signoff/macro;do cp oracle.hex "$d/";done
 cp ICGX1.v lib_complete.v hard/signoff/
-for a in A0;do
+for a in A1;do
  mkdir -p rtl_$a
- (cd rtl_$a;cp ../oracle.hex .;f=""
+ (cd rtl_$a;cp ../oracle.hex .;f="";if [[ $a == A1 ]];then f=+define+CHECK_FRAME;fi
  for n in 16 65536;do
  cov=""
  if [[ $n == 65536 ]];then cov="+define+FCOV -coverage all -covdut viterbi_top -covtest $a -covoverwrite";fi
@@ -19,13 +19,13 @@ for a in A0;do
  grep -E "^PASS frames= +$n +max= +43" run$n.log
  done)
 done
-for b in acs_pmu bmu decision re_bank result_bank controller reset_sync;do
+for b in acs_pmu bmu decision re_bank result_bank iu controller reset_sync;do
  mkdir -p "$b"
  (cd "$b"; BLOCK=$b genus -no_gui -files ../map280.tcl </dev/null >map.log 2>&1;grep '^SYNTH_OK' map.log) &
- if [[ $b == decision ]];then wait;fi
+ if [[ $b == decision || $b == iu ]];then wait;fi
 done
 wait
-for b in acs_pmu bmu decision re_bank result_bank controller reset_sync;do grep -q '^SYNTH_OK' "$b/map.log";done
+for b in acs_pmu bmu decision re_bank result_bank iu controller reset_sync;do grep -q '^SYNTH_OK' "$b/map.log";done
 python3 eco.py
 python3 sites.py
 

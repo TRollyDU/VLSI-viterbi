@@ -13,16 +13,16 @@ one(){
   echo "BLOCK_OK $1")
 }
 pids=()
-for b in aspx0 aspd1 aspl2 aspn3 aspd5;do
+for b in aspx0 aspd1 aspl2 aspn3 aspd5 aspi5;do
  one "$b" &
  pids+=("$!")
 done
 for p in "${pids[@]}";do wait "$p";done
 cd hard
-for b in aspx0 aspd1 aspl2 aspn3 aspd5;do
+for b in aspx0 aspd1 aspl2 aspn3 aspd5 aspi5;do
  mkdir -p "$b";cp "../blocks/$b/cut.lef" "$b/"
 done
 python3 abstract.py
-for b in aspx0 aspd1 aspl2 aspn3 aspd5;do test -s "$b/antenna.lef";done
+for b in aspx0 aspd1 aspl2 aspn3 aspd5 aspi5;do test -s "$b/antenna.lef";done
 echo ABSTRACT_OK
 

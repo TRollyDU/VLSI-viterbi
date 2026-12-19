@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parent
 stage,name=sys.argv[1:]
 if stage not in ('synthesis','physical_design') or not re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9_-]*',name):raise SystemExit('Invalid stage or run name')
-a='A0'
+a='A1'
 gate=a=='Gate5'
 work=root/'work'/name
 logs=root/stage/'logs'/name
