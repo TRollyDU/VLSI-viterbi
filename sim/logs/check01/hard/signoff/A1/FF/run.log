@@ -1,0 +1,493 @@
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:22:25 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: ../tb_top.sv
+	module worklib.tb:sv
+		errors: 0, warnings: 0
+file: ../timed_cells.v
+	module worklib.AND2X1:v
+		errors: 0, warnings: 0
+	module worklib.AND2X2:v
+		errors: 0, warnings: 0
+	module worklib.AND3X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI211X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI221X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI222X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X2:v
+		errors: 0, warnings: 0
+	module worklib.BUFX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKAND2X2:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX8:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX1:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX4:v
+		errors: 0, warnings: 0
+	module worklib.CLKXOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX4:v
+		errors: 0, warnings: 0
+	module worklib.DFFSX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFSX4:v
+		errors: 0, warnings: 0
+	module worklib.DLY1X1:v
+		errors: 0, warnings: 0
+	module worklib.DLY1X4:v
+		errors: 0, warnings: 0
+	module worklib.ICGX4:v
+		errors: 0, warnings: 0
+	module worklib.INVX2:v
+		errors: 0, warnings: 0
+	module worklib.MX2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X4:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI211X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI222X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI22X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X2:v
+		errors: 0, warnings: 0
+	module worklib.OR3X1:v
+		errors: 0, warnings: 0
+	module worklib.XOR2X2:v
+		errors: 0, warnings: 0
+file: ../routed.v
+	module worklib.reset_sync:v
+		errors: 0, warnings: 0
+	module worklib.controller:v
+		errors: 0, warnings: 0
+	module worklib.acs_pmu:v
+		errors: 0, warnings: 0
+	module worklib.re_bank:v
+		errors: 0, warnings: 0
+	module worklib.decision:v
+		errors: 0, warnings: 0
+	module worklib.bmu:v
+		errors: 0, warnings: 0
+	module worklib.result_bank:v
+		errors: 0, warnings: 0
+	module worklib.iu:v
+		errors: 0, warnings: 0
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: annotate.v
+	module worklib.annotate:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb
+		annotate
+	Reading SDF file from location "../postroute.sdf"
+	Writing compiled SDF file to "postroute.sdf.X".
+	Annotating SDF timing data:
+		Compiled SDF file:     postroute.sdf.X
+		Log file:              annotate.log
+		Backannotation scope:  tb.dut
+		Configuration file:    
+		MTM control:           MINIMUM
+		Scale factors:         
+		Scale type:            
+	Annotation completed successfully...
+	SDF statistics: 
+		 No. of Pathdelays = 1636    	 No. of Disabled Pathdelays = 0        Annotated = 100.00% (1636/1636) 
+		 No. of Tchecks    = 302     	 No. of Disabled Tchecks    = 0        Annotated = 100.00% (302.00/302) 
+
+				        Total(T) 	   Disabled(D) 	    Annotated(A)	  Percentage(A/(T-D))
+
+		Path Delays 	          1636	             0	              1636	                100.00
+
+		$width      	           151	             0	               151	                100.00
+
+		$recrem     	            49	             0	             49.00	                100.00
+		   $recovery	            49	             0	                49	                100.00
+		    $removal	            49	             0	                49	                100.00
+
+		$setuphold  	           102	             0	            102.00	                100.00
+		      $setup	           102	             0	               102	                100.00
+		       $hold	           102	             0	               102	                100.00
+
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.INVX2:v <0x51f7ecb5>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x6dd80b8c>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x3413083e>
+			streams:   0, words:     0
+		worklib.CLKAND2X2:v <0x625f6eb9>
+			streams:   0, words:     0
+		worklib.CLKAND2X2:v <0x44e84756>
+			streams:   0, words:     0
+		worklib.ICGX4:v <0x554e421e>
+			streams:   5, words:  1757
+		worklib.DLY1X4:v <0x52373a52>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x71d6e388>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x281de03a>
+			streams:   0, words:     0
+		worklib.AND3X2:v <0x6ca2b49f>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x18cfc706>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x30761d1a>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x1ade935e>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x019819fb>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x67b3ed5b>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x06df1ae4>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x611cecc4>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x1764c2f1>
+			streams:   0, words:     0
+		worklib.OAI21X1:v <0x5bdd50ab>
+			streams:   0, words:     0
+		worklib.AOI221X1:v <0x553f02a3>
+			streams:   0, words:     0
+		worklib.OAI221X1:v <0x06cb55b3>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x42c9b430>
+			streams:   0, words:     0
+		worklib.OR2X2:v <0x2febe331>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x06cf8306>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x5f0480b4>
+			streams:   0, words:     0
+		worklib.NAND3X1:v <0x7ad8884e>
+			streams:   0, words:     0
+		worklib.AOI22X2:v <0x52d4a2f9>
+			streams:   0, words:     0
+		worklib.AOI22X2:v <0x1f74039c>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x647e9ddf>
+			streams:   0, words:     0
+		worklib.AOI21X2:v <0x75b8fd8d>
+			streams:   0, words:     0
+		worklib.OR2X1:v <0x5e8f262b>
+			streams:   0, words:     0
+		worklib.OAI21X1:v <0x257d5e2a>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x5761ca67>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x1f3444d3>
+			streams:   5, words:  1884
+		worklib.OAI21X1:v <0x02165319>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x40d8e068>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x2bcf68e2>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x12b4b833>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x4eafc143>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x6b53b5ad>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x6b7e7a88>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x24646d15>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x4f73e59f>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x4b7fbb81>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x787f1465>
+			streams:   0, words:     0
+		worklib.OAI222X1:v <0x4b09a2d7>
+			streams:   0, words:     0
+		worklib.OAI221X1:v <0x0717716f>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x1637d98f>
+			streams:   4, words:  1720
+		worklib.AOI22X1:v <0x33695de6>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x721d8229>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x2bd6819b>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x7ec9fc83>
+			streams:   0, words:     0
+		worklib.AOI222X1:v <0x62788a0a>
+			streams:   2, words:  1031
+		worklib.AOI222X1:v <0x08b3265c>
+			streams:   2, words:  1031
+		worklib.NAND3X2:v <0x27021193>
+			streams:   0, words:     0
+		worklib.NAND3X2:v <0x7ec91221>
+			streams:   0, words:     0
+		worklib.XOR2X2:v <0x11eae62a>
+			streams:   0, words:     0
+		worklib.DFFRX4:v <0x73b03121>
+			streams:   5, words:  1884
+		worklib.DFFRX1:v <0x40513f2a>
+			streams:   4, words:  1720
+		worklib.MX2X1:v <0x12a421d1>
+			streams:   0, words:     0
+		worklib.DFFSX1:v <0x299db024>
+			streams:   5, words:  1782
+		worklib.AOI22X1:v <0x40c10911>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x01b5d6de>
+			streams:   0, words:     0
+		worklib.DFFSX1:v <0x75da1056>
+			streams:   5, words:  1782
+		worklib.DFFSX1:v <0x74503eeb>
+			streams:   5, words:  1782
+		worklib.AOI22X1:v <0x190a0aa3>
+			streams:   0, words:     0
+		worklib.CLKINVX4:v <0x71944686>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x1594829a>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x25b849c9>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x3c69bab1>
+			streams:   0, words:     0
+		worklib.OR2X2:v <0x0880ee02>
+			streams:   0, words:     0
+		worklib.NAND2X1:v <0x273eaacf>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x171d1029>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x4f0a3747>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x4ed6139b>
+			streams:   0, words:     0
+		worklib.NOR2X4:v <0x61aacf15>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x4b6f2263>
+			streams:   0, words:     0
+		worklib.NAND2X1:v <0x7ef5a97d>
+			streams:   0, words:     0
+		worklib.NOR2X4:v <0x39bde87b>
+			streams:   0, words:     0
+		worklib.NOR3X2:v <0x7bd64701>
+			streams:   0, words:     0
+		worklib.AND2X1:v <0x66be1df5>
+			streams:   0, words:     0
+		worklib.NAND2X1:v <0x7f298da1>
+			streams:   0, words:     0
+		worklib.NOR2X2:v <0x3741162f>
+			streams:   0, words:     0
+		worklib.NOR2X2:v <0x6e8a159d>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x334492c3>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x2b695f44>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x32ff8fa9>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x6b348c1b>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x35dfb500>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x6ae8a8c7>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x68613a74>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x18e21372>
+			streams:   5, words:  1884
+		worklib.OR3X1:v <0x40f50569>
+			streams:   0, words:     0
+		worklib.NAND2X1:v <0x599ea44e>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x0cbd8ca8>
+			streams:   0, words:     0
+		worklib.OAI222X1:v <0x1b910e1e>
+			streams:   0, words:     0
+		worklib.AOI222X1:v <0x3c4aef0b>
+			streams:   2, words:  1031
+		worklib.OAI21X1:v <0x24a17af6>
+			streams:   0, words:     0
+		worklib.OAI211X1:v <0x456fa34f>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x42f9ca1c>
+			streams:   5, words:  1884
+		worklib.DFFSX1:v <0x4523f908>
+			streams:   5, words:  1894
+		worklib.DFFSX4:v <0x2386ca2d>
+			streams:   5, words:  1894
+		worklib.DFFRX1:v <0x460d4636>
+			streams:   4, words:  1720
+		worklib.BUFX2:v <0x268a97d3>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x3323ab75>
+			streams:   0, words:     0
+		worklib.CLKBUFX8:v <0x70239c50>
+			streams:   0, words:     0
+		worklib.DLY1X1:v <0x2a2b52b4>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x41db1197>
+			streams:   4, words:  1720
+		worklib.DFFRX1:v <0x11e18e2e>
+			streams:   4, words:  1720
+		worklib.reset_sync:v <0x0bd52b57>
+			streams:   0, words:     0
+		worklib.annotate:v <0x6d315e15>
+			streams:   2, words:  2551
+		worklib.tb:sv <0x0632c486>
+			streams:   6, words: 26389
+		worklib.viterbi_top:v <0x52c5cc50>
+			streams:   0, words:     0
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                   202      53
+		Timing outputs:            196      27
+		Registers:                 124      32
+		Scalar wires:              589       -
+		Expanded wires:             16       1
+		Always blocks:             156      18
+		Initial blocks:              2       2
+		Cont. assignments:          25      58
+		Pseudo assignments:          2       -
+		Timing checks:             453     171
+		Interconnect:              544      98
+		Delayed tcheck signals:    151     111
+		Assertions:                  3       3
+		Process Clocks:             49      43
+		Simulation timescale:    100fs
+	Writing initial simulation snapshot: worklib.tb:sv
+Loading snapshot worklib.tb:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+SDF_REQUEST FF MINIMUM
+RESET 1.0000 rstn=0 frame=xxxx done=x out=xx
+RESET 1.2406 rstn=0 frame=Xxxx done=x out=xx
+RESET 1.2421 rstn=0 frame=Xxxx done=x out=xx
+RESET 1.2752 rstn=0 frame=Xxxx done=0 out=xx
+RESET 1.2817 rstn=0 frame=Xxxx done=0 out=xX
+RESET 1.2830 rstn=0 frame=Xxxx done=0 out=xX
+RESET 1.2857 rstn=0 frame=Xxxx done=0 out=xX
+RESET 1.2865 rstn=0 frame=Xxxx done=0 out=XX
+RESET 1.2869 rstn=0 frame=Xxxx done=0 out=X0
+RESET 1.2873 rstn=0 frame=Xxxx done=0 out=X0
+RESET 1.2909 rstn=0 frame=Xxxx done=0 out=X0
+RESET 1.2927 rstn=0 frame=Xxxx done=0 out=00
+RESET 1.3095 rstn=0 frame=XXxx done=0 out=00
+RESET 1.3101 rstn=0 frame=XXxX done=0 out=00
+RESET 1.3113 rstn=0 frame=XXxX done=0 out=00
+RESET 1.3115 rstn=0 frame=XXXX done=0 out=00
+RESET 1.3121 rstn=0 frame=XXXX done=0 out=00
+RESET 1.3151 rstn=0 frame=XXXX done=0 out=00
+RESET 1.3155 rstn=0 frame=XXXX done=0 out=00
+RESET 1.3169 rstn=0 frame=XXXX done=0 out=00
+RESET 1.3182 rstn=0 frame=XXXX done=0 out=00
+RESET 1.3192 rstn=0 frame=XX0X done=0 out=00
+RESET 1.3222 rstn=0 frame=X00X done=0 out=00
+RESET 1.3230 rstn=0 frame=X000 done=0 out=00
+RESET 1.3255 rstn=0 frame=0000 done=0 out=00
+RESET 208.1412 rstn=0 frame=5c36 done=0 out=00
+RESET 208.3818 rstn=0 frame=1c36 done=0 out=00
+RESET 208.4518 rstn=0 frame=1c34 done=0 out=00
+RESET 208.4530 rstn=0 frame=1434 done=0 out=00
+RESET 208.4531 rstn=0 frame=1424 done=0 out=00
+RESET 208.4572 rstn=0 frame=1420 done=0 out=00
+RESET 208.4608 rstn=0 frame=1400 done=0 out=00
+RESET 208.4639 rstn=0 frame=1000 done=0 out=00
+RESET 208.4672 rstn=0 frame=0000 done=0 out=00
+RESET 461.7106 rstn=0 frame=5c36 done=0 out=00
+RESET 461.9512 rstn=0 frame=1c36 done=0 out=00
+RESET 462.0212 rstn=0 frame=1c34 done=0 out=00
+RESET 462.0224 rstn=0 frame=1434 done=0 out=00
+RESET 462.0225 rstn=0 frame=1424 done=0 out=00
+RESET 462.0266 rstn=0 frame=1420 done=0 out=00
+RESET 462.0302 rstn=0 frame=1400 done=0 out=00
+RESET 462.0333 rstn=0 frame=1000 done=0 out=00
+RESET 462.0366 rstn=0 frame=0000 done=0 out=00
+RESET 761.7082 rstn=0 frame=5c36 done=0 out=00
+RESET 761.9488 rstn=0 frame=1c36 done=0 out=00
+RESET 762.0188 rstn=0 frame=1c34 done=0 out=00
+RESET 762.0200 rstn=0 frame=1434 done=0 out=00
+RESET 762.0201 rstn=0 frame=1424 done=0 out=00
+RESET 762.0242 rstn=0 frame=1420 done=0 out=00
+RESET 762.0278 rstn=0 frame=1400 done=0 out=00
+RESET 762.0309 rstn=0 frame=1000 done=0 out=00
+RESET 762.0342 rstn=0 frame=0000 done=0 out=00
+RESET 1108.1340 rstn=0 frame=5c36 done=0 out=00
+RESET 1108.3746 rstn=0 frame=1c36 done=0 out=00
+RESET 1108.4446 rstn=0 frame=1c34 done=0 out=00
+RESET 1108.4458 rstn=0 frame=1434 done=0 out=00
+RESET 1108.4459 rstn=0 frame=1424 done=0 out=00
+RESET 1108.4500 rstn=0 frame=1420 done=0 out=00
+RESET 1108.4536 rstn=0 frame=1400 done=0 out=00
+RESET 1108.4567 rstn=0 frame=1000 done=0 out=00
+RESET 1108.4600 rstn=0 frame=0000 done=0 out=00
+T3 frames=          1 n=         43
+T3 frames=       4097 n=         43
+T3 frames=       8193 n=         43
+T3 frames=      12289 n=         43
+T3 frames=      16385 n=         43
+T3 frames=      20481 n=         43
+T3 frames=      24577 n=         43
+T3 frames=      28673 n=         43
+T3 frames=      32769 n=         43
+T3 frames=      36865 n=         43
+T3 frames=      40961 n=         43
+T3 frames=      45057 n=         43
+T3 frames=      49153 n=         43
+T3 frames=      53249 n=         43
+T3 frames=      57345 n=         43
+T3 frames=      61441 n=         43
+RESET 10299915.0286 rstn=0 frame=61c8 done=0 out=b5
+RESET 10299915.2692 rstn=0 frame=21c8 done=0 out=b5
+RESET 10299915.3116 rstn=0 frame=21c8 done=0 out=b1
+RESET 10299915.3144 rstn=0 frame=21c8 done=0 out=b0
+RESET 10299915.3151 rstn=0 frame=21c8 done=0 out=90
+RESET 10299915.3159 rstn=0 frame=21c8 done=0 out=80
+RESET 10299915.3213 rstn=0 frame=21c8 done=0 out=00
+RESET 10299915.3406 rstn=0 frame=20c8 done=0 out=00
+RESET 10299915.3411 rstn=0 frame=00c8 done=0 out=00
+RESET 10299915.3441 rstn=0 frame=0088 done=0 out=00
+RESET 10299915.3459 rstn=0 frame=0008 done=0 out=00
+RESET 10299915.3521 rstn=0 frame=0000 done=0 out=00
+UNIQUE input=65536 output=256
+PASS frames=      65536 max=         43 sum=    2818048
+Simulation complete via $finish(1) at time 10299916028600 FS + 0
+../tb_top.sv:199         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:23:42 +07  (total: 00:01:17)

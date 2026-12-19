@@ -3,14 +3,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 test -s oracle.hex || python3 oracle.py .
 base=$PWD
-for a in A0;do
+for a in A1;do
  (
  mkdir -p q_$a
  cd q_$a
  cp ../oracle.hex .
  test -d work || vlib work
  f=""
- 
+ if [[ $a == A1 ]];then f=+define+CHECK_FRAME;fi
  vlog -sv +define+FCOV $f ../tb_top.sv ../ICGX1.v >compile.log
  vlog +cover=bcesft ../rtl/*.v >>compile.log
  vsim -c -coverage -voptargs=+acc -onfinish stop -do 'onerror {quit -code 2}; run -all; coverage save dut.ucdb; quit -f' work.tb +N=65536 >run.log 2>&1

@@ -1,4 +1,4 @@
-TMPDIR is being set to /tmp/genus_temp_6185_edabk_tdung_k68_S1z2xy
+TMPDIR is being set to /tmp/genus_temp_6205_edabk_tdung_k68_winMeE
 Cadence Genus(TM) Synthesis Solution.
 Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
 Cadence and the Cadence logo are registered trademarks and Genus is a trademark
@@ -10,13 +10,13 @@ Version: 21.19-s055_1, built Wed May 29 02:33:07 PDT 2024
 Options: -no_gui -files ../map280.tcl 
 Date:    Sat Dec 19 16:16:53 2026
 Host:    edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*2physical cpus*AMD EPYC 7402 24-Core Processor 512KB) (395944776KB)
-PID:     6185
+PID:     6205
 OS:      CentOS Linux release 7.9.2009 (Core)
 
 
-[16:16:53.258546] Periodic Lic check successful
-[16:16:53.258554] Feature usage summary:
-[16:16:53.258555] Genus_Synthesis
+[16:16:53.302610] Periodic Lic check successful
+[16:16:53.302635] Feature usage summary:
+[16:16:53.302640] Genus_Synthesis
 Checking out license: Genus_Synthesis
 
 
@@ -26,7 +26,7 @@ Checking out license: Genus_Synthesis
 
 
 Loading tool scripts...
-Finished loading tool scripts (8 seconds elapsed).
+Finished loading tool scripts (9 seconds elapsed).
 
 #@ Processing -files option
 @genus 1> source ../map280.tcl
@@ -75,7 +75,7 @@ Stage: post_elab
 Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: decision, recur: true)
 Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: decision, recur: true)
-Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.001s)
 
 Stage: post_elab
 --------------------------------------------------------
@@ -138,7 +138,7 @@ stamp 'PBS_Generic-Start' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -179,7 +179,7 @@ Completed decode mux sandwich optimization (accepts: 0, rejects: 0, runtime: 0.0
 Starting decode mux optimization [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
 Completed decode mux optimization (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting chop wide muxes [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
-Completed chop wide muxes (accepts: 0, rejects: 0, runtime: 0.001s)
+Completed chop wide muxes (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting common data mux cascade opt [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
 Completed common data mux cascade opt (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting mux input consolidation [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
@@ -187,7 +187,7 @@ Completed mux input consolidation (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting constant-data mux optimization [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
 Completed constant-data mux optimization (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting chain-to-tree inequality transform [v2.0] (stage: pre_rtlopt, startdef: decision, recur: true)
-Completed chain-to-tree inequality transform (accepts: 0, rejects: 0, runtime: 0.000s)
+Completed chain-to-tree inequality transform (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting reconvergence optimization [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
 Completed reconvergence optimization (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting logic restructure optimization [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
@@ -197,7 +197,7 @@ Completed common select mux optimization (accepts: 0, rejects: 0, runtime: 0.000
 Starting identity transform [v3.0] (stage: pre_rtlopt, startdef: decision, recur: true)
 Completed identity transform (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting reduce operator chain [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
-Completed reduce operator chain (accepts: 0, rejects: 0, runtime: 0.000s)
+Completed reduce operator chain (accepts: 0, rejects: 0, runtime: 0.001s)
 Starting common data mux cascade opt [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
 Completed common data mux cascade opt (accepts: 0, rejects: 0, runtime: 0.000s)
 Starting mux input consolidation [v1.0] (stage: pre_rtlopt, startdef: decision, recur: true)
@@ -265,7 +265,7 @@ Stage: post_rtlopt
 Starting mux speculation [v1.0] (stage: post_muxopt, startdef: decision, recur: true)
 Starting speculation optimization
 Completed speculation optimization (accepts:0)
-Completed mux speculation (accepts: 0, rejects: 0, runtime: 0.003s)
+Completed mux speculation (accepts: 0, rejects: 0, runtime: 0.001s)
 
 Stage: post_muxopt
 -----------------------------------------------------
@@ -323,14 +323,14 @@ Global mapping target info
 ==========================
 Cost Group 'default' target slack: Unconstrained
 
-PBS_Generic_Opt-Post - Elapsed_Time 2, CPU_Time 0.9911480000000008
+PBS_Generic_Opt-Post - Elapsed_Time 1, CPU_Time 0.991441
 stamp 'PBS_Generic_Opt-Post' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) | 100.0(100.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) | 100.0(100.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -340,11 +340,11 @@ stamp 'PBS_Generic-Postgen HBO Optimizations' being created for table 'pbs_debug
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) | 100.0(100.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) | 100.0(100.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -355,7 +355,7 @@ Info: CPU time includes time of parent + longest thread
 ##>----------------------------------------------------------------------------------------
 ##>STEP                           Elapsed       WNS       TNS     Insts      Area    Memory
 ##>----------------------------------------------------------------------------------------
-##>G:Initial                            0         -         -        42       478       236
+##>G:Initial                            0         -         -        42       478       141
 ##>G:Setup                              0         -         -         -         -         -
 ##>G:Launch ST                          0         -         -         -         -         -
 ##>G:Design Partition                   0         -         -         -         -         -
@@ -369,10 +369,10 @@ Info: CPU time includes time of parent + longest thread
 ##>G:Timer                              0         -         -         -         -         -
 ##>G:Assembly                           0         -         -         -         -         -
 ##>G:DFT                                0         -         -         -         -         -
-##>G:Const Prop                         0         -         -        42       495       236
-##>G:Misc                               2
+##>G:Const Prop                         0         -         -        42       495       526
+##>G:Misc                               1
 ##>----------------------------------------------------------------------------------------
-##>Total Elapsed                        2
+##>Total Elapsed                        1
 ##>========================================================================================
 Info    : Done synthesizing. [SYNTH-2]
         : Done synthesizing 'decision' to generic gates.
@@ -391,31 +391,31 @@ stamp 'PBS_TechMap-Start' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) | 100.0(100.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) | 100.0(100.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
 Info: CPU time includes time of parent + longest thread
-PBS_TechMap-Premap HBO Optimizations - Elapsed_Time 0, CPU_Time 1.0
+PBS_TechMap-Premap HBO Optimizations - Elapsed_Time 1, CPU_Time 0.0
 stamp 'PBS_TechMap-Premap HBO Optimizations' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  49.8(100.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) | 100.0( 50.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  50.2(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 50.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -477,22 +477,22 @@ Operation                   Area   Slacks
        default          unconst. unconst.              N.A. 
 
 INFO: skipping constant propagation
-PBS_Techmap-Global Mapping - Elapsed_Time 0, CPU_Time -0.030937000000001547
+PBS_Techmap-Global Mapping - Elapsed_Time 0, CPU_Time -0.026346999999999454
 stamp 'PBS_Techmap-Global Mapping' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  50.6(100.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) | 101.3( 50.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  51.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 50.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -1.6(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Techmap-Global Mapping
+ 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -1.3(  0.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -507,43 +507,43 @@ stamp 'PBS_TechMap-Datapath Postmap Operations' being created for table 'pbs_deb
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  25.0( 50.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) |  50.2( 25.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  25.3(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 25.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.8(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Techmap-Global Mapping
+ 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.7(  0.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.5( 50.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Datapath Postmap Operations
+ 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.4( 50.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
 Info: CPU time includes time of parent + longest thread
-PBS_TechMap-Postmap HBO Optimizations - Elapsed_Time 0, CPU_Time -0.000140000000000029
+PBS_TechMap-Postmap HBO Optimizations - Elapsed_Time 0, CPU_Time 0.0
 stamp 'PBS_TechMap-Postmap HBO Optimizations' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  25.0( 50.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) |  50.2( 25.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  25.3(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 25.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.8(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Techmap-Global Mapping
+ 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.7(  0.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.5( 50.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Datapath Postmap Operations
+ 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.4( 50.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |  -0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap HBO Optimizations
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -556,23 +556,23 @@ stamp 'PBS_TechMap-Postmap Clock Gating' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  25.0( 50.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) |  50.2( 25.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  25.3(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 25.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.8(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Techmap-Global Mapping
+ 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.7(  0.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.5( 50.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Datapath Postmap Operations
+ 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.4( 50.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |  -0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap HBO Optimizations
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap Clock Gating
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap Clock Gating
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -632,30 +632,30 @@ Operation                   Area   Slacks      Slack    Trans      Cap   Fanout
         setup_dn         0  (        0 /        0 )  0.00
         mb_split         0  (        0 /        0 )  0.00
 
-PBS_TechMap-Postmap Cleanup - Elapsed_Time 0, CPU_Time -9.799999999948739e-5
+PBS_TechMap-Postmap Cleanup - Elapsed_Time 0, CPU_Time 0.0
 stamp 'PBS_TechMap-Postmap Cleanup' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  25.0( 50.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) |  50.2( 25.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  25.3(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 25.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.8(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Techmap-Global Mapping
+ 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.7(  0.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.5( 50.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Datapath Postmap Operations
+ 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.4( 50.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |  -0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap HBO Optimizations
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap Clock Gating
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap Clock Gating
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) | -01:59:51(00:00:00) |  -0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap Cleanup
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap Cleanup
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -665,27 +665,27 @@ stamp 'PBS_Techmap-Post_MBCI' being created for table 'pbs_debug'
 
   Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:02 (Dec19) |  236.1 MB | PBS_Generic-Start
+ 00:00:09(00:00:04) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:03 (Dec19) |  141.7 MB | PBS_Generic-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:02) |  25.0( 50.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic_Opt-Post
+ 00:00:10(00:00:05) |  00:00:01(00:00:01) |  50.2( 25.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic_Opt-Post
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Generic-Postgen HBO Optimizations
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_Generic-Postgen HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:09(00:00:06) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Start
+ 00:00:10(00:00:05) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:04 (Dec19) |  526.9 MB | PBS_TechMap-Start
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:01(00:00:00) |  25.3(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_TechMap-Premap HBO Optimizations
+ 00:00:10(00:00:06) |  00:00:00(00:00:01) |   0.0( 25.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_TechMap-Premap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.8(  0.0) |   16:17:04 (Dec19) |  236.1 MB | PBS_Techmap-Global Mapping
+ 00:00:10(00:00:06) |  00:00:00(00:00:00) |  -0.7(  0.0) |   16:17:05 (Dec19) |  526.9 MB | PBS_Techmap-Global Mapping
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.5( 50.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Datapath Postmap Operations
+ 00:00:12(00:00:08) |  00:00:02(00:00:02) |  50.4( 50.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Datapath Postmap Operations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |  -0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap HBO Optimizations
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap HBO Optimizations
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap Clock Gating
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap Clock Gating
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) | -01:59:51(00:00:00) |  -0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_TechMap-Postmap Cleanup
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_TechMap-Postmap Cleanup
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
- 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:06 (Dec19) |  236.1 MB | PBS_Techmap-Post_MBCI
+ 00:00:12(00:00:08) |  00:00:00(00:00:00) |   0.0(  0.0) |   16:17:07 (Dec19) |  526.9 MB | PBS_Techmap-Post_MBCI
 --------------------+---------------------+--------------+--------------------+-----------+----------------------
 Number of threads: 2 * 1   (id: pbs_debug, time_info v1.57)
 Info: (*N*) indicates data that was populated from previously saved time_info database
@@ -695,8 +695,8 @@ Info: CPU time includes time of parent + longest thread
 ##>----------------------------------------------------------------------------------------
 ##>STEP                           Elapsed       WNS       TNS     Insts      Area    Memory
 ##>----------------------------------------------------------------------------------------
-##>M:Initial                            0         -         -        42       495       236
-##>M:Pre Cleanup                        0         -         -        42       495       236
+##>M:Initial                            0         -         -        42       495       526
+##>M:Pre Cleanup                        0         -         -        42       495       526
 ##>M:Setup                              0         -         -         -         -         -
 ##>M:Launch ST                          0         -         -         -         -         -
 ##>M:Design Partition                   0         -         -         -         -         -
@@ -710,14 +710,14 @@ Info: CPU time includes time of parent + longest thread
 ##>M:Timer                              0         -         -         -         -         -
 ##>M:Assembly                           0         -         -         -         -         -
 ##>M:DFT                                0         -         -         -         -         -
-##>M:DP Operations                      2         -         -        26       232       236
-##>M:Const Prop                         0         -         0        26       232       236
-##>M:Cleanup                            0         -         0        26       232       236
-##>M:MBCI                               0         -         -        26       232       236
+##>M:DP Operations                      2         -         -        26       232       526
+##>M:Const Prop                         0         -         0        26       232       526
+##>M:Cleanup                            0         -         0        26       232       526
+##>M:MBCI                               0         -         -        26       232       526
 ##>M:Const Gate Removal                 0         -         -         -         -         -
-##>M:Misc                               0
+##>M:Misc                               1
 ##>----------------------------------------------------------------------------------------
-##>Total Elapsed                        2
+##>Total Elapsed                        3
 ##>========================================================================================
 Info    : Done mapping. [SYNTH-5]
         : Done mapping 'decision'.
@@ -1100,7 +1100,7 @@ Info    : Done incrementally optimizing. [SYNTH-8]
       flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
 UM:*                                                                   syn_opt
 @file(map280.tcl) 20: write_sdc > genus.sdc
-Finished SDC export (command execution time mm:ss (real) = 00:01).
+Finished SDC export (command execution time mm:ss (real) = 00:00).
 @file(map280.tcl) 21: write_hdl > genus.v
 @file(map280.tcl) 22: report_area > area.rpt
 @file(map280.tcl) 23: report_timing > timing.rpt
@@ -1109,8 +1109,8 @@ SYNTH_OK
 @file(map280.tcl) 25: exit
 
 Lic Summary:
-[16:17:07.076018] Cdslmd servers: vm-fsemi-edu02-h4l0gt0b
-[16:17:07.076027] Feature usage summary:
-[16:17:07.076027] Genus_Synthesis
+[16:17:07.392907] Cdslmd servers: vm-fsemi-edu02-h4l0gt0b
+[16:17:07.392921] Feature usage summary:
+[16:17:07.392921] Genus_Synthesis
 
 Normal exit.

@@ -2,7 +2,7 @@
 Only read RTL and current Genus results. Reject a different graph before editing."""
 from pathlib import Path as P
 import re, difflib, hashlib, json
-dirs=dict(acs_pmu='aspx0',re_bank='aspd1',decision='aspl2',bmu='aspn3',result_bank='aspd5')
+dirs=dict(acs_pmu='aspx0',re_bank='aspd1',decision='aspl2',bmu='aspn3',result_bank='aspd5',iu='aspi5')
 def body(s):
     return re.sub(r'//[^\n]*','',s).strip()+'\n'
 def digest(s):
@@ -98,7 +98,7 @@ def main():
         path.mkdir(exist_ok=True,parents=True)
         (path/'mapped.v').write_text(nets[b])
         print('ECO',b,digest(nets[b])[:12])
-    for i in [0]:
+    for i in [1]:
         p=P('hard/A'+str(i));p.mkdir(parents=True,exist_ok=True)
         allb=[b for b in dirs if b!='iu' or i]
         wrapper=nets['reset_sync']+nets['controller']+wrap(i)

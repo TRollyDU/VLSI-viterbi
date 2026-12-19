@@ -13,10 +13,10 @@ def physical(rep):
     checks={'drc_details':'No DRC violations','signal_details':'Found no problems','power_ground_details':'Found no problems','connectivity_details':'Found no problems','antenna':'Verification Complete: 0 Violations','placement_details':'No violations found'}
     return [key for key,val in checks.items() if val not in read(rep/(key+'.rpt'))]
 rows=[]; problems=[]
-for d in [P('blocks')/b for b in 'aspx0 aspd1 aspl2 aspn3 aspd5'.split()]:
+for d in P('blocks').glob('asp*'):
     for f,marker in [('drc','No DRC'),('conn','Found no'),('place','No violations'),('antenna','Complete: 0')]:
         must(marker in read(d/(f+'.rpt')),d/f)
-for a in ['A0']:
+for a in ['A1']:
     top=P('hard')/a
     p=P('hard/signoff')/a
     m=P('hard/signoff/macro')/a
@@ -35,10 +35,10 @@ for a in ['A0']:
         must('3.571' in read(r/'clocks.rpt'),r)
         df=read(d/('assembled.def' if stage=='ECO' else 'routed.def'))
         x,y=map(int,re.search(r'DIEAREA .*? \( (\d+) (\d+) \)',df).groups())
-        must((x,y)==(59340 ,46970),d)
+        must((x,y)==(59340 if a=='A0' else 80040,46970),d)
         if stage=='ECO':
             cell=re.search(r'(?m)^viterbi_top\s+\d+\s+([.\d]+)',read(r/'area.rpt'))[1]
-            must(float(cell)<=(2580.462 ),d)
+            must(float(cell)<=(2580.462 if a=='A0' else 3462.199),d)
             print(a,'cell',cell,'die',x/1000,y/1000)
         for pin,n,edge in [('input_data',16,0),('output_data',8,x)]:
             coords=re.findall(r'^- '+pin+r'\[(\d+)\] \+ NET [^;]+?\+ FIXED \( (\d+) ',df,re.M)

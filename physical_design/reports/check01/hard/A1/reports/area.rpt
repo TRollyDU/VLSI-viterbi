@@ -1,0 +1,5 @@
+    Hinst Name       Module Name          Inst Count           Total Area
+----------------------------------------------------------------------
+viterbi_top                                       51             3633.384
+ u_ctrl              controller                   38              577.033
+ u_reset             reset_sync                    2               76.176

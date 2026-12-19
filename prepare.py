@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,shutil,hashlib
 root=Path(__file__).resolve().parent
-dest=root/'work'/'A0_280'
+dest=root/'work'/'A1_280'
 if dest.exists():raise SystemExit('Existing workspace: '+str(dest)+' . Use a fresh copy to keep the previous results.')
 for name,src in json.loads((root/'files.json').read_text(encoding='utf8')).items():
     p=dest/name

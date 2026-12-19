@@ -1,16 +1,16 @@
 QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
-Start time: 23:31:00 on Dec 17,2026
-vlog -sv "+define+FCOV" ../tb_top.sv ../ICGX1.v 
+Start time: 23:31:18 on Dec 17,2026
+vlog -sv "+define+FCOV" "+define+CHECK_FRAME" ../tb_top.sv ../ICGX1.v 
 -- Compiling module tb
 -- Compiling module ICGX1
 
 Top level modules:
 	tb
 	ICGX1
-End time: 23:31:01 on Dec 17,2026, Elapsed time: 0:00:01
+End time: 23:31:18 on Dec 17,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0
 QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
-Start time: 23:31:01 on Dec 17,2026
+Start time: 23:31:18 on Dec 17,2026
 vlog "+cover=bcesft" ../rtl/acs_pmu.v ../rtl/bmu.v ../rtl/controller.v ../rtl/decision.v ../rtl/decision_re.v ../rtl/iu.v ../rtl/re_bank.v ../rtl/reset_sync.v ../rtl/result_bank.v ../rtl/viterbi_top.v 
 -- Compiling module acs_pmu
 -- Compiling module bmu
@@ -25,5 +25,5 @@ vlog "+cover=bcesft" ../rtl/acs_pmu.v ../rtl/bmu.v ../rtl/controller.v ../rtl/de
 
 Top level modules:
 	viterbi_top
-End time: 23:31:01 on Dec 17,2026, Elapsed time: 0:00:00
+End time: 23:31:18 on Dec 17,2026, Elapsed time: 0:00:00
 Errors: 0, Warnings: 0

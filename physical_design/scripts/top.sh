@@ -1,7 +1,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 a=$1
-[[ $a == A0 ]]
+[[ $a == A1 ]]
 cd hard
 s=signoff
 mkdir -p "$s/$a" "$s/macro/$a"
@@ -9,7 +9,7 @@ cp "$a"/{top.sdc,blocks.txt,synth.v} "$s/$a/"
 cp "$s/mmmc.tcl" "$s/$a/"
 cp ../tb_top.sv "$s/$a/tb_top.sv"
 f=""
-
+if [[ $a == A1 ]];then f=+define+CHECK_FRAME;fi
 cp "$s/oracle.hex" "$s/$a/"
 (cd "$s/$a"
  cp synth.v routed.v

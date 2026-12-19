@@ -1,6 +1,6 @@
 library (re_bank ){
   delay_model : table_lookup;
-  date : "Sat Dec 19 16:18:35 2026" ;
+  date : "Sat Dec 19 16:18:52 2026" ;
   revision : "1.0" ;
   library_features(report_delay_calculation); 
   bus_naming_style : "%s[%d]" ;

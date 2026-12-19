@@ -7,7 +7,7 @@ cd "$variant"
 python3 ../gate.py
 python3 ../models.py
 f=""
-
+if [[ $variant = *1 ]]; then f=+define+CHECK_FRAME; fi
 for c in FF TT SS; do
     case "$c" in
     FF) sel=MINIMUM;;

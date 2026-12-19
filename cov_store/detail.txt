@@ -246,6 +246,63 @@ Untoggled Node Count =          0
 Toggle Coverage      =     100.00% (76 of 76 bins)
 
 =================================================================================
+=== Instance: /tb/dut/g_use_iu/u_iu
+=== Design Unit: work.iu
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         3         3         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/g_use_iu/u_iu
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/iu.v
+------------------------------------IF Branch------------------------------------
+    16                                   2883609     Count coming in to IF
+    16              1                         12     
+    18              1                      65540     
+                                         2818057     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       3         3         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/g_use_iu/u_iu --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/iu.v
+    15              1                    2883609     
+    17              1                         12     
+    19              1                      65540     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         70        70         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/g_use_iu/u_iu --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         35 
+Toggled Node Count   =         35 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (70 of 70 bins)
+
+=================================================================================
 === Instance: /tb/dut/u_bmu
 === Design Unit: work.bmu
 =================================================================================
@@ -262,9 +319,9 @@ Branch Coverage for instance /tb/dut/u_bmu
     ----         ----                      -----     ------ 
   File ../rtl/bmu.v
 ------------------------------------IF Branch------------------------------------
-    28                                   2703471     Count coming in to IF
+    28                                   2703463     Count coming in to IF
     28              1                         12     
-    31              1                    2703459     
+    31              1                    2703451     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 
@@ -280,12 +337,12 @@ Statement Coverage for instance /tb/dut/u_bmu --
     Line         Item                      Count     Source 
     ----         ----                      -----     ------ 
   File ../rtl/bmu.v
-    19              1                    2949222     
-    27              1                    2703471     
+    19              1                    2949230     
+    27              1                    2703463     
     29              1                         12     
     30              1                         12     
-    32              1                    2703459     
-    33              1                    2703459     
+    32              1                    2703451     
+    33              1                    2703451     
 Toggle Coverage:
     Enabled Coverage              Bins      Hits    Misses  Coverage
     ----------------              ----      ----    ------  --------
@@ -333,40 +390,40 @@ Branch totals: 2 hits of 2 branches = 100.00%
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    37                                   3879377     Count coming in to IF
+    37                                   3879283     Count coming in to IF
     37              1                    1853997     
-    37              2                    2025380     
+    37              2                    2025286     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    38                                   3879377     Count coming in to IF
+    38                                   3879283     Count coming in to IF
     38              1                    1853997     
-    38              2                    2025380     
+    38              2                    2025286     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    51                                   6541294     Count coming in to IF
-    51              1                    2536647     
-    51              2                    4004647     
+    51                                   6541039     Count coming in to IF
+    51              1                    2536543     
+    51              2                    4004496     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    55                                   2877327     Count coming in to IF
+    55                                   2877060     Count coming in to IF
     55              1                         12     
     59              1                     458766     
-    63              1                    2418549     
+    63              1                    2418282     
 Branch totals: 3 hits of 3 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    64                                   2418549     Count coming in to IF
-    64              1                    1209343     
-    64              2                    1209206     
+    64                                   2418282     Count coming in to IF
+    64              1                    1209124     
+    64              2                    1209158     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    65                                   2418549     Count coming in to IF
-    65              1                    1209343     
-    65              2                    1209206     
+    65                                   2418282     Count coming in to IF
+    65              1                    1209124     
+    65              2                    1209158     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 
@@ -408,23 +465,23 @@ Statement Coverage for instance /tb/dut/u_pm --
     29              1                    2392147     
     31              1                         12     
     33              1                    2392135     
-    37              1                    3879379     
-    38              1                    3879379     
-    39              1                    2883685     
-    43              1                    3689065     
-    49              1                    4400507     
-    50              1                    6541296     
-    52              1                    7007751     
-    54              1                    2877327     
+    37              1                    3879285     
+    38              1                    3879285     
+    39              1                    2883677     
+    43              1                    3688857     
+    49              1                    4400351     
+    50              1                    6541041     
+    52              1                    7007559     
+    54              1                    2877060     
     56              1                         12     
     57              1                         12     
     58              1                         12     
     60              1                     458766     
     61              1                     458766     
     62              1                     458766     
-    64              1                    2418549     
-    65              1                    2418549     
-    66              1                    2418549     
+    64              1                    2418282     
+    65              1                    2418282     
+    66              1                    2418282     
 Toggle Coverage:
     Enabled Coverage              Bins      Hits    Misses  Coverage
     ----------------              ----      ----    ------  --------
@@ -460,39 +517,39 @@ Branch Coverage for instance /tb/dut/g_no_merge_re/u_dec
     ----         ----                      -----     ------ 
   File ../rtl/decision.v
 ------------------------------------IF Branch------------------------------------
-    29                                   4052992     Count coming in to IF
+    29                                   4052902     Count coming in to IF
     29              1                    1942207     
-    29              2                    2110785     
+    29              2                    2110695     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    30                                   3651297     Count coming in to IF
+    30                                   3651142     Count coming in to IF
     30              1                    1653097     
-    30              2                    1998200     
+    30              2                    1998045     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    31                                   3745057     Count coming in to IF
+    31                                   3744906     Count coming in to IF
     31              1                    1635886     
-    31              2                    2109171     
+    31              2                    2109020     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    32                                   4445308     Count coming in to IF
-    32              1                    2171016     
-    32              2                    2274292     
+    32                                   4445200     Count coming in to IF
+    32              1                    2170962     
+    32              2                    2274238     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    33                                   5860625     Count coming in to IF
-    33              1                    2760479     
-    33              2                    3100146     
+    33                                   5860512     Count coming in to IF
+    33              1                    2760478     
+    33              2                    3100034     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    37                                   2568270     Count coming in to IF
+    37                                   2568115     Count coming in to IF
     37              1                    1153622     
-    37              2                    1414648     
+    37              2                    1414493     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 
@@ -555,15 +612,15 @@ Statement Coverage for instance /tb/dut/g_no_merge_re/u_dec --
     Line         Item                      Count     Source 
     ----         ----                      -----     ------ 
   File ../rtl/decision.v
-    27              1                    3729117     
-    28              1                    3790820     
-    29              1                    4052993     
-    30              1                    3651298     
-    31              1                    3745058     
-    32              1                    4445310     
-    33              1                    5860626     
-    36              1                    2280911     
-    37              1                    2568271     
+    27              1                    3729025     
+    28              1                    3790731     
+    29              1                    4052903     
+    30              1                    3651143     
+    31              1                    3744907     
+    32              1                    4445202     
+    33              1                    5860513     
+    36              1                    2280756     
+    37              1                    2568116     
 Toggle Coverage:
     Enabled Coverage              Bins      Hits    Misses  Coverage
     ----------------              ----      ----    ------  --------
@@ -599,26 +656,26 @@ Branch Coverage for instance /tb/dut/g_no_merge_re/u_re
     ----         ----                      -----     ------ 
   File ../rtl/re_bank.v
 ------------------------------------IF Branch------------------------------------
-    28                                    653005     Count coming in to IF
+    28                                    652850     Count coming in to IF
     28              1                         12     
-    30              1                     652993     
+    30              1                     652838     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    31                                    652993     Count coming in to IF
-    31              1                     259769     
+    31                                    652838     Count coming in to IF
+    31              1                     259614     
     31              2                     393224     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    32                                    652993     Count coming in to IF
-    32              1                     259769     
+    32                                    652838     Count coming in to IF
+    32              1                     259614     
     32              2                     393224     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    33                                    652993     Count coming in to IF
-    33              1                     259769     
+    33                                    652838     Count coming in to IF
+    33              1                     259614     
     33              2                     393224     
 Branch totals: 2 hits of 2 branches = 100.00%
 
@@ -658,12 +715,12 @@ Statement Coverage for instance /tb/dut/g_no_merge_re/u_re --
     Line         Item                      Count     Source 
     ----         ----                      -----     ------ 
   File ../rtl/re_bank.v
-    27              1                     653005     
+    27              1                     652850     
     29              1                         12     
-    31              1                     652993     
-    32              1                     652993     
-    33              1                     652993     
-    34              1                     652993     
+    31              1                     652838     
+    32              1                     652838     
+    33              1                     652838     
+    34              1                     652838     
 Toggle Coverage:
     Enabled Coverage              Bins      Hits    Misses  Coverage
     ----------------              ----      ----    ------  --------

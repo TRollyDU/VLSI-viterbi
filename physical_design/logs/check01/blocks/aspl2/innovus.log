@@ -4,18 +4,18 @@ Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
 
 Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
 Options:	-stylus -no_gui -files run.tcl 
-Date:		Sat Dec 19 16:17:27 2026
+Date:		Sat Dec 19 16:17:43 2026
 Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
 OS:		CentOS Linux 7 (Core)
 
 License:
-		[16:17:27.445889] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+		[16:17:43.445873] Configured Lic search path (21.01-s002): 5280@192.168.32.10
 
 		invs	Innovus Implementation System	21.1	checkout succeeded
 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
 
 
-Create and set the environment variable TMPDIR to /tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm.
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6.
 
 Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
 
@@ -100,13 +100,13 @@ foreach v {ss_view tt_view ff_view} {
 Starting library reading in 'Multi-threaded flow' (with '2' threads)
 
 Threads Configured:2
-Reading ss timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_ss_1.62_125_nldm.lib.
+Reading ss timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/lib/sky130_ss_1.62_125_nldm.lib.
 Read 112 cells in library sky130_ss_1.62_125.
 Library reading multithread flow ended.
 Starting library reading in 'Multi-threaded flow' (with '2' threads)
 
 Threads Configured:2
-Reading ff timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_ff_1.98_0_nldm.lib.
+Reading ff timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/lib/sky130_ff_1.98_0_nldm.lib.
 Read 112 cells in library sky130_ff_1.98_0.
 Library reading multithread flow ended.
 
@@ -122,16 +122,16 @@ Type 'man IMPLF-200' for more detail.
 ##  Check design process and node:  
 ##  Both design process and tech node are not set.
 
-#% Begin Load netlist data ... (date=12/19 16:17:49, mem=701.2M)
-*** Begin netlist parsing (mem=992.1M) ***
+#% Begin Load netlist data ... (date=12/19 16:18:05, mem=699.8M)
+*** Begin netlist parsing (mem=994.1M) ***
 Created 112 new cells from 2 timing libraries.
 Reading netlist ...
 Backslashed names will retain backslash and a trailing blank character.
 Reading verilog netlist 'mapped.v'
 
-*** Memory Usage v#1 (Current mem = 992.051M, initial mem = 487.113M) ***
-*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=992.1M) ***
-#% End Load netlist data ... (date=12/19 16:17:49, total cpu=0:00:00.0, real=0:00:00.0, peak res=707.0M, current mem=707.0M)
+*** Memory Usage v#1 (Current mem = 994.051M, initial mem = 487.113M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=994.1M) ***
+#% End Load netlist data ... (date=12/19 16:18:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=705.5M, current mem=705.5M)
 Set top cell to decision.
 Hooked 224 DB cells to tlib cells.
 Starting recursive module instantiation check.
@@ -157,7 +157,7 @@ Generating auto layer map file.
 Importing multi-corner technology file(s) for preRoute extraction...
 ../pdk/qrc/qrcTechFile_RCgen
 Generating auto layer map file.
-Completed (cpu: 0:00:01.7 real: 0:00:02.0)
+Completed (cpu: 0:00:01.6 real: 0:00:02.0)
 Set Shrink Factor to 1.00000
 Summary of Active RC-Corners : 
  
@@ -218,16 +218,16 @@ Default value for post_route extraction mode's extract_rc_effort_level (extract_
 Starting library reading in 'Multi-threaded flow' (with '2' threads)
 
 Threads Configured:2
-Reading tt timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_tt_1.8_25_nldm.lib.
+Reading tt timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/lib/sky130_tt_1.8_25_nldm.lib.
 Read 112 cells in library sky130_tt_1.8_25.
 Library reading multithread flow ended.
 Reading timing constraints file 'block.sdc' ...
-Current (total cpu=0:00:24.8, real=0:00:25.0, peak res=1041.3M, current mem=1041.3M)
+Current (total cpu=0:00:24.5, real=0:00:25.0, peak res=1039.9M, current mem=1039.9M)
 **WARN: (TCLCMD-1142):	Virtual clock 'virtual' is being created with no source objects. (File block.sdc, Line 1).
 
 INFO (CTE): Reading of timing constraints file block.sdc completed, with 1 WARNING
-Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1056.9M, current mem=1056.9M)
-Current (total cpu=0:00:24.9, real=0:00:25.0, peak res=1056.9M, current mem=1056.9M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1055.5M, current mem=1055.5M)
+Current (total cpu=0:00:24.6, real=0:00:25.0, peak res=1055.5M, current mem=1055.5M)
 Total number of combinational cells: 85
 Total number of sequential cells: 24
 Total number of tristate cells: 3
@@ -267,61 +267,61 @@ Generated pitch 0.61 in met3 is different from 0.69 defined in technology file i
 #@ Begin verbose source pins.tcl (pre)
 @@file 1: edit_pin -pin {a_i[0]} -assign {1.380 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin a_i[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 2: edit_pin -pin {c_i[0]} -assign {2.760 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin c_i[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 3: edit_pin -pin {u_i[0]} -assign {3.680 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin u_i[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 4: edit_pin -pin {v_i[0]} -assign {5.060 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin v_i[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 5: edit_pin -pin {q_i} -assign {6.440 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin q_i has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 6: edit_pin -pin {parity_i} -assign {7.820 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin parity_i has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 7: edit_pin -pin {target_i[1]} -assign {8.740 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin target_i[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 8: edit_pin -pin {winner_o[0]} -assign {10.120 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin winner_o[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 9: edit_pin -pin {a_i[1]} -assign {1.380 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin a_i[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 10: edit_pin -pin {c_i[1]} -assign {2.760 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin c_i[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 11: edit_pin -pin {u_i[1]} -assign {3.680 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin u_i[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 12: edit_pin -pin {v_i[1]} -assign {5.060 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin v_i[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 13: edit_pin -pin {flip_i} -assign {6.440 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin flip_i has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 14: edit_pin -pin {target_i[0]} -assign {7.820 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin target_i[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 15: edit_pin -pin {survivor_o} -assign {8.740 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin survivor_o has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 @@file 16: edit_pin -pin {winner_o[1]} -assign {10.120 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
 **WARN: (IMPPTN-3304):	Pin winner_o[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
-editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.0M).
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1386.3M).
 #@ End verbose source pins.tcl
 
-viaInitial starts at Sat Dec 19 16:17:52 2026
-viaInitial ends at Sat Dec 19 16:17:52 2026
+viaInitial starts at Sat Dec 19 16:18:08 2026
+viaInitial ends at Sat Dec 19 16:18:08 2026
 
-Initialize fgc environment(mem: 1386.0M) ...  fail and won't use fgc to check drc(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.0M)
-Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.0M)
-Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.0M)
-Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.0M)
+Initialize fgc environment(mem: 1386.3M) ...  fail and won't use fgc to check drc(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.3M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.3M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.3M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1386.3M)
 Starting stripe generation ...
 Non-Default Mode Option Settings :
   NONE
@@ -334,8 +334,8 @@ ViaGen created 0 via, deleted 0 via to avoid violation.
 +--------+----------------+----------------+
 |  met4  |        2       |       NA       |
 +--------+----------------+----------------+
-*** Begin SPECIAL ROUTE on Sat Dec 19 16:17:52 2026 ***
-SPECIAL ROUTE ran on directory: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/blocks/aspl2
+*** Begin SPECIAL ROUTE on Sat Dec 19 16:18:08 2026 ***
+SPECIAL ROUTE ran on directory: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/work/check01/blocks/aspl2
 SPECIAL ROUTE ran on machine: edabk (Linux 3.10.0-1160.119.1.el7.x86_64 x86_64 2.80Ghz)
 
 Begin option processing ...
@@ -357,7 +357,7 @@ sroutePreserveExistingRoutes set to true
 srouteRoutePowerBarPortOnBothDir set to true
 srouteTopLayerLimit set to 4
 srouteTopTargetLayerLimit set to 4
-End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2765.00 megs.
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2766.00 megs.
 
 Reading DB technology information...
 Finished reading DB technology information.
@@ -432,13 +432,13 @@ ViaGen created 18 vias, deleted 0 via to avoid violation.
 Multithreaded Timing Analysis is initialized with 2 threads
 
 Estimated cell power/ground rail width = 0.517 um
-Begin checking placement ... (start mem=1509.8M, init mem=1654.8M)
+Begin checking placement ... (start mem=1510.1M, init mem=1655.1M)
 *info: Placed = 26             (Fixed = 26)
 *info: Unplaced = 0           
 Placement Density:0.00%(0/6)
 Placement Density (including fixed std cells):97.60%(232/238)
-Finished check_place (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1639.8M)
-*** placeDesign #1 [begin] : totSession cpu/real = 0:00:25.5/0:00:24.8 (1.0), mem = 1639.8M
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1640.1M)
+*** placeDesign #1 [begin] : totSession cpu/real = 0:00:25.2/0:00:24.5 (1.0), mem = 1640.1M
 *** Starting place_design default flow ***
 *** Start delete_buffer_trees ***
 Info: Detect buffers to remove automatically.
@@ -455,7 +455,7 @@ Set Default Net Load as 0 pF.
 Set Default Input Pin Transition as 1 ps.
 **INFO: Analyzing IO path groups for slack adjustment
 AAE_INFO: opIsDesignInPostRouteState() is 0
-AAE DB initialization (MEM=1666.19 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE DB initialization (MEM=1666.47 CPU=0:00:00.0 REAL=0:00:00.0) 
 #################################################################################
 # Design Stage: PreRoute
 # Design Name: decision
@@ -466,13 +466,13 @@ AAE DB initialization (MEM=1666.19 CPU=0:00:00.0 REAL=0:00:00.0)
 #################################################################################
 Calculate delays in BcWc mode...
 Calculate delays in BcWc mode...
-Start delay calculation (fullDC) (2 T). (MEM=1685.8)
+Start delay calculation (fullDC) (2 T). (MEM=1686.08)
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
-End delay calculation. (MEM=1872.59 CPU=0:00:00.1 REAL=0:00:00.0)
-End delay calculation (fullDC). (MEM=1834.43 CPU=0:00:00.2 REAL=0:00:01.0)
+End delay calculation. (MEM=1872.87 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1834.71 CPU=0:00:00.2 REAL=0:00:01.0)
 **INFO: Disable pre-place timing setting for timing analysis
 Set Using Default Delay Limit as 1000.
 Set Default Net Delay as 1000 ps.
@@ -497,13 +497,13 @@ AAE_INFO: opIsDesignInPostRouteState() is 0
 #################################################################################
 Calculate delays in BcWc mode...
 Calculate delays in BcWc mode...
-Start delay calculation (fullDC) (2 T). (MEM=1842.43)
+Start delay calculation (fullDC) (2 T). (MEM=1842.71)
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
-End delay calculation. (MEM=1853.51 CPU=0:00:00.0 REAL=0:00:00.0)
-End delay calculation (fullDC). (MEM=1853.51 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation. (MEM=1853.79 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1853.79 CPU=0:00:00.1 REAL=0:00:00.0)
 **INFO: Disable pre-place timing setting for timing analysis
 Set Using Default Delay Limit as 1000.
 Set Default Net Delay as 1000 ps.
@@ -512,7 +512,7 @@ Warning: No placeable instances. Skip congRepair.
 *** Finishing place_design default flow ***
 ***** Total cpu  0:0:1
 ***** Total real time  0:0:1
-**place_design ... cpu = 0: 0: 1, real = 0: 0: 1, mem = 1751.9M **
+**place_design ... cpu = 0: 0: 1, real = 0: 0: 1, mem = 1752.2M **
 Tdgp not successfully inited but do clear! skip clearing
 
 *** Summary of all messages that are not suppressed in this session:
@@ -556,8 +556,8 @@ Category            Num of Insts Rejected     Reasons
 ------------------------------------------------------------
 ------------------------------------------------------------
       flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
-UM:          27.11             27                                      place_design
-*** placeDesign #1 [finish] : cpu/real = 0:00:01.6/0:00:01.7 (1.0), totSession cpu/real = 0:00:27.1/0:00:26.4 (1.0), mem = 1769.9M
+UM:          26.77             27                                      place_design
+*** placeDesign #1 [finish] : cpu/real = 0:00:01.6/0:00:01.6 (1.0), totSession cpu/real = 0:00:26.8/0:00:26.1 (1.0), mem = 1770.2M
 *INFO: Adding fillers to top-module.
 *INFO:   Added 0 filler inst  (cell FILL16 / prefix FLOW_FILL).
 *INFO:   Added 0 filler inst  (cell FILL8 / prefix FLOW_FILL).
@@ -565,7 +565,7 @@ UM:          27.11             27                                      place_des
 *INFO:   Added 0 filler inst  (cell FILL2 / prefix FLOW_FILL).
 *INFO:   Added 3 filler insts (cell FILL1 / prefix FLOW_FILL).
 *INFO: Total 3 filler insts added - prefix FLOW_FILL (CPU: 0:00:00.0).
-For 3 new insts, #route_design: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1230.97 (MB), peak = 1255.51 (MB)
+For 3 new insts, #route_design: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1229.09 (MB), peak = 1254.43 (MB)
 AAE_INFO: Pre Route call back at the beginning of routeDesign
 #**INFO: setDesignMode -flowEffort standard
 #**INFO: setDesignMode -powerEffort none
@@ -587,21 +587,21 @@ getDelayCalMode -engine                                  aae
 getAnalysisMode -cts                                     postCTS
 #**INFO: multi-cut via swapping will be performed after routing.
 #**INFO: All auto set options tuned by route_design will be restored to their original settings on command completion.
-Begin checking placement ... (start mem=1751.9M, init mem=1767.9M)
+Begin checking placement ... (start mem=1752.2M, init mem=1768.2M)
 *info: Placed = 29             (Fixed = 26)
 *info: Unplaced = 0           
 Placement Density:100.00%(6/6)
 Placement Density (including fixed std cells):100.00%(238/238)
-Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1751.9M)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1752.2M)
 
 changeUseClockNetStatus Option :  -noFixedNetWires 
 *** Changed status on (0) nets in Clock.
-*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=1751.9M) ***
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=1752.2M) ***
 #**INFO: auto set of droutePostRouteSwapVia to multiCut
 
 route_global_detail
 
-#Start route_global_detail on Sat Dec 19 16:18:01 2026
+#Start route_global_detail on Sat Dec 19 16:18:17 2026
 #
 #Generating timing data, please wait...
 #39 total nets, 0 already routed, 0 will ignore in trialRoute
@@ -611,28 +611,28 @@ route_global_detail
 ###############################################################
 #  Generated by:      Cadence Innovus 21.19-s058_1
 #  OS:                Linux x86_64(Host ID edabk)
-#  Generated on:      Sat Dec 19 16:18:02 2026
+#  Generated on:      Sat Dec 19 16:18:18 2026
 #  Design:            decision
 ###############################################################
 #Normalized TNS: 0.000 -> 0.000, r2r 0.000 -> 0.000, unit 1000.000, clk period 3.571 (ns)
 #OPT Pruned View (First enabled view): ss_view
 #Default setup view is reset to ss_view.
-#Stage 1: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1257.24 (MB), peak = 1273.43 (MB)
+#Stage 1: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1254.79 (MB), peak = 1270.85 (MB)
 #Library Standard Delay: 64.10ps
 #Slack threshold: 128.20ps
 #*** Analyzed 0 timing critical paths, and collected 0.
-#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1257.32 (MB), peak = 1273.43 (MB)
-#Stage 3: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1271.53 (MB), peak = 1273.43 (MB)
-#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1271.54 (MB), peak = 1273.43 (MB)
+#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1254.88 (MB), peak = 1270.85 (MB)
+#Stage 3: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1269.07 (MB), peak = 1270.85 (MB)
+#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1269.07 (MB), peak = 1270.85 (MB)
 #Current view: ss_view tt_view 
 #Current enabled view: ss_view tt_view 
-#Generating timing data took: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1271.54 (MB), peak = 1273.43 (MB)
+#Generating timing data took: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1269.07 (MB), peak = 1270.85 (MB)
 #Done generating timing data.
 #WARNING (NRIG-1303) The congestion map does not match the GCELL grid. Clearing the map.
 #num needed restored net=0
 #need_extraction net=0 (total=41)
 #NanoRoute Version 21.19-s058_1 NR231113-0413/21_19-UB
-#Start routing data preparation on Sat Dec 19 16:18:02 2026
+#Start routing data preparation on Sat Dec 19 16:18:18 2026
 #
 #WARNING (NRDB-2040) Rule LEF_DEFAULT doesn't specify any vias that satisfy all of the area rules for layer met3 
 #Minimum voltage of a net in the design = 0.000.
@@ -654,12 +654,12 @@ route_global_detail
 #pin_access_rlayer=2(met2)
 #shield_top_dpt_rlayer=-1 top_rlayer=5 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
 #enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1285.40 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1282.73 (MB), peak = 1350.29 (MB)
 #Regenerating Ggrids automatically.
 #Auto generating G-grids with size=15 tracks, using layer met3's pitch = 0.6150.
 #Using automatically generated G-grids.
 #Done routing data preparation.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1289.15 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1286.48 (MB), peak = 1350.29 (MB)
 #
 #Summary of active signal nets routing constraints set by OPT:
 #	preferred routing layers      : 0
@@ -693,7 +693,7 @@ route_global_detail
 #
 #----------------------------------------------------
 #Done timing-driven prevention
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1289.19 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1286.69 (MB), peak = 1350.29 (MB)
 #Total number of trivial nets (e.g. < 2 pins) = 2 (skipped).
 #Total number of routable nets = 39.
 #Total number of nets in the design = 41.
@@ -711,27 +711,27 @@ route_global_detail
 #Voltage range [1.620 - 1.980] has 1 net.
 #Voltage range [0.000 - 0.000] has 1 net.
 #
-#Finished routing data preparation on Sat Dec 19 16:18:03 2026
+#Finished routing data preparation on Sat Dec 19 16:18:18 2026
 #
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
 #Increased memory = 0.14 (MB)
-#Total memory = 1289.59 (MB)
-#Peak memory = 1352.96 (MB)
+#Total memory = 1286.86 (MB)
+#Peak memory = 1350.29 (MB)
 #
 #
-#Start global routing on Sat Dec 19 16:18:03 2026
+#Start global routing on Sat Dec 19 16:18:18 2026
 #
 #
-#Start global routing initialization on Sat Dec 19 16:18:03 2026
+#Start global routing initialization on Sat Dec 19 16:18:18 2026
 #
 #Number of eco nets is 0
 #
-#Start global routing data preparation on Sat Dec 19 16:18:03 2026
+#Start global routing data preparation on Sat Dec 19 16:18:18 2026
 #
-#Start routing resource analysis on Sat Dec 19 16:18:03 2026
+#Start routing resource analysis on Sat Dec 19 16:18:18 2026
 #
-#Routing resource analysis is done on Sat Dec 19 16:18:03 2026
+#Routing resource analysis is done on Sat Dec 19 16:18:18 2026
 #
 #  Resource Analysis:
 #
@@ -749,22 +749,22 @@ route_global_detail
 #
 #
 #
-#Global routing data preparation is done on Sat Dec 19 16:18:03 2026
+#Global routing data preparation is done on Sat Dec 19 16:18:18 2026
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1293.64 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1290.63 (MB), peak = 1350.29 (MB)
 #
 #
-#Global routing initialization is done on Sat Dec 19 16:18:03 2026
+#Global routing initialization is done on Sat Dec 19 16:18:18 2026
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1293.70 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1290.69 (MB), peak = 1350.29 (MB)
 #
 #Skip 1/2 round for no nets in the round...
 #Route nets in 2/2 round...
 #start global routing iteration 1...
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1294.47 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1291.46 (MB), peak = 1350.29 (MB)
 #
 #start global routing iteration 2...
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1294.61 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1291.59 (MB), peak = 1350.29 (MB)
 #
 #
 #Total number of trivial nets (e.g. < 2 pins) = 2 (skipped).
@@ -855,11 +855,11 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #Global routing statistics:
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
-#Increased memory = 5.32 (MB)
-#Total memory = 1294.91 (MB)
-#Peak memory = 1352.96 (MB)
+#Increased memory = 5.29 (MB)
+#Total memory = 1292.14 (MB)
+#Peak memory = 1350.29 (MB)
 #
-#Finished global routing on Sat Dec 19 16:18:03 2026
+#Finished global routing on Sat Dec 19 16:18:18 2026
 #
 #
 #Minimum voltage of a net in the design = 0.000.
@@ -872,7 +872,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #Voltage range [0.000 - 1.980] has 39 nets.
 #Voltage range [1.620 - 1.980] has 1 net.
 #Voltage range [0.000 - 0.000] has 1 net.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1294.93 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1292.16 (MB), peak = 1350.29 (MB)
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
 #Voltage range [0.000 - 1.980] has 39 nets.
@@ -911,7 +911,7 @@ Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total
 #-----------------------
 #                    80 
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1295.89 (MB), peak = 1352.96 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1292.86 (MB), peak = 1350.29 (MB)
 #
 #Start post global route fixing for timing critical nets ...
 #
@@ -929,7 +929,7 @@ Un-suppress "**WARN ..." messages.
 #Voltage range [0.000 - 0.000] has 1 net.
 #Start building rc corner(s)...
 #Number of RC Corner = 1
-#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
+#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
 #(i=5, n=5 1000)
 #metal1 -> met1 (1)
 #metal2 -> met2 (2)
@@ -955,15 +955,15 @@ Un-suppress "**WARN ..." messages.
 #num_tile=2988 avg_aspect_ratio=1.175574 
 #Vertical num_row 20 per_row= 148 halo= 82500 
 #hor_num_col = 50 final aspect_ratio= 1.016739
-#Build RC corners: cpu time = 00:00:04, elapsed time = 00:00:04, memory = 1316.92 (MB), peak = 1416.91 (MB)
+#Build RC corners: cpu time = 00:00:04, elapsed time = 00:00:04, memory = 1313.96 (MB), peak = 1414.30 (MB)
 #Finish check_net_pin_list step Enter extract
 #Start init net ripin tree building
 #Finish init net ripin tree building
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
-#Increased memory = 0.10 (MB)
-#Total memory = 1321.17 (MB)
-#Peak memory = 1416.91 (MB)
+#Increased memory = 0.00 (MB)
+#Total memory = 1318.21 (MB)
+#Peak memory = 1414.30 (MB)
 #Using multithreading with 2 threads.
 #begin processing metal fill model file
 #end processing metal fill model file
@@ -1007,17 +1007,17 @@ Un-suppress "**WARN ..." messages.
 #Use area based hbox pruning.
 #0/0 hboxes pruned.
 #Complete generating extraction boxes.
-#Extract 1 hboxes with 2 threads on machine with  2.80GHz 512KB Cache 48CPU...
+#Extract 1 hboxes with 2 threads on machine with  1.50GHz 512KB Cache 48CPU...
 #Process 0 special clock nets for rc extraction
 #Total 39 nets were built. 0 nodes added to break long wires. 0 net(s) have incomplete routes.
 #Run Statistics for Extraction:
 #   Cpu time = 00:00:00, elapsed time = 00:00:00 .
-#   Increased memory =     3.88 (MB), total memory =  1325.20 (MB), peak memory =  1416.91 (MB)
+#   Increased memory =     4.13 (MB), total memory =  1322.49 (MB), peak memory =  1414.30 (MB)
 #
 #Scale RC for track assignment: res 1.000000; cap 1.000000; clk res 1.000000; clk cap 1.000000, xcap 1.000000
-#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1325.16 (MB), peak = 1416.91 (MB)
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1322.21 (MB), peak = 1414.30 (MB)
 #RC Statistics: 35 Res, 30 Ground Cap, 0 XCap (Edge to Edge)
-#Register nets and terms for rcdb /tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_A6iHu6.rcdb.d
+#Register nets and terms for rcdb /tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_1E077w.rcdb.d
 #Finish registering nets and terms for rcdb.
 #Start writing RC data.
 #Finish writing RC data
@@ -1040,17 +1040,17 @@ Un-suppress "**WARN ..." messages.
 #Voltage range [1.620 - 1.980] has 1 net.
 #Voltage range [0.000 - 0.000] has 1 net.
 #Remove Post Track Assignment Wire Spread
-Restoring parasitic data from file '/tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_A6iHu6.rcdb.d' ...
+Restoring parasitic data from file '/tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_1E077w.rcdb.d' ...
 Reading RCDB with compressed RC data.
 Reading RCDB with compressed RC data.
-Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 1957.891M)
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 1962.180M)
 Following multi-corner parasitics specified:
-	/tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_A6iHu6.rcdb.d (rcdb)
+	/tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_1E077w.rcdb.d (rcdb)
 Reading RCDB with compressed RC data.
-		Cell decision has rcdb /tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_A6iHu6.rcdb.d specified
+		Cell decision has rcdb /tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_1E077w.rcdb.d specified
 Cell decision, hinst 
 Reading RCDB with compressed RC data.
-Done read_parasitics... (cpu: 0:00:00.5 real: 0:00:01.0 mem: 1965.895M)
+Done read_parasitics... (cpu: 0:00:00.4 real: 0:00:00.0 mem: 1962.184M)
 #
 #Restore RCDB.
 #Minimum voltage of a net in the design = 0.000.
@@ -1072,10 +1072,10 @@ Done read_parasitics... (cpu: 0:00:00.5 real: 0:00:01.0 mem: 1965.895M)
 #
 #Complete tQuantus RC extraction.
 #Cpu time = 00:00:05
-#Elapsed time = 00:00:06
-#Increased memory = 29.80 (MB)
-#Total memory = 1325.70 (MB)
-#Peak memory = 1416.91 (MB)
+#Elapsed time = 00:00:11
+#Increased memory = 29.93 (MB)
+#Total memory = 1322.80 (MB)
+#Peak memory = 1414.30 (MB)
 #
 Un-suppress "**WARN ..." messages.
 #RC Extraction Completed...
@@ -1085,20 +1085,20 @@ AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
 ###############################################################
 #  Generated by:      Cadence Innovus 21.19-s058_1
 #  OS:                Linux x86_64(Host ID edabk)
-#  Generated on:      Sat Dec 19 16:18:10 2026
+#  Generated on:      Sat Dec 19 16:18:30 2026
 #  Design:            decision
 ###############################################################
 #Normalized TNS: 0.000 -> 0.000, r2r 0.000 -> 0.000, unit 1000.000, clk period 3.571 (ns)
-#Stage 1: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1331.81 (MB), peak = 1416.91 (MB)
+#Stage 1: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1332.27 (MB), peak = 1414.30 (MB)
 #Library Standard Delay: 64.10ps
 #Slack threshold: 0.00ps
 #*** Analyzed 0 timing critical paths, and collected 0.
-#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1331.81 (MB), peak = 1416.91 (MB)
-#Stage 3: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1333.16 (MB), peak = 1416.91 (MB)
+#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1332.27 (MB), peak = 1414.30 (MB)
+#Stage 3: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1333.55 (MB), peak = 1414.30 (MB)
 Worst slack reported in the design = 9999999562023526247432192.000000 (early)
 
 *** writeDesignTiming (0:00:00.0) ***
-#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1333.40 (MB), peak = 1416.91 (MB)
+#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1333.76 (MB), peak = 1414.30 (MB)
 Un-suppress "**WARN ..." messages.
 #Number of victim nets: 0
 #Number of aggressor nets: 0
@@ -1117,9 +1117,9 @@ Un-suppress "**WARN ..." messages.
 #+--------------------------+-----------+
 #
 #----------------------------------------------------
-Current (total cpu=0:00:42.3, real=0:00:44.0, peak res=1416.9M, current mem=1297.5M)
-Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1306.8M, current mem=1306.8M)
-Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306.8M)
+Current (total cpu=0:00:42.0, real=0:00:48.0, peak res=1414.3M, current mem=1297.7M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1306.8M, current mem=1306.8M)
+Current (total cpu=0:00:42.1, real=0:00:48.0, peak res=1414.3M, current mem=1306.8M)
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
 #Voltage range [0.000 - 1.980] has 39 nets.
@@ -1130,7 +1130,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #Voltage range [0.000 - 1.980] has 39 nets.
 #Voltage range [1.620 - 1.980] has 1 net.
 #Voltage range [0.000 - 0.000] has 1 net.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1306.81 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1307.03 (MB), peak = 1414.30 (MB)
 #* Importing design timing data...
 #Number of victim nets: 0
 #Number of aggressor nets: 0
@@ -1180,14 +1180,14 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #-----------------------
 #                    80 
 #
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1306.97 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1307.20 (MB), peak = 1414.30 (MB)
 #
 #Routing data preparation, pin analysis, global routing and track assignment statistics:
 #Cpu time = 00:00:07
-#Elapsed time = 00:00:08
-#Increased memory = 28.34 (MB)
-#Total memory = 1306.98 (MB)
-#Peak memory = 1416.91 (MB)
+#Elapsed time = 00:00:13
+#Increased memory = 30.79 (MB)
+#Total memory = 1307.20 (MB)
+#Peak memory = 1414.30 (MB)
 #Using multithreading with 2 threads.
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
@@ -1209,10 +1209,10 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #Voltage range [0.000 - 1.980] has 39 nets.
 #Voltage range [1.620 - 1.980] has 1 net.
 #Voltage range [0.000 - 0.000] has 1 net.
-#Start reading timing information from file .timing_file_16090.tif.gz ...
+#Start reading timing information from file .timing_file_19525.tif.gz ...
 #WARNING (NRDB-194) 
 #No setup time constraints read in
-#Read in timing information for 16 ports, 26 instances from timing file .timing_file_16090.tif.gz.
+#Read in timing information for 16 ports, 26 instances from timing file .timing_file_19525.tif.gz.
 #
 #Start Detail Routing..
 #start initial detail routing ...
@@ -1224,7 +1224,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #	met2          1       18       19
 #	met3          2        0        2
 #	Totals        4       21       25
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1311.03 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1311.38 (MB), peak = 1414.30 (MB)
 #start 1st optimization iteration ...
 #   number of violations = 5
 #
@@ -1234,7 +1234,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #	met2          0        2        2
 #	met3          1        0        1
 #	Totals        2        3        5
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.12 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.58 (MB), peak = 1414.30 (MB)
 #start 2nd optimization iteration ...
 #   number of violations = 1
 #
@@ -1243,7 +1243,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #	met1          0        0
 #	met2          1        1
 #	Totals        1        1
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.11 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.15 (MB), peak = 1414.30 (MB)
 #start 3rd optimization iteration ...
 #   number of violations = 1
 #
@@ -1252,7 +1252,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #	met1          0        0
 #	met2          1        1
 #	Totals        1        1
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.70 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.90 (MB), peak = 1414.30 (MB)
 #start 4th optimization iteration ...
 #   number of violations = 1
 #
@@ -1261,10 +1261,10 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #	met1          0        0
 #	met2          1        1
 #	Totals        1        1
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.23 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.43 (MB), peak = 1414.30 (MB)
 #start 5th optimization iteration ...
 #   number of violations = 0
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.29 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.54 (MB), peak = 1414.30 (MB)
 #Complete Detail Routing.
 #Total wire length = 435 um.
 #Total half perimeter of net bounding box = 471 um.
@@ -1286,9 +1286,9 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #Total number of DRC violations = 0
 #Cpu time = 00:00:01
 #Elapsed time = 00:00:01
-#Increased memory = 7.32 (MB)
-#Total memory = 1314.30 (MB)
-#Peak memory = 1416.91 (MB)
+#Increased memory = 7.59 (MB)
+#Total memory = 1314.80 (MB)
+#Peak memory = 1414.30 (MB)
 #
 #start routing for process antenna violation fix ...
 #Minimum voltage of a net in the design = 0.000.
@@ -1301,7 +1301,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #Voltage range [0.000 - 1.980] has 39 nets.
 #Voltage range [1.620 - 1.980] has 1 net.
 #Voltage range [0.000 - 0.000] has 1 net.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.33 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.83 (MB), peak = 1414.30 (MB)
 #
 #Total wire length = 435 um.
 #Total half perimeter of net bounding box = 471 um.
@@ -1360,7 +1360,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #Start Post Route via swapping...
 #66.67% of area are rerouted by ECO routing.
 #   number of violations = 0
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.41 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.00 (MB), peak = 1414.30 (MB)
 #CELL_VIEW decision,init has no DRC violation.
 #Total number of DRC violations = 0
 #Total number of process antenna violations = 0
@@ -1409,7 +1409,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #
 #Start DRC checking..
 #   number of violations = 0
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.45 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.11 (MB), peak = 1414.30 (MB)
 #CELL_VIEW decision,init has no DRC violation.
 #Total number of DRC violations = 0
 #Total number of process antenna violations = 0
@@ -1427,7 +1427,7 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #
 #Start data preparation for wire spreading...
 #
-#Data preparation is done on Sat Dec 19 16:18:12 2026
+#Data preparation is done on Sat Dec 19 16:18:32 2026
 #
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
@@ -1469,13 +1469,13 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #
 #Start DRC checking..
 #   number of violations = 0
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.30 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.94 (MB), peak = 1414.30 (MB)
 #CELL_VIEW decision,init has no DRC violation.
 #Total number of DRC violations = 0
 #Total number of process antenna violations = 0
 #Total number of net violated process antenna rule = 0
 #   number of violations = 0
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.30 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1314.94 (MB), peak = 1414.30 (MB)
 #CELL_VIEW decision,init has no DRC violation.
 #Total number of DRC violations = 0
 #Total number of process antenna violations = 0
@@ -1501,26 +1501,26 @@ Current (total cpu=0:00:42.4, real=0:00:44.0, peak res=1416.9M, current mem=1306
 #route_detail Statistics:
 #Cpu time = 00:00:01
 #Elapsed time = 00:00:01
-#Increased memory = 5.42 (MB)
-#Total memory = 1312.40 (MB)
-#Peak memory = 1416.91 (MB)
+#Increased memory = 5.83 (MB)
+#Total memory = 1313.03 (MB)
+#Peak memory = 1414.30 (MB)
 #
 #route_global_detail statistics:
 #Cpu time = 00:00:09
-#Elapsed time = 00:00:11
-#Increased memory = 84.97 (MB)
-#Total memory = 1317.11 (MB)
-#Peak memory = 1416.91 (MB)
+#Elapsed time = 00:00:15
+#Increased memory = 87.04 (MB)
+#Total memory = 1317.29 (MB)
+#Peak memory = 1414.30 (MB)
 #Number of warnings = 4
 #Total number of warnings = 5
 #Number of fails = 0
 #Total number of fails = 0
-#Complete route_global_detail on Sat Dec 19 16:18:12 2026
+#Complete route_global_detail on Sat Dec 19 16:18:32 2026
 #
 #Default setup view is reset to ss_view.
 #Default setup view is reset to ss_view.
 AAE_INFO: Post Route call back at the end of routeDesign
-#route_design: cpu time = 00:00:17, elapsed time = 00:00:18, memory = 1312.02 (MB), peak = 1416.91 (MB)
+#route_design: cpu time = 00:00:16, elapsed time = 00:00:22, memory = 1312.66 (MB), peak = 1414.30 (MB)
 **INFO: User settings:
 design_bottom_routing_layer                                                                met1
 design_top_routing_layer                                                                   met5
@@ -1529,22 +1529,22 @@ route_design_detail_fix_antenna                                                 
 route_design_detail_use_lef_pin_taper_rule                                                 true
 route_design_extract_third_party_compatible                                                false
 route_design_global_exp_timing_driven_use_tif_timing_engine_for_import_design              false
-setNanoRouteMode -timingEngine                                                             .timing_file_16090.tif.gz
+setNanoRouteMode -timingEngine                                                             .timing_file_19525.tif.gz
 getAnalysisMode -cts                                                                       postCTS
 getDelayCalMode -engine                                                                    aae
-getNanoRouteMode -timingEngine                                                             .timing_file_16090.tif.gz
+getNanoRouteMode -timingEngine                                                             .timing_file_19525.tif.gz
 getAnalysisMode -cts                                                                       postCTS
 
 route_detail -fix_drc
 
-#Start route_detail on Sat Dec 19 16:18:19 2026
+#Start route_detail on Sat Dec 19 16:18:39 2026
 #
 #num needed restored net=0
 #need_extraction net=0 (total=41)
 #NanoRoute Version 21.19-s058_1 NR231113-0413/21_19-UB
 #WARNING (NRDB-942) Reset route_design_exp_with_eco_for_shielding to false because there is no existing shielding wire.
 #Using multithreading with 2 threads.
-#Start routing data preparation on Sat Dec 19 16:18:19 2026
+#Start routing data preparation on Sat Dec 19 16:18:39 2026
 #
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
@@ -1565,12 +1565,12 @@ route_detail -fix_drc
 #shield_top_dpt_rlayer=-1 top_rlayer=5 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
 #enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
 #Processed 0/0 dirty instances, 0/0 dirty terms, 0/0 dirty fterms, 0/0 dirty pgterms, 0/0 misc dirty regions(0 insts marked dirty, reset pre-exisiting dirty flag on 0 insts, 0 nets marked need extraction)
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1316.54 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1317.18 (MB), peak = 1414.30 (MB)
 #Regenerating Ggrids automatically.
 #Auto generating G-grids with size=15 tracks, using layer met3's pitch = 0.6150.
 #Using automatically generated G-grids.
 #Done routing data preparation.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1318.84 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1319.49 (MB), peak = 1414.30 (MB)
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
 #Voltage range [0.000 - 1.980] has 39 nets.
@@ -1590,7 +1590,7 @@ route_detail -fix_drc
 #Start Detail Routing..
 #start initial detail routing ...
 #   number of violations = 0
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1318.89 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1319.55 (MB), peak = 1414.30 (MB)
 #Complete Detail Routing.
 #Total wire length = 438 um.
 #Total half perimeter of net bounding box = 471 um.
@@ -1613,85 +1613,85 @@ route_detail -fix_drc
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
 #Increased memory = 6.18 (MB)
-#Total memory = 1318.89 (MB)
-#Peak memory = 1416.91 (MB)
+#Total memory = 1319.55 (MB)
+#Peak memory = 1414.30 (MB)
 #
 #route_detail statistics:
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
-#Increased memory = 4.14 (MB)
-#Total memory = 1316.20 (MB)
-#Peak memory = 1416.91 (MB)
+#Increased memory = 4.17 (MB)
+#Total memory = 1316.88 (MB)
+#Peak memory = 1414.30 (MB)
 #Number of warnings = 1
 #Total number of warnings = 6
 #Number of fails = 0
 #Total number of fails = 0
-#Complete route_detail on Sat Dec 19 16:18:19 2026
+#Complete route_detail on Sat Dec 19 16:18:39 2026
 #
 ss_tc ff_tc tt_tc
-#% Begin save design ... (date=12/19 16:18:19, mem=1319.1M)
-% Begin Save ccopt configuration ... (date=12/19 16:18:19, mem=1319.1M)
-% End Save ccopt configuration ... (date=12/19 16:18:19, total cpu=0:00:00.0, real=0:00:00.0, peak res=1320.0M, current mem=1320.0M)
-% Begin Save netlist data ... (date=12/19 16:18:19, mem=1320.1M)
+#% Begin save design ... (date=12/19 16:18:39, mem=1319.8M)
+% Begin Save ccopt configuration ... (date=12/19 16:18:39, mem=1319.8M)
+% End Save ccopt configuration ... (date=12/19 16:18:39, total cpu=0:00:00.0, real=0:00:00.0, peak res=1320.7M, current mem=1320.7M)
+% Begin Save netlist data ... (date=12/19 16:18:39, mem=1320.7M)
 Writing Binary DB to database/vbin/decision.v.bin in multi-threaded mode...
-% End Save netlist data ... (date=12/19 16:18:19, total cpu=0:00:00.0, real=0:00:00.0, peak res=1320.1M, current mem=1320.1M)
+% End Save netlist data ... (date=12/19 16:18:39, total cpu=0:00:00.0, real=0:00:00.0, peak res=1320.8M, current mem=1320.8M)
 Writing Netlist "database/decision.v.gz" ...
 Saving symbol-table file ...
 Saving congestion map file database/decision.route.congmap.gz ...
-% Begin Save AAE data ... (date=12/19 16:18:20, mem=1320.3M)
+% Begin Save AAE data ... (date=12/19 16:18:40, mem=1320.9M)
 Saving AAE Data ...
-AAE DB initialization (MEM=1928.81 CPU=0:00:00.0 REAL=0:00:00.0) 
-% End Save AAE data ... (date=12/19 16:18:20, total cpu=0:00:00.1, real=0:00:00.0, peak res=1321.1M, current mem=1321.1M)
+AAE DB initialization (MEM=1920.42 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End Save AAE data ... (date=12/19 16:18:40, total cpu=0:00:00.1, real=0:00:00.0, peak res=1321.8M, current mem=1321.8M)
 Saving preference file database/gui.pref.tcl ...
 Saving mode setting ...
 Saving root attributes to be loaded post write_db ...
 Saving global file ...
 Saving root attributes to be loaded previous write_db ...
-% Begin Save floorplan data ... (date=12/19 16:18:21, mem=1326.6M)
+% Begin Save floorplan data ... (date=12/19 16:18:42, mem=1327.2M)
 Saving floorplan file ...
-% End Save floorplan data ... (date=12/19 16:18:22, total cpu=0:00:00.0, real=0:00:01.0, peak res=1326.7M, current mem=1326.7M)
-Saving PG file database/decision.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:18:22 2026)
-*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1929.3M) ***
+% End Save floorplan data ... (date=12/19 16:18:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=1327.3M, current mem=1327.3M)
+Saving PG file database/decision.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:18:42 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1921.0M) ***
 Saving Drc markers ...
 ... No Drc file written since there is no markers found.
-% Begin Save placement data ... (date=12/19 16:18:22, mem=1326.8M)
+% Begin Save placement data ... (date=12/19 16:18:42, mem=1327.3M)
 ** Saving stdCellPlacement_binary (version# 2) ...
 Save Adaptive View Pruning View Names to Binary file
-% End Save placement data ... (date=12/19 16:18:22, total cpu=0:00:00.0, real=0:00:00.0, peak res=1326.8M, current mem=1326.8M)
-% Begin Save routing data ... (date=12/19 16:18:22, mem=1326.8M)
+% End Save placement data ... (date=12/19 16:18:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=1327.4M, current mem=1327.4M)
+% Begin Save routing data ... (date=12/19 16:18:42, mem=1327.4M)
 Saving route file ...
-*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1929.3M) ***
-% End Save routing data ... (date=12/19 16:18:22, total cpu=0:00:00.0, real=0:00:00.0, peak res=1326.9M, current mem=1326.9M)
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:01.0 mem=1921.0M) ***
+% End Save routing data ... (date=12/19 16:18:43, total cpu=0:00:00.1, real=0:00:01.0, peak res=1327.4M, current mem=1327.4M)
 Saving Def ...
-Writing DEF file 'database/decision.def.gz', current time is Sat Dec 19 16:18:22 2026 ...
+Writing DEF file 'database/decision.def.gz', current time is Sat Dec 19 16:18:43 2026 ...
 unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
-DEF file 'database/decision.def.gz' is written, current time is Sat Dec 19 16:18:23 2026 ...
+DEF file 'database/decision.def.gz' is written, current time is Sat Dec 19 16:18:43 2026 ...
 Saving property file database/decision.prop
-*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1932.3M) ***
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1924.0M) ***
 #Saving pin access data to file database/decision.apa ...
 #
 Saving preRoute extracted patterns in file 'database/decision.techData.gz' ...
-% Begin Save power constraints data ... (date=12/19 16:18:23, mem=1327.7M)
-% End Save power constraints data ... (date=12/19 16:18:23, total cpu=0:00:00.0, real=0:00:00.0, peak res=1327.8M, current mem=1327.8M)
+% Begin Save power constraints data ... (date=12/19 16:18:43, mem=1328.2M)
+% End Save power constraints data ... (date=12/19 16:18:43, total cpu=0:00:00.0, real=0:00:00.0, peak res=1328.3M, current mem=1328.3M)
 rc
 rc
 rc
 Generated self-contained design database
-#% End save design ... (date=12/19 16:18:23, total cpu=0:00:02.2, real=0:00:04.0, peak res=1330.5M, current mem=1330.5M)
+#% End save design ... (date=12/19 16:18:44, total cpu=0:00:02.2, real=0:00:05.0, peak res=1331.0M, current mem=1331.0M)
 
 *** Summary of all messages that are not suppressed in this session:
 Severity  ID               Count  Summary                                  
 WARNING   NRDB-942             3  Reset route_design_exp_with_eco_for_shie...
 *** Message Summary: 2 warning(s), 0 error(s)
 
-Writing DEF file 'routed.def', current time is Sat Dec 19 16:18:23 2026 ...
+Writing DEF file 'routed.def', current time is Sat Dec 19 16:18:44 2026 ...
 unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
-DEF file 'routed.def' is written, current time is Sat Dec 19 16:18:23 2026 ...
+DEF file 'routed.def' is written, current time is Sat Dec 19 16:18:44 2026 ...
 Writing Netlist "routed.v" ...
 # of physical inst of cell decision = 3 but actual = 29
 #-check_same_via_cell true               # bool, default=false, user setting
 #-report drc.rpt                         # string, default="", user setting
- *** Starting Verify DRC (MEM: 1958.6) ***
+ *** Starting Verify DRC (MEM: 1950.2) ***
 
   VERIFY DRC ...... Starting Verification
   VERIFY DRC ...... Initializing
@@ -1708,7 +1708,7 @@ Writing Netlist "routed.v" ...
 VERIFY_CONNECTIVITY use new engine.
 
 ******** Start: VERIFY CONNECTIVITY ********
-Start Time: Sat Dec 19 16:18:23 2026
+Start Time: Sat Dec 19 16:18:44 2026
 
 Design Name: decision
 Database Units: 1000
@@ -1721,25 +1721,25 @@ Begin Summary
   Found no problems or warnings.
 End Summary
 
-End Time: Sat Dec 19 16:18:23 2026
+End Time: Sat Dec 19 16:18:44 2026
 Time Elapsed: 0:00:00.0
 
 ******** End: VERIFY CONNECTIVITY ********
   Verification Complete : 0 Viols.  0 Wrngs.
   (CPU Time: 0:00:00.0  MEM: 16.008M)
 
-Begin checking placement ... (start mem=2230.7M, init mem=2230.7M)
+Begin checking placement ... (start mem=2222.3M, init mem=2222.3M)
 *info: Placed = 29             (Fixed = 26)
 *info: Unplaced = 0           
 Placement Density:100.00%(6/6)
 Placement Density (including fixed std cells):100.00%(238/238)
-Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2214.7M)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2206.3M)
 #num needed restored net=0
 #need_extraction net=0 (total=41)
 #Extract in post route mode
 #Finish check_net_pin_list step Enter extract_rc_in_nr_cmd
 #Fast data preparation for tQuantus.
-#Start routing data preparation on Sat Dec 19 16:18:23 2026
+#Start routing data preparation on Sat Dec 19 16:18:44 2026
 #
 # met1         H   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
 # met2         V   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
@@ -1750,8 +1750,8 @@ Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00
 #Auto generating G-grids with size=15 tracks, using layer met3's pitch = 0.6150.
 #Using automatically generated G-grids.
 #Done routing data preparation.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1332.12 (MB), peak = 1416.91 (MB)
-#Start routing data preparation on Sat Dec 19 16:18:23 2026
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1332.72 (MB), peak = 1414.30 (MB)
+#Start routing data preparation on Sat Dec 19 16:18:44 2026
 #
 #Minimum voltage of a net in the design = 0.000.
 #Maximum voltage of a net in the design = 1.980.
@@ -1768,12 +1768,12 @@ Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00
 #Auto generating G-grids with size=15 tracks, using layer met3's pitch = 0.6150.
 #Using automatically generated G-grids.
 #Done routing data preparation.
-#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.20 (MB), peak = 1416.91 (MB)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.80 (MB), peak = 1414.30 (MB)
 #
 #Start tQuantus RC extraction...
 #Start building rc corner(s)...
 #Number of RC Corner = 1
-#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
+#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
 #(i=5, n=5 1000)
 #metal1 -> met1 (1)
 #metal2 -> met2 (2)
@@ -1796,19 +1796,19 @@ Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00
 #layer[5] tech spc 1600 != ict spc 800.0
 #total pattern=35 [5, 90]
 #Reading previously stored rc_model file ( rc_model.bin ) ...
-#found CAPMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen
-#found RESMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 
+#found CAPMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/qrc/qrcTechFile_RCgen
+#found RESMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_1_final/qrc/qrcTechFile_RCgen 25.000000 
 #number model r/c [1,1] [5,90] read
 #0 rcmodel(s) requires rebuild
-#Build RC corners: cpu time = 00:00:00, elapsed time = 00:00:01, memory = 1340.50 (MB), peak = 1416.91 (MB)
+#Build RC corners: cpu time = 00:00:00, elapsed time = 00:00:01, memory = 1341.26 (MB), peak = 1414.30 (MB)
 #Finish check_net_pin_list step Enter extract
 #Start init net ripin tree building
 #Finish init net ripin tree building
 #Cpu time = 00:00:00
 #Elapsed time = 00:00:00
 #Increased memory = 0.00 (MB)
-#Total memory = 1340.50 (MB)
-#Peak memory = 1416.91 (MB)
+#Total memory = 1341.26 (MB)
+#Peak memory = 1414.30 (MB)
 #Using multithreading with 2 threads.
 #begin processing metal fill model file
 #end processing metal fill model file
@@ -1822,42 +1822,42 @@ Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00
 #Use area based hbox pruning.
 #0/0 hboxes pruned.
 #Complete generating extraction boxes.
-#Extract 1 hboxes with 2 threads on machine with  1.50GHz 512KB Cache 48CPU...
+#Extract 1 hboxes with 2 threads on machine with  2.40GHz 512KB Cache 48CPU...
 #Process 0 special clock nets for rc extraction
 #Total 39 nets were built. 0 nodes added to break long wires. 0 net(s) have incomplete routes.
 #Run Statistics for Extraction:
 #   Cpu time = 00:00:00, elapsed time = 00:00:00 .
-#   Increased memory =     5.83 (MB), total memory =  1347.90 (MB), peak memory =  1416.91 (MB)
-#Register nets and terms for rcdb /tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_eS4yOb.rcdb.d
+#   Increased memory =     5.83 (MB), total memory =  1348.42 (MB), peak memory =  1414.30 (MB)
+#Register nets and terms for rcdb /tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_EkTrs3.rcdb.d
 #Finish registering nets and terms for rcdb.
-#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1353.48 (MB), peak = 1416.91 (MB)
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1353.98 (MB), peak = 1414.30 (MB)
 #RC Statistics: 115 Res, 51 Ground Cap, 1 XCap (Edge to Edge)
 #RC V/H edge ratio: 0.02, Avg V/H Edge Length: 135.45 (33), Avg L-Edge Length: 5993.64 (44)
-#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_eS4yOb.rcdb.d.
+#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_EkTrs3.rcdb.d.
 #Start writing RC data.
 #Finish writing RC data
 #Finish writing rcdb with 156 nodes, 117 edges, and 2 xcaps
-#cpu time = 00:00:00, elapsed time = 00:00:06, memory = 1349.79 (MB), peak = 1416.91 (MB)
-Restoring parasitic data from file '/tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_eS4yOb.rcdb.d' ...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1350.29 (MB), peak = 1414.30 (MB)
+Restoring parasitic data from file '/tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_EkTrs3.rcdb.d' ...
 Reading RCDB with compressed RC data.
 Reading RCDB with compressed RC data.
-Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 1996.762M)
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 1991.371M)
 Following multi-corner parasitics specified:
-	/tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_eS4yOb.rcdb.d (rcdb)
+	/tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_EkTrs3.rcdb.d (rcdb)
 Reading RCDB with compressed RC data.
-		Cell decision has rcdb /tmp/innovus_temp_16090_edabk_tdung_k68_yzn2Bm/nr16090_eS4yOb.rcdb.d specified
+		Cell decision has rcdb /tmp/innovus_temp_19525_edabk_tdung_k68_ROojc6/nr19525_EkTrs3.rcdb.d specified
 Cell decision, hinst 
 Reading RCDB with compressed RC data.
-Done read_parasitics... (cpu: 0:00:00.6 real: 0:00:00.0 mem: 1996.762M)
+Done read_parasitics... (cpu: 0:00:00.5 real: 0:00:01.0 mem: 1991.371M)
 #
 #Restore RCDB.
 #
 #Complete tQuantus RC extraction.
 #Cpu time = 00:00:01
-#Elapsed time = 00:00:07
-#Increased memory = 11.59 (MB)
-#Total memory = 1349.79 (MB)
-#Peak memory = 1416.91 (MB)
+#Elapsed time = 00:00:01
+#Increased memory = 11.50 (MB)
+#Total memory = 1350.30 (MB)
+#Peak memory = 1414.30 (MB)
 #
 #0 inserted nodes are removed
 #Restored 0 tie nets, 0 tie snets, 0 partial nets
@@ -1867,23 +1867,23 @@ Done read_parasitics... (cpu: 0:00:00.6 real: 0:00:00.0 mem: 1996.762M)
 #Run time and memory report for RC extraction:
 #RC extraction running on  1.50GHz 512KB Cache 48CPU.
 #Run Statistics for snet signature:
-#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.96/2, scale score = 0.98.
-#    Increased memory =     0.01 (MB), total memory =  1343.96 (MB), peak memory =  1416.91 (MB)
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.66/2, scale score = 0.83.
+#    Increased memory =     0.01 (MB), total memory =  1344.44 (MB), peak memory =  1414.30 (MB)
 #Run Statistics for Net Final Signature:
 #   Cpu time = 00:00:00, elapsed time = 00:00:00 .
-#   Increased memory =     0.00 (MB), total memory =  1343.96 (MB), peak memory =  1416.91 (MB)
+#   Increased memory =     0.00 (MB), total memory =  1344.43 (MB), peak memory =  1414.30 (MB)
 #Run Statistics for Net launch:
-#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.80/2, scale score = 0.90.
-#    Increased memory =     0.00 (MB), total memory =  1343.96 (MB), peak memory =  1416.91 (MB)
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.77/2, scale score = 0.88.
+#    Increased memory =     0.00 (MB), total memory =  1344.43 (MB), peak memory =  1414.30 (MB)
 #Run Statistics for Net init_dbsNet_slist:
 #   Cpu time = 00:00:00, elapsed time = 00:00:00 .
-#   Increased memory =     0.00 (MB), total memory =  1343.95 (MB), peak memory =  1416.91 (MB)
+#   Increased memory =     0.00 (MB), total memory =  1344.42 (MB), peak memory =  1414.30 (MB)
 #Run Statistics for net signature:
-#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.50/2, scale score = 0.75.
-#    Increased memory =     0.01 (MB), total memory =  1343.96 (MB), peak memory =  1416.91 (MB)
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.44/2, scale score = 0.72.
+#    Increased memory =     0.01 (MB), total memory =  1344.43 (MB), peak memory =  1414.30 (MB)
 #Run Statistics for inst signature:
-#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.51/2, scale score = 0.76.
-#    Increased memory =    -0.03 (MB), total memory =  1343.95 (MB), peak memory =  1416.91 (MB)
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.27/2, scale score = 0.63.
+#    Increased memory =    -0.03 (MB), total memory =  1344.42 (MB), peak memory =  1414.30 (MB)
 BLOCK_DONE
 Extraction setup Started 
 Initializing multi-corner RC extraction with 1 active RC Corners ...
@@ -1911,15 +1911,15 @@ Summary of Active RC-Corners :
 set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
 *Info: initialize multi-corner CTS.
 Reading timing constraints file 'block.sdc' ...
-Current (total cpu=0:00:55.2, real=0:01:04, peak res=1416.9M, current mem=1309.4M)
+Current (total cpu=0:00:54.3, real=0:01:04, peak res=1414.3M, current mem=1309.8M)
 **WARN: (TCLCMD-1142):	Virtual clock 'virtual' is being created with no source objects. (File block.sdc, Line 1).
 
 INFO (CTE): Reading of timing constraints file block.sdc completed, with 1 WARNING
-Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1318.6M, current mem=1318.6M)
-Current (total cpu=0:00:55.3, real=0:01:04, peak res=1416.9M, current mem=1318.6M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1319.0M, current mem=1319.0M)
+Current (total cpu=0:00:54.4, real=0:01:04, peak res=1414.3M, current mem=1319.0M)
 AAE_INFO: opIsDesignInPostRouteState() is 1
 AAE_INFO: deleting AAE DB due to opIsDesignInPostRouteState() is changed ...
-AAE DB initialization (MEM=1960.94 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE DB initialization (MEM=1954.58 CPU=0:00:00.0 REAL=0:00:00.0) 
 #################################################################################
 # Design Stage: PostRoute
 # Design Name: decision
@@ -1928,18 +1928,18 @@ AAE DB initialization (MEM=1960.94 CPU=0:00:00.0 REAL=0:00:00.0)
 # Parasitics Mode: SPEF/RCDB 
 # Signoff Settings: SI Off 
 #################################################################################
-Start delay calculation (fullDC) (2 T). (MEM=1975.92)
+Start delay calculation (fullDC) (2 T). (MEM=1968.3)
 Initializing multi-corner resistance tables ...
 Reading RCDB with compressed RC data.
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
-End delay calculation. (MEM=2074.38 CPU=0:00:00.0 REAL=0:00:00.0)
-End delay calculation (fullDC). (MEM=2020.22 CPU=0:00:00.2 REAL=0:00:00.0)
-Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1319.6M, current mem=1319.6M)
-TAMODEL Cpu User Time =    1.1 sec
-TAMODEL Memory Usage  =    3.1 MB
-TAMODEL Cpu User Time =    1.1 sec
-TAMODEL Memory Usage  =    3.1 MB
+End delay calculation. (MEM=2066.76 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2012.6 CPU=0:00:00.1 REAL=0:00:00.0)
+Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1319.2M, current mem=1319.2M)
+TAMODEL Cpu User Time =    1.0 sec
+TAMODEL Memory Usage  =    6.1 MB
+TAMODEL Cpu User Time =    1.0 sec
+TAMODEL Memory Usage  =    6.1 MB
 Extraction setup Started 
 Initializing multi-corner RC extraction with 1 active RC Corners ...
 Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
@@ -1966,12 +1966,12 @@ Summary of Active RC-Corners :
 set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
 *Info: initialize multi-corner CTS.
 Reading timing constraints file 'block.sdc' ...
-Current (total cpu=0:00:57.6, real=0:01:07, peak res=1416.9M, current mem=1314.0M)
+Current (total cpu=0:00:56.5, real=0:01:06, peak res=1414.3M, current mem=1314.4M)
 **WARN: (TCLCMD-1142):	Virtual clock 'virtual' is being created with no source objects. (File block.sdc, Line 1).
 
 INFO (CTE): Reading of timing constraints file block.sdc completed, with 1 WARNING
-Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1323.2M, current mem=1323.2M)
-Current (total cpu=0:00:57.7, real=0:01:07, peak res=1416.9M, current mem=1323.2M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1323.5M, current mem=1323.5M)
+Current (total cpu=0:00:56.6, real=0:01:06, peak res=1414.3M, current mem=1323.5M)
 Total number of combinational cells: 85
 Total number of sequential cells: 24
 Total number of tristate cells: 3
@@ -1996,7 +1996,7 @@ Total number of identified usable delay cells: 4
 List of identified unusable delay cells:
 Total number of identified unusable delay cells: 0
 AAE_INFO: opIsDesignInPostRouteState() is 1
-AAE DB initialization (MEM=1931.23 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE DB initialization (MEM=1930.93 CPU=0:00:00.0 REAL=0:00:00.0) 
 #################################################################################
 # Design Stage: PostRoute
 # Design Name: decision
@@ -2005,17 +2005,17 @@ AAE DB initialization (MEM=1931.23 CPU=0:00:00.0 REAL=0:00:00.0)
 # Parasitics Mode: SPEF/RCDB 
 # Signoff Settings: SI Off 
 #################################################################################
-Start delay calculation (fullDC) (2 T). (MEM=1957.74)
+Start delay calculation (fullDC) (2 T). (MEM=1957.45)
 Reading RCDB with compressed RC data.
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
-End delay calculation. (MEM=2080.21 CPU=0:00:00.0 REAL=0:00:00.0)
-End delay calculation (fullDC). (MEM=2026.05 CPU=0:00:00.2 REAL=0:00:00.0)
-Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1328.7M, current mem=1328.7M)
+End delay calculation. (MEM=2079.91 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2025.75 CPU=0:00:00.1 REAL=0:00:00.0)
+Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1324.3M, current mem=1324.3M)
 TAMODEL Cpu User Time =    1.0 sec
-TAMODEL Memory Usage  = 17592186044411.1 MB
+TAMODEL Memory Usage  = 17592186044410.1 MB
 TAMODEL Cpu User Time =    1.0 sec
-TAMODEL Memory Usage  = 17592186044411.1 MB
+TAMODEL Memory Usage  = 17592186044410.1 MB
 Extraction setup Started 
 Initializing multi-corner RC extraction with 1 active RC Corners ...
 Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
@@ -2042,12 +2042,12 @@ Summary of Active RC-Corners :
 set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
 *Info: initialize multi-corner CTS.
 Reading timing constraints file 'block.sdc' ...
-Current (total cpu=0:00:59.9, real=0:01:09, peak res=1416.9M, current mem=1322.1M)
+Current (total cpu=0:00:58.7, real=0:01:08, peak res=1414.3M, current mem=1323.1M)
 **WARN: (TCLCMD-1142):	Virtual clock 'virtual' is being created with no source objects. (File block.sdc, Line 1).
 
 INFO (CTE): Reading of timing constraints file block.sdc completed, with 1 WARNING
-Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1331.2M, current mem=1331.2M)
-Current (total cpu=0:01:00.0, real=0:01:09, peak res=1416.9M, current mem=1331.2M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1332.2M, current mem=1332.2M)
+Current (total cpu=0:00:58.8, real=0:01:08, peak res=1414.3M, current mem=1332.2M)
 Total number of combinational cells: 85
 Total number of sequential cells: 24
 Total number of tristate cells: 3
@@ -2072,7 +2072,7 @@ Total number of identified usable delay cells: 4
 List of identified unusable delay cells:
 Total number of identified unusable delay cells: 0
 AAE_INFO: opIsDesignInPostRouteState() is 1
-AAE DB initialization (MEM=1940.34 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE DB initialization (MEM=1943.3 CPU=0:00:00.0 REAL=0:00:00.0) 
 #################################################################################
 # Design Stage: PostRoute
 # Design Name: decision
@@ -2081,21 +2081,21 @@ AAE DB initialization (MEM=1940.34 CPU=0:00:00.0 REAL=0:00:00.0)
 # Parasitics Mode: SPEF/RCDB 
 # Signoff Settings: SI Off 
 #################################################################################
-Start delay calculation (fullDC) (2 T). (MEM=1966.85)
+Start delay calculation (fullDC) (2 T). (MEM=1965.03)
 Reading RCDB with compressed RC data.
 Total number of fetched objects 39
 AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
-End delay calculation. (MEM=2089.31 CPU=0:00:00.0 REAL=0:00:00.0)
-End delay calculation (fullDC). (MEM=2035.16 CPU=0:00:00.2 REAL=0:00:01.0)
-Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1336.3M, current mem=1336.3M)
+End delay calculation. (MEM=2087.49 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2033.34 CPU=0:00:00.1 REAL=0:00:01.0)
+Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1338.1M, current mem=1338.1M)
 TAMODEL Cpu User Time =    1.0 sec
-TAMODEL Memory Usage  = 17592186044410.1 MB
+TAMODEL Memory Usage  = 17592186044409.1 MB
 TAMODEL Cpu User Time =    1.0 sec
-TAMODEL Memory Usage  = 17592186044410.1 MB
+TAMODEL Memory Usage  = 17592186044409.1 MB
 @file 56: if {[catch build msg opts]} {...}
 @file 57: exit 0
 
-*** Memory Usage v#1 (Current mem = 1925.039M, initial mem = 487.113M) ***
+*** Memory Usage v#1 (Current mem = 1922.219M, initial mem = 487.113M) ***
 *** Message Summary: 41 warning(s), 0 error(s)
 
---- Ending "Innovus" (totcpu=0:01:01, real=0:01:11, mem=1925.0M) ---
+--- Ending "Innovus" (totcpu=0:01:00, real=0:01:10, mem=1922.2M) ---
