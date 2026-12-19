@@ -1,0 +1,257 @@
++ bash 03_scripts/demo.sh blocks
+LAB_COMPLETE
++ bash 03_scripts/check_blocks.sh
+controller {'setup': 2.732, 'hold': 0.143, 'pulse_width': True, 'max_capacitance': True, 'max_transition': True, 'max_fanout': True, 'drc': 0, 'signal': 0, 'power_ground': 0, 'connectivity': 0, 'antenna': 0, 'placement': True, 'period5': True, 'pass': True}
+history {'setup': 2.76, 'hold': 0.083, 'pulse_width': True, 'max_capacitance': True, 'max_transition': True, 'max_fanout': True, 'drc': 0, 'signal': 0, 'power_ground': 0, 'connectivity': 0, 'antenna': 0, 'placement': True, 'period5': True, 'pass': True}
+io_reset {'setup': 3.25, 'hold': 0.117, 'pulse_width': True, 'max_capacitance': True, 'max_transition': True, 'max_fanout': True, 'drc': 0, 'signal': 0, 'power_ground': 0, 'connectivity': 0, 'antenna': 0, 'placement': True, 'period5': True, 'pass': True}
+metric_norm {'setup': 0.877, 'hold': 0.157, 'pulse_width': True, 'max_capacitance': True, 'max_transition': True, 'max_fanout': True, 'drc': 0, 'signal': 0, 'power_ground': 0, 'connectivity': 0, 'antenna': 0, 'placement': True, 'period5': True, 'pass': True}
+traceback {'setup': 3.054, 'hold': 0.155, 'pulse_width': True, 'max_capacitance': True, 'max_transition': True, 'max_fanout': True, 'drc': 0, 'signal': 0, 'power_ground': 0, 'connectivity': 0, 'antenna': 0, 'placement': True, 'period5': True, 'pass': True}
++ bash 03_scripts/demo.sh seed
+LAB_COMPLETE
++ bash 03_scripts/demo.sh assemble
+LAB_COMPLETE
++ bash 03_scripts/demo.sh route
+LAB_COMPLETE
++ bash 03_scripts/proof.sh
+io_reset 7 placement differences 0 []
+controller 21 placement differences 0 []
+metric_norm 161 placement differences 0 []
+history 52 placement differences 0 []
+traceback 38 placement differences 0 []
+SDC identical True
+top/routed.def 28 signals 30 ports, missing geometry []
+All external signals have routed wires.
+drive_s2 verified buffer on shift_ck
+drive_s3 verified buffer on shift_east_ck
+result_gate ('ICGX4', {'ECK': 'result_ck', 'CK': 'clk', 'E': 'result_enable'})
+result_west ('ICGX4', {'ECK': 'result_west_ck', 'CK': 'clk', 'E': 'result_enable'})
+shift_gate ('ICGX4', {'ECK': 'shift_ck', 'CK': 'clk', 'E': 'step_en'})
+shift_east ('ICGX4', {'ECK': 'shift_east_ck', 'CK': 'clk', 'E': 'step_en'})
+top_step ('BUFX16', {'Y': 'step_en', 'A': 'step_en_src'})
+top_clk_tail ('CLKBUFX8', {'Y': 'clk_tail', 'A': 'clk'})
+top_finish ('BUFX4', {'Y': 'finish_en', 'A': 'finish_en_src'})
+result_request ('NAND2X1', {'Y': 'result_enable', 'A': 'core_reset_n', 'B': 'finish_bar'})
+finish_inv ('INVX1', {'Y': 'finish_bar', 'A': 'finish_en'})
+shift_ck 6 6 same flop set True
+shift_east_ck 6 6 same flop set True
+result_ck 4 4 same flop set True
+result_west_ck 4 4 same flop set True
+Matched controller 21/21
++ bash 03_scripts/sim.sh layout
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:30:28 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/clock_xor.v
+	module worklib.CLKXOR2X1:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/icg.v
+	module worklib.ICGX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/lib_complete.v
+	module worklib.AND2X1:v
+		errors: 0, warnings: 0
+	module worklib.AND2X2:v
+		errors: 0, warnings: 0
+	module worklib.AND3X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI211X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI221X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI222X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X1:v
+		errors: 0, warnings: 0
+	module worklib.BUFX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKAND2X2:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX4:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX8:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX1:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKMX2X2:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFX1:v
+		errors: 0, warnings: 0
+	module worklib.INVX1:v
+		errors: 0, warnings: 0
+	module worklib.INVX2:v
+		errors: 0, warnings: 0
+	module worklib.MX2X1:v
+		errors: 0, warnings: 0
+	module worklib.MX4X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR4X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI211X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI22X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X1:v
+		errors: 0, warnings: 0
+	module worklib.ANTENNA:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/top_buffers.v
+	module worklib.BUFX8:v
+		errors: 0, warnings: 0
+	module worklib.BUFX16:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X2:v
+		errors: 0, warnings: 0
+	module worklib.BUFX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/top/routed.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v
+        reset_design();
+                     |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v,151|21): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+            reset_design();
+                         |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v,176|25): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+	module worklib.tb_external:v
+		errors: 0, warnings: 2
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_external
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.MX4X1:v <0x0fc7025d>
+			streams:   0, words:     0
+		worklib.NOR2X2:v <0x394b7fba>
+			streams:   0, words:     0
+		worklib.OAI211X1:v <0x5642cfd3>
+			streams:   0, words:     0
+		worklib.AOI222X1:v <0x5c16685c>
+			streams:   2, words:   951
+		worklib.AND2X2:v <0x31f8b2b8>
+			streams:   0, words:     0
+		worklib.CLKMX2X2:v <0x14df411d>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x7a0c32e1>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x088d4ca1>
+			streams:   0, words:     0
+		worklib.OAI221X1:v <0x2de9b7f9>
+			streams:   0, words:     0
+		worklib.NAND3X1:v <0x17c81e87>
+			streams:   0, words:     0
+		worklib.AOI221X1:v <0x365c6fab>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x01c602e2>
+			streams:   0, words:     0
+		worklib.BUFX2:v <0x265cc1b9>
+			streams:   0, words:     0
+		worklib.BUFX8:v <0x3b24f24d>
+			streams:   0, words:     0
+		worklib.CLKINVX2:v <0x0a20c77e>
+			streams:   0, words:     0
+		worklib.OAI21X1:v <0x6b862f79>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x65bdd798>
+			streams:   0, words:     0
+		worklib.INVX2:v <0x75a6dca6>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x29505111>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x1e2ca75d>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x1b7aff9d>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x1fb5ea30>
+			streams:   0, words:     0
+		worklib.AND2X1:v <0x20a05087>
+			streams:   0, words:     0
+		worklib.AND3X2:v <0x1417863b>
+			streams:   0, words:     0
+		worklib.CLKAND2X2:v <0x5bd5b801>
+			streams:   0, words:     0
+		worklib.DFFX1:v <0x1d32021d>
+			streams:   3, words:   479
+		worklib.NOR2X1:v <0x0a66ddd0>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x567094df>
+			streams:   3, words:   578
+		worklib.ICGX4:v <0x54c0a235>
+			streams:   3, words:   521
+		worklib.NAND2X1:v <0x2cd2f20e>
+			streams:   0, words:     0
+		worklib.INVX1:v <0x21ea1a3c>
+			streams:   0, words:     0
+		worklib.BUFX4:v <0x6c0999e3>
+			streams:   0, words:     0
+		worklib.BUFX16:v <0x25dfa431>
+			streams:   0, words:     0
+		worklib.CLKBUFX8:v <0x5fc8db64>
+			streams:   0, words:     0
+		worklib.viterbi_top:v <0x238a7ea7>
+			streams:   0, words:     0
+		worklib.tb_external:v <0x5abf69d4>
+			streams:   8, words: 22402
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:               292      36
+		Registers:              70      21
+		Scalar wires:          392       -
+		Expanded wires:         16       1
+		Always blocks:          53       4
+		Initial blocks:          2       2
+		Cont. assignments:      66      38
+		Pseudo assignments:      2       -
+		Process Clocks:         48       7
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_external:v
+Loading snapshot worklib.tb_external:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+Simulation complete via $finish(1) at time 3949932600 PS + 0
+/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v:193         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:30:35 +07  (total: 00:00:07)
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
++ bash 03_scripts/power.sh
+VERIFY_COMPLETE
+routed.def 28 signals 30 ports, missing geometry []
+All external signals have routed wires.
+{
+  "setup_ns": 0.164,
+  "hold_ns": 0.067,
+  "cell_um2": 4241.099,
+  "die_um2": 4759.2152,
+  "core_um2": 4566.7512,
+  "power_mW": {
+    "ss": 0.66113128,
+    "tt": 0.83967803,
+    "ff": 1.0011362
+  },
+  "power_below_1mW": false
+}

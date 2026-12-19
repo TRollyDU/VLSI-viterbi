@@ -1,0 +1,5 @@
+setvar mergedTimingModel = TRUE
+ilmModelPostCTS  
+sdc	metric_norm	ff_view	metric_norm_postRoute_ff_view.core.sdc.gz
+sdc	metric_norm	ss_view	metric_norm_postRoute_ss_view.core.sdc.gz
+spef	metric_norm	rc	metric_norm_postRoute_rc.spef.gz

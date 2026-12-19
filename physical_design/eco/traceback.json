@@ -1,0 +1,259 @@
+{
+  "before": "f32f7fb4577e64f23da139933947645e8cc956ee6f49af0b384e042066b288dd",
+  "after": "815f1856b350b7e1ede7ab9632f08e4a6c632e3b28aff9a498352585220d2162",
+  "remove": [],
+  "insert": {},
+  "resize": {},
+  "rewire": {
+    "result_o_reg[7]": {
+      "CK": "result_west_ck"
+    },
+    "result_o_reg[6]": {
+      "CK": "result_west_ck"
+    },
+    "result_o_reg[0]": {
+      "CK": "result_west_ck"
+    },
+    "result_o_reg[1]": {
+      "CK": "result_west_ck"
+    }
+  },
+  "declarations": "module traceback (\n\tclk, result_west_ck, \n\trst_n, \n\tfinish_i, \n\twinner_i, \n\thistory_s0_i, \n\thistory_s1_i, \n\thistory_s2_i, \n\thistory_s3_i, \n\tresult_o);\n   input clk, result_west_ck;\n   input rst_n;\n   input finish_i;\n   input [1:0] winner_i;\n   input [5:0] history_s0_i;\n   input [5:0] history_s1_i;\n   input [5:0] history_s2_i;\n   input [5:0] history_s3_i;\n   output [7:0] result_o;\n\n   // Internal wires\n   wire UNCONNECTED;\n   wire UNCONNECTED0;\n   wire UNCONNECTED1;\n   wire UNCONNECTED2;\n   wire UNCONNECTED3;\n   wire UNCONNECTED4;\n   wire UNCONNECTED5;\n   wire UNCONNECTED6;\n   wire n_0;\n   wire n_1;\n   wire n_2;\n   wire n_3;\n   wire n_4;\n   wire n_5;\n   wire n_6;\n   wire n_7;\n   wire n_8;\n   wire n_9;\n   wire n_10;\n   wire n_11;\n   wire n_12;\n   wire n_13;\n   wire n_14;\n   wire n_15;\n   wire n_16;\n   wire n_17;\n   wire n_18;\n   wire n_19;\n   wire n_20;\n   wire n_21;\n   wire n_22;\n   wire n_23;\n   wire n_24;\n   wire n_25;\n   wire n_26;\n   wire n_27;\n   wire n_28;\n   wire n_29;\n\n   // Module instantiations",
+  "order": {
+    "result_o_reg[7]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g701__2398": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "result_o_reg[6]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g702__5107": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "g704": [
+      "Y",
+      "A"
+    ],
+    "g705__6260": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "result_o_reg[5]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g706__4319": [
+      "Y",
+      "A",
+      "B",
+      "C",
+      "D",
+      "S0",
+      "S1"
+    ],
+    "g708": [
+      "Y",
+      "A"
+    ],
+    "g709__8428": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "g710__5526": [
+      "Y",
+      "A",
+      "B",
+      "C",
+      "D",
+      "S0",
+      "S1"
+    ],
+    "result_o_reg[4]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g712": [
+      "Y",
+      "A"
+    ],
+    "g713__6783": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "result_o_reg[3]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g714__3680": [
+      "Y",
+      "A",
+      "B",
+      "C",
+      "D",
+      "S0",
+      "S1"
+    ],
+    "g716": [
+      "Y",
+      "A"
+    ],
+    "g717__1617": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "result_o_reg[2]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g718__2802": [
+      "Y",
+      "A",
+      "B",
+      "C",
+      "D",
+      "S0",
+      "S1"
+    ],
+    "g720": [
+      "Y",
+      "A"
+    ],
+    "g721__1705": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "g722__5122": [
+      "Y",
+      "A",
+      "B",
+      "C",
+      "D",
+      "S0",
+      "S1"
+    ],
+    "result_o_reg[0]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "result_o_reg[1]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g726__8246": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g727__7098": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g725__6131": [
+      "Y",
+      "A",
+      "B",
+      "C",
+      "D",
+      "S0",
+      "S1"
+    ],
+    "g728__1881": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "g729__5115": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "g730__7482": [
+      "Y",
+      "A",
+      "B",
+      "S0"
+    ],
+    "g731__4733": [
+      "Y",
+      "A",
+      "B",
+      "S0"
+    ],
+    "g732__6161": [
+      "Y",
+      "A",
+      "B",
+      "S0"
+    ],
+    "g733__9315": [
+      "Y",
+      "A",
+      "B",
+      "S0"
+    ],
+    "g735__9945": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g734__2883": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g737": [
+      "Y",
+      "A"
+    ],
+    "g736": [
+      "Y",
+      "A"
+    ]
+  }
+}

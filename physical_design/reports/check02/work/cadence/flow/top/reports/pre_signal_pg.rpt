@@ -1,0 +1,31 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:29:19 2026
+
+Design Name: viterbi_top
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (65.3200, 72.8600)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 4 pthreads
+Net east_local: no routing.
+Net finish_bar: no routing.
+Net result_enable: no routing.
+Net shift_local: no routing.
+Net VDD: dangling Wire.
+Net VSS: dangling Wire.
+
+Begin Summary 
+    4 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.
+    23 Problem(s) (IMPVFC-94): The net has dangling wire(s).
+    27 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 16:29:19 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 27 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 2.000M)
+

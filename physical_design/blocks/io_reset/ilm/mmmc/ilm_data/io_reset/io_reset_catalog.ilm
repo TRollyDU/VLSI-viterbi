@@ -1,0 +1,5 @@
+setvar mergedTimingModel = TRUE
+ilmModelPostCTS  
+sdc	io_reset	ff_view	io_reset_postRoute_ff_view.core.sdc.gz
+sdc	io_reset	ss_view	io_reset_postRoute_ss_view.core.sdc.gz
+spef	io_reset	rc	io_reset_postRoute_rc.spef.gz

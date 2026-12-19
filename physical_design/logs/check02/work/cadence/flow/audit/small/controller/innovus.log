@@ -1,0 +1,421 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
+Options:	-stylus -no_gui -files /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/standalone.tcl 
+Date:		Sat Dec 19 16:24:51 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[16:24:51.445849] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_16688_edabk_tdung_k68_e27uCE.
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+[INFO] Loading Pegasus 24.11 fill procedures
+**WARN: Tk package not loaded. The Pegasus fill DRC monitor is disabled.
+#@ Processing -files option
+@innovus 1> source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/standalone.tcl
+#@ Begin verbose source (pre): source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/standalone.tcl
+@file 1: proc check {} {
+    set_multi_cpu_usage -local_cpu 3
+    read_db $::env(BLOCK_DB)
+    set_interactive_constraint_modes {cons}
+    # Mark the existing locations as placed for ILM export. Do not run placement.
+    if {$::env(EXPORT) eq "yes"} {
+        foreach i [get_db insts] {set_db $i .place_status placed}
+    }
+    set_propagated_clock [all_clocks]
+    extract_rc
+    source $::env(ROOT)/audit_body.tcl
+    audit
+    if {$::env(EXPORT) eq "yes"} {
+        write_ilm -to_dir ilm -model_type timing -opt_stage postcts
+    }
+}
+#% Begin load design ... (date=12/19 16:25:12, mem=678.3M)
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Set Default Input Pin Transition as 0.1 ps.
+Set Using Default Delay Limit as 1000.
+Set Default Input Pin Transition as 0.1 ps.
+Loading design 'controller' saved by 'Innovus' '21.19-s058_1' on 'Sat Dec 19 16:22:29 2026'.
+Starting library reading in 'Multi-threaded flow' (with '3' threads)
+
+Threads Configured:3
+Reading ss timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lib/sky130_ss_1.62_125_nldm.lib.
+Read 112 cells in library sky130_ss_1.62_125.
+Library reading multithread flow ended.
+Starting library reading in 'Multi-threaded flow' (with '3' threads)
+
+Threads Configured:3
+Reading ff timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lib/sky130_ff_1.98_0_nldm.lib.
+Read 112 cells in library sky130_ff_1.98_0.
+Library reading multithread flow ended.
+ss_tc ff_tc tt_tc
+rc
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/libs/lef/sky130_scl_9T.tlef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/libs/lef/sky130_scl_9T.lef ...
+Set DBUPerIGU to M2 pitch 460.
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/libs/lef/sky130_scl_9T_phyCells.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/viewDefinition.tcl
+% Begin Load netlist data ... (date=12/19 16:25:13, mem=705.0M)
+*** Begin netlist parsing (mem=1001.6M) ***
+Created 112 new cells from 2 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/vbin/controller.v.bin'
+Reading binary database version 2 in multi-threaded mode
+
+*** Memory Usage v#1 (Current mem = 1012.652M, initial mem = 486.113M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1012.7M) ***
+% End Load netlist data ... (date=12/19 16:25:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=710.7M, current mem=710.7M)
+Top level cell is controller.
+Hooked 224 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell controller ...
+*** Netlist is unique.
+** info: there are 237 modules.
+** info: there are 21 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 1024.066M, initial mem = 486.113M) ***
+*info: set bottom ioPad orient R0
+Adjusting Core to Bottom to: 0.4600.
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+Loading preference file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/gui.pref.tcl ...
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+Reading floorplan file - /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.fp.gz (mem = 1286.3M).
+% Begin Load floorplan data ... (date=12/19 16:25:14, mem=997.1M)
+*info: reset 30 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 18400 17020)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+ ... processed partition successfully.
+Reading binary special route file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.fp.spr.gz (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:22:27 2026, version: 1)
+Convert 0 swires and 0 svias from compressed groups
+8 swires and 24 svias were compressed
+8 swires and 24 svias were decompressed from small or sparse groups
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=998.4M, current mem=998.4M)
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Delete all existing relative floorplan constraints.
+% End Load floorplan data ... (date=12/19 16:25:15, total cpu=0:00:00.1, real=0:00:01.0, peak res=998.8M, current mem=998.8M)
+Reading congestion map file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.route.congmap.gz ...
+% Begin Load SymbolTable ... (date=12/19 16:25:15, mem=999.0M)
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% End Load SymbolTable ... (date=12/19 16:25:15, total cpu=0:00:00.0, real=0:00:00.0, peak res=999.2M, current mem=999.2M)
+Loading place ...
+% Begin Load placement data ... (date=12/19 16:25:15, mem=998.6M)
+Reading placement file - /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:22:27 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=1289.3M) ***
+Total net length = 3.814e+02 (2.107e+02 1.707e+02) (ext = 8.930e+01)
+% End Load placement data ... (date=12/19 16:25:15, total cpu=0:00:00.0, real=0:00:00.0, peak res=999.2M, current mem=999.2M)
+Reading PG file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on       Sat Dec 19 16:22:27 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1286.3M) ***
+% Begin Load routing data ... (date=12/19 16:25:15, mem=999.3M)
+Reading routing file - /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.route.gz.
+Reading Innovus routing data (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:22:27 2026 Format: 20.1) ...
+*** Total 30 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.0 real=0:00:01.0 mem=1286.3M) ***
+% End Load routing data ... (date=12/19 16:25:16, total cpu=0:00:00.0, real=0:00:01.0, peak res=1000.6M, current mem=999.7M)
+TAT_INFO: restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1289.3M) ***
+Reading dirtyarea snapshot file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller.db.da.gz (Create by Innovus v21.19-s058_1 on Sat Dec 19 16:22:28 2026, version: 6).
+Change floorplan default-technical-site to 'CoreSite'.
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+**WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+Type 'man IMPEXT-2773' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 4.5 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 3.41 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 3.41 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 0.38 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.125 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.125 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.047 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.047 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.029 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ss_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+ 
+ Analysis View: ff_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/19 16:25:16, mem=1004.3M)
+source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/database/controller_power_constraints.tcl
+% End Load power constraints ... (date=12/19 16:25:16, total cpu=0:00:00.0, real=0:00:00.0, peak res=1004.4M, current mem=1004.4M)
+tt_dc ss_dc ff_dc
+% Begin load AAE data ... (date=12/19 16:25:16, mem=1035.5M)
+AAE DB initialization (MEM=1346.92 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/19 16:25:17, total cpu=0:00:00.6, real=0:00:01.0, peak res=1040.8M, current mem=1040.8M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+#% End load design ... (date=12/19 16:25:17, total cpu=0:00:03.3, real=0:00:05.0, peak res=1066.0M, current mem=1041.1M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPEXT-2766          5  The sheet resistance for layer %s is not...
+WARNING   IMPEXT-2773          1  The via resistance between layers %s and...
+WARNING   IMPEXT-2776          4  The via resistance between layers %s and...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+*** Message Summary: 16 warning(s), 0 error(s)
+
+Extraction called for design 'controller' of instances=21 and nets=30 using extraction engine 'pre_route' .
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command set_design_mode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+Type 'man IMPEXT-3530' for more detail.
+pre_route RC Extraction called for design controller.
+RC Extraction called in multi-corner(1) mode.
+**WARN: (IMPEXT-6197):	The Cap table file is not specified. This will result in lower parasitic accuracy when using pre_route extraction or post_route extraction with effort level 'low'. It is recommended to generate the Cap table file using the 'write_cap_table' command and specify it before extraction using 'create_rc_corner/update_rc_corner -cap_table'.
+Type 'man IMPEXT-6197' for more detail.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.0  Real Time: 0:00:00.0  MEM: 1346.918M)
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/audit_body.tcl (pre)
+@file 1: proc audit {} {
+    file mkdir reports
+    foreach {name command} {
+        drc {check_drc -out_file reports/drc_details.rpt}
+        connectivity {check_connectivity -type all -out_file reports/connectivity_details.rpt}
+        signal {check_connectivity -type regular -out_file reports/signal_details.rpt}
+        power_ground {check_connectivity -type special -check_pg_ports -out_file reports/power_ground_details.rpt}
+        placement {check_place reports/placement_details.rpt}
+        antenna {check_process_antenna}
+        setup {report_timing -late -max_paths 100}
+        hold {report_timing -early -max_paths 100}
+        constraints {report_constraint -all_violators}
+        area {report_area}
+        clocks {report_clocks}
+        check_timing {check_timing -verbose}
+    } {redirect -file reports/$name.rpt $command}
+    set f [open reports/geometry.txt w]
+    foreach attr {bbox core_bbox} {puts $f "$attr [get_db current_design .$attr]"}
+    close $f
+    write_sdc reports/native.sdc
+    write_netlist routed.v -flat
+    write_def routed.def -routing
+    puts AUDIT_DONE
+}
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/audit_body.tcl
+Writing Netlist "routed.v" ...
+# of physical inst of cell controller = 0 but actual = 21
+Writing DEF file 'routed.def', current time is Sat Dec 19 16:25:19 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'routed.def' is written, current time is Sat Dec 19 16:25:19 2026 ...
+AUDIT_DONE
+*Info: Derive Interface Logic in Multi-constraint Mode
+*Info: set_db ilm_keep_async false conflicts with set_db timing_analysis_async_checks async setting. set_db ilm_keep_async false will be used in the ILM flow.
+*Info: Using CTE mode ...
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: controller
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (3 T). (MEM=1869.33)
+Total number of fetched objects 28
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+Total number of fetched objects 28
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2015.81 CPU=0:00:00.1 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2015.81 CPU=0:00:00.1 REAL=0:00:00.0)
+Multi-CPU acceleration using 3 CPU(s).
+**WARN: (PRL-848):	"set_multi_cpu_usage" can't be used in added command/script of queueCommandThreaded, the settings will be ignored.
+**WARN: (PRL-848):	"set_multi_cpu_usage" can't be used in added command/script of queueCommandThreaded, the settings will be ignored.
+Ending "collect_all_best_worst_latency_reg" (total cpu=0:00:00.1, real=0:00:01.0, peak res=1192.5M, current mem=1149.6M)
+Ending "collect_all_best_worst_latency_reg" (total cpu=0:00:00.1, real=0:00:01.0, peak res=1192.5M, current mem=1149.7M)
+Multi-CPU acceleration using 3 CPU(s).
+**WARN: (PRL-848):	"set_multi_cpu_usage" can't be used in added command/script of queueCommandThreaded, the settings will be ignored.
+Ending "generate_inter_clock_paths_OLD" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1165.7M, current mem=1147.8M)
+Ending "collect_all_inter_clock_paths" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1682.9M, current mem=1347.1M)
+*** Constant Propagation Marking in Setup Analysis Mode Begin (mem=1921.8M) ***
+*** Constant Propagation Marking End (cpu=0:00:00.0 mem=1921.8M) ***
+*** Clear Unused Logic Marking (cpu=0:00:00.0, mem=1921.8M) ***
+*** Non CTE Mark Clock Nets Begin (mem=1921.8M) ***
+*** Non CTE Mark Clock Nets End (cpu=0:00:00.0 mem=1921.8M) ***
+Deriving Virtual Partition of (controller) using constraint mode cons ...
+*Info: Save Interface Logic -- Timing Model (Hold Analysis Views)
+Creating directory ilm/mmmc/ilm_data.
+Creating directory ilm/mmmc/ilm_data/controller/.
+*Info: Output core boundary SDC for view ff_view ....
+Writing constant & min slew constraints to file ilm/mmmc/ilm_data/controller/controller_postRoute_ff_view.core.sdc.gz
+*Info: Total 0 terms are set as logic 1.
+*Info: Total 0 terms are set as logic 0.
+*Info: Total 3 terms are unused input.
+*Info: Total 3 terms has min slew annotated.
+*** Commit Timing View Marking (cpu=0:00:00.0, mem=1921.8M) ***
+*** Clear Unused Logic Marking (cpu=0:00:00.0, mem=1921.8M) ***
+*Info: Save Interface Logic -- Timing Model (Setup Analysis Views)
+*Info: Output core boundary SDC for view ss_view ....
+Writing constant & max slew constraints to file ilm/mmmc/ilm_data/controller/controller_postRoute_ss_view.core.sdc.gz
+*Info: Total 0 terms are set as logic 1.
+*Info: Total 0 terms are set as logic 0.
+*Info: Total 3 terms are unused input.
+*Info: Total 3 terms has max slew annotated.
+*** Marking     3/21 (14%) insts as TAIgnored.
+*** Marking     5/28 (17%) nets as TAIgnored.
+*** Commit Timing View Marking (cpu=0:00:00.0, mem=1921.8M) ***
+*Info: Output ILM verilog netlist ....
+write_netlist Option: -hier ilm/mmmc/ilm_data/controller/controller_postRoute.v.gz
+Processing hierarchical netlist marking ...
+*** Hierarhical netlist marking finished (cpu=0:00:00.0, mem=1921.8M) ***
+Dumping netlist ...
+Processing hierarchical netlist marking ...
+Hierarchical netlist marking finished (cpu=0:00:00.0, mem=1921.8M)
+*: Write Placement file (cpu=0:00:00.0, mem=1921.8M)
+*Info: Output ILM design DEF ....
+Writing DEF file 'ilm/mmmc/ilm_data/controller/controller_postRoute.def.gz', current time is Sat Dec 19 16:25:21 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'ilm/mmmc/ilm_data/controller/controller_postRoute.def.gz' is written, current time is Sat Dec 19 16:25:21 2026 ...
+*Info: Output ILM parasitic SPEF ....
+*** Clear Unused Logic Marking (cpu=0:00:00.0, mem=1921.8M) ***
+-----------------------------------------------------------------------------------
+	write_ilm Summary
+-----------------------------------------------------------------------------------
+Model      	Reduced Instances         Reduced Registers
+-----------------------------------------------------------------------------------
+ilm_data	3/21 (14%) 	0/4 (0%)
+si_data 	0/0 (N/A%) 	0/0 (N/A%)
+-----------------------------------------------------------------------------------
+Ending "write_ilm" (total cpu=0:00:00.7, real=0:00:02.0, peak res=1682.9M, current mem=1348.0M)
+@file 17: if {[catch check msg opts]} {...}
+@file 18: exit 0
+
+*** Memory Usage v#1 (Current mem = 1854.805M, initial mem = 486.113M) ***
+*** Message Summary: 20 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:26.6, real=0:00:31.0, mem=1854.8M) ---

@@ -1,0 +1,11 @@
+Netlist text matches after whitespace and line-comment normalization: 1
+setup_ns            0.164        0.164            0
+hold_ns             0.067        0.067            0
+cell_um2         4241.099     4241.099            0
+instances             290          290            0
+ss_mW          0.66113128   0.66113128            0
+tt_mW          0.83967803   0.83967803            0
+ff_mW          1.00113620   1.00113620            0
+die_um2         4759.2152    4759.2152            0
+core_um2        4566.7512    4566.7512            0
+Gate5 check02: physical checks passed, 0 numerical differences

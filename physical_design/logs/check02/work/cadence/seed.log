@@ -1,0 +1,534 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
+Options:	-stylus -files /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/demo.tcl 
+Date:		Sat Dec 19 16:27:31 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[16:27:31.445857] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_46051_edabk_tdung_k68_oJQU8R.
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+[INFO] Loading Pegasus 24.11 fill procedures
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/demo.tcl
+#@ Begin verbose source (pre): source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/demo.tcl
+@file 1: source $::env(S)/lab.tcl
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/lab.tcl (pre)
+@file 1: set S $::env(S)
+@file 2: set root $::env(ROOT)
+@file 3: set ::env(COMPACT_SOURCE_ONLY) 1
+@file 4: set ::lab_mode 1
+@file 5: proc begin_block {name} {
+    if {$name ni {controller history io_reset metric_norm traceback}} {error "Unknown block"}
+    if {[llength [get_db designs]]} {error "Save and reset_design first"}
+    cd $::env(BLOCKS)/$name
+    if {[file exists database]} {error "Existing database. Use a fresh working directory"}
+    if {![file exists netlist.v]} {error "Run eco.sh first"}
+    set ::block $name
+    file mkdir reports
+    puts "BEGIN $name [pwd]"
+}
+@file 15: proc see {path {count 15}} {
+    set fp [open $path r]
+    while {$count>0 && [gets $fp line]>=0} {puts $line; incr count -1}
+    close $fp
+}
+@file 20: proc step {name} {
+    puts ">>> $name"
+    uplevel #0 [list source $::env(S)/$name.tcl]
+    puts "DONE $name"
+}
+@file 25: proc snap {name} {
+    gui_fit
+    update
+    after 400
+    update
+    set image $::env(W)/images/$name.png
+    if {[info exists ::env(LAB_CAPTURE)]} {
+        exec import -window root $image
+    } else {
+        gui_dump_picture $image
+    }
+    puts "IMAGE $image"
+}
+@file 38: puts "READY: begin_block controller"
+READY: begin_block controller
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/lab.tcl
+>>> 20_top
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/20_top.tcl (pre)
+@file 1: if {[llength [get_db designs]]} {...}
+@file 2: cd $::env(ROOT)/top
+@file 3: source ../seed.tcl
+#@ Begin verbose source ../seed.tcl (pre)
+@file 1: proc setup {family root} {
+    set lib $::env(LAB)/01_inputs/lef
+    set files [list $lib/sky130_scl_9T.tlef $lib/sky130_scl_9T.lef $lib/sky130_scl_9T_phyCells.lef]
+    set dirs {}
+    foreach b {controller history io_reset metric_norm traceback} {
+        set d $::env(BLOCKS)/$b
+        lappend dirs -block_dir $d/database
+        lappend files [lindex [glob $d/abstract.lef $d/outputs_hybrid.lef] 0]
+    }
+    return [list CoreSite VDD VSS $files $dirs]
+}
+@file 12: proc power_bind {family p g} {
+    if {$family eq "hd"} {
+        foreach {pin net} [list VPWR $p VPB $p VGND $g VNB $g] {
+            connect_global_net $net -type pg_pin -pin_base_name $pin -inst_base_name * -override -netlist_override
+        }
+    } else {
+        foreach net [list $p $g] {connect_global_net $net -type pg_pin -pin_base_name $net -inst_base_name * -override -netlist_override}
+    }
+}
+#@ End verbose source ../seed.tcl
+@file 4:
+@file 5: set family $::env(FAMILY)
+@file 6: set root $::env(ROOT)
+@file 7: set fdir $root
+@file 8: lassign [setup $family $root] site p g files dirs
+@@file 9: set_multi_cpu_usage -local_cpu 4
+@@file 10: set_db init_power_nets [list $p]
+@@file 11: set_db init_ground_nets [list $g]
+@@file 12: read_mmmc [file join $fdir mmmc.tcl]
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/mmmc.tcl (pre)
+@file 1: if {![namespace exists ::IMEX]} {
+@file 1: namespace eval ::IMEX {} 
+@file 1: }
+@file 2: set ::IMEX::libVar $::env(LAB)/01_inputs
+@@file 3: create_library_set -name ss\
+   -timing\
+    [list ${::IMEX::libVar}/lib/sky130_ss_1.62_125_nldm.lib]
+@@file 6: create_library_set -name tt\
+   -timing\
+    [list ${::IMEX::libVar}/lib/sky130_tt_1.8_25_nldm.lib]
+@@file 9: create_library_set -name ff\
+   -timing\
+    [list ${::IMEX::libVar}/lib/sky130_ff_1.98_0_nldm.lib]
+@@file 12: create_timing_condition -name ss_tc\
+   -library_sets [list ss]
+@@file 14: create_timing_condition -name ff_tc\
+   -library_sets [list ff]
+@@file 16: create_timing_condition -name tt_tc\
+   -library_sets [list tt]
+@@file 18: create_rc_corner -name rc\
+   -pre_route_res 1\
+   -post_route_res 1\
+   -pre_route_cap 1\
+   -post_route_cap 1\
+   -post_route_cross_cap 1\
+   -pre_route_clock_res 0\
+   -pre_route_clock_cap 0
+@@file 26: create_delay_corner -name tt_dc\
+   -timing_condition {tt_tc}\
+   -rc_corner rc
+@@file 29: create_delay_corner -name ss_dc\
+   -timing_condition {ss_tc}\
+   -rc_corner rc
+@@file 32: create_delay_corner -name ff_dc\
+   -timing_condition {ff_tc}\
+   -rc_corner rc
+@@file 35: create_constraint_mode -name cons\
+   -sdc_files\
+    [list [file join [file dirname [file normalize [info script]]] top.sdc]]
+@@file 38: create_analysis_view -name ff_view -constraint_mode cons -delay_corner ff_dc
+@@file 39: create_analysis_view -name ss_view -constraint_mode cons -delay_corner ss_dc
+@@file 40: create_analysis_view -name tt_view -constraint_mode cons -delay_corner tt_dc
+@@file 41: set_analysis_view -setup [list ss_view] -hold [list ff_view]
+@file 42: catch {set_interactive_constraint_mode [list cons] }
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/mmmc.tcl
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+
+Threads Configured:4
+Reading ss timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lib/sky130_ss_1.62_125_nldm.lib.
+Read 112 cells in library sky130_ss_1.62_125.
+Library reading multithread flow ended.
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+
+Threads Configured:4
+Reading ff timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lib/sky130_ff_1.98_0_nldm.lib.
+Read 112 cells in library sky130_ff_1.98_0.
+Library reading multithread flow ended.
+@@file 13: read_physical -lef $files
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lef/sky130_scl_9T.tlef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lef/sky130_scl_9T.lef ...
+Set DBUPerIGU to M2 pitch 460.
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/lef/sky130_scl_9T_phyCells.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/controller/abstract.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/history/abstract.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/io_reset/abstract.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/metric_norm/abstract.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/small/traceback/abstract.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+@@file 14: read_netlist [file join $fdir wrapper.v]
+#% Begin Load netlist data ... (date=12/19 16:27:58, mem=772.8M)
+*** Begin netlist parsing (mem=1182.1M) ***
+Created 112 new cells from 2 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/wrapper.v'
+
+*** Memory Usage v#1 (Current mem = 1182.066M, initial mem = 486.113M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1182.1M) ***
+#% End Load netlist data ... (date=12/19 16:27:58, total cpu=0:00:00.0, real=0:00:00.0, peak res=778.6M, current mem=778.6M)
+Top level cell is viterbi_top.
+Hooked 224 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell viterbi_top ...
+*** Netlist is unique.
+** info: there are 242 modules.
+** info: there are 11 stdCell insts.
+** info: there are 5 macros.
+
+*** Memory Usage v#1 (Current mem = 1208.480M, initial mem = 486.113M) ***
+@@file 15: init_design
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+**WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+Type 'man IMPEXT-2773' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 4.5 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 3.41 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 3.41 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 0.38 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.125 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.125 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.047 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.047 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.029 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ss_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+ 
+ Analysis View: ff_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+*Info: initialize multi-corner CTS.
+Reading timing constraints file '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/top.sdc' ...
+Current (total cpu=0:00:28.1, real=0:00:28.0, peak res=1074.1M, current mem=1074.1M)
+viterbi_top
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1093.6M, current mem=1093.6M)
+Current (total cpu=0:00:28.2, real=0:00:28.0, peak res=1093.6M, current mem=1093.6M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@file 16: puts "Top instances [get_db insts .name]"
+Top instances top_clk_tail top_step top_finish finish_inv result_request result_gate result_west shift_gate shift_east drive_s2 drive_s3 io_reset controller metric_norm history traceback
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/20_top.tcl
+DONE 20_top
+IMAGE /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/images/top_20_top.png
+>>> 21_floor
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/21_floor.tcl (pre)
+@file 1: source $::env(GEOMETRY)
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/top/geometry.tcl (pre)
+@file 1: set fp_die {65.32 72.86 0.92 0.46 0.92 0.46}
+@file 2: set fp_blocks {traceback 0.92 4.93 controller 34.50 4.93 io_reset 52.90 4.93 history 0.92 26.40 metric_norm 26.22 26.40}
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/top/geometry.tcl
+@@file 2: create_floorplan -no_snap_to_grid -site $site -die_size $fp_die
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+@file 3: lassign $fp_die width height
+@file 4: source $root/pins.tcl
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/pins.tcl (pre)
+@file 1: # Reserve external tracks before fixing the five macro rectangles.
+@@file 2: set_db assign_pins_edit_in_batch true
+@file 3: proc bus_pin {name x y} {
+    edit_pin -pin $name -assign [list $x $y] -layer met2 -pin_depth 0.34 -pin_width 0.24 -snap track -fixed_pin true
+}
+@file 6: proc side_pin {name x y} {
+    edit_pin -pin $name -assign [list $x $y] -layer met3 -pin_depth 0.64 -pin_width 0.4 -snap track -fixed_pin true
+}
+@file 9: foreach {i x} {5 15 9 22 10 11 11 20 12 35 13 33 14 31 15 29} {
+    bus_pin [format {input_data[%d]} $i] $x $height
+}
+**WARN: (IMPPTN-3304):	Pin input_data[5] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[9] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[10] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[11] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[12] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[13] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[14] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[15] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+@file 12: foreach {i y} {0 31 1 42 2 27 3 45 4 29 6 35 7 39 8 25} {
+    side_pin [format {input_data[%d]} $i] 0 $y
+}
+**WARN: (IMPPTN-3304):	Pin input_data[0] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[1] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[2] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[3] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[4] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[6] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[7] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin input_data[8] has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+@file 15: foreach {i x} {0 8 1 4 2 26 3 30 4 24 5 18 6 14 7 11} {
+    bus_pin [format {output_data[%d]} $i] $x 0
+}
+**WARN: (IMPPTN-3304):	Pin output_data[0] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[1] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[2] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[3] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[4] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[5] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[6] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin output_data[7] has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+@file 18: foreach {name y} {output_done 6 rstn 10 viterbi_enable 15} {
+    side_pin $name $width $y
+}
+**WARN: (IMPPTN-3304):	Pin output_done has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin rstn has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+**WARN: (IMPPTN-3304):	Pin viterbi_enable has depth 0.64000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+@file 21: bus_pin clk 42 0
+**WARN: (IMPPTN-3304):	Pin clk has depth 0.34000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1543.1M).
+@@file 22: set_db assign_pins_edit_in_batch false
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/flow/pins.tcl
+@file 5: puts "DIE [get_db current_design .bbox]"
+DIE {0.0 0.0 65.32 72.86}
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/21_floor.tcl
+DONE 21_floor
+IMAGE /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/images/top_21_floor.png
+>>> 22_seed
+#@ Begin verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/22_seed.tcl (pre)
+@file 1: set f [open extents.tsv w]
+@file 2: foreach {b x y} $fp_blocks {
+    place_inst $b $x $y r0 -fixed
+    set inst [get_db insts $b]
+    puts $f "$b\t[get_db $inst .location]\t[get_db $inst .bbox]"
+}
+@file 7: puts $f "die\t[get_db current_design .bbox]"
+@file 8: puts $f "core\t[get_db current_design .core_bbox]"
+@file 9: close $f
+@file 10: power_bind $family $p $g
+@file 11: if {$family eq "hd"} {...
+@file 18: } else {
+@file 19: foreach {n x} {shift_gate 1.38 drive_s2 9.20 result_west 14.26 drive_s3 22.08 shift_east 27.14 result_gate 34.96 result_request 42.78 finish_inv 44.62 top_step 46.00 top_clk_tail 55.20 top_finish 60.26} {
+        set inst [get_db insts $n]
+        if {[llength $inst] != 1} {error "Missing top drive cell $n"}
+        set_db $inst .dont_touch true
+        place_inst $n $x 0.46 mx -fixed
+    }
+**WARN: (IMPFP-3938):	Height of site "CoreSite" is odd times of std.Cell height, so ignoring it's X-symmetry.
+@file 25: }
+@@file 26: redirect -file placement.rpt {check_place placement_details.rpt}
+@@file 27: redirect -file fp_tracks.rpt {check_floorplan}
+@@file 28: write_db seed -def -verilog
+#% Begin save design ... (date=12/19 16:28:01, mem=1238.7M)
+% Begin Save ccopt configuration ... (date=12/19 16:28:01, mem=1238.7M)
+% End Save ccopt configuration ... (date=12/19 16:28:01, total cpu=0:00:00.0, real=0:00:00.0, peak res=1239.7M, current mem=1239.7M)
+% Begin Save netlist data ... (date=12/19 16:28:01, mem=1239.7M)
+Writing Binary DB to seed/vbin/viterbi_top.v.bin in multi-threaded mode...
+% End Save netlist data ... (date=12/19 16:28:01, total cpu=0:00:00.0, real=0:00:00.0, peak res=1242.4M, current mem=1242.4M)
+Writing Netlist "seed/viterbi_top.v.gz" ...
+Saving symbol-table file in separate thread ...
+Saving congestion map file in separate thread ...
+Saving congestion map file seed/viterbi_top.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/19 16:28:01, mem=1243.3M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/19 16:28:01, total cpu=0:00:00.0, real=0:00:01.0, peak res=1243.3M, current mem=1243.3M)
+Saving preference file seed/gui.pref.tcl ...
+Saving mode setting ...
+Saving root attributes to be loaded post write_db ...
+Saving global file ...
+Saving root attributes to be loaded previous write_db ...
+Saving Drc markers ...
+... 2 markers are saved ...
+... 0 geometry drc markers are saved ...
+... 0 antenna drc markers are saved ...
+% Begin Save routing data ... (date=12/19 16:28:04, mem=1250.8M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1864.3M) ***
+% End Save routing data ... (date=12/19 16:28:04, total cpu=0:00:00.1, real=0:00:00.0, peak res=1250.8M, current mem=1250.8M)
+Saving Def ...
+Writing DEF file 'seed/viterbi_top.def.gz', current time is Sat Dec 19 16:28:04 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'seed/viterbi_top.def.gz' is written, current time is Sat Dec 19 16:28:05 2026 ...
+Saving special route data file in separate thread ...
+Saving PG file in separate thread ...
+Saving placement file in separate thread ...
+Saving PG file seed/viterbi_top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:28:05 2026)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+TAT_INFO: ::saveSpecialRoute REAL = 0 : CPU = 0 : MEM = 0.
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1875.3M) ***
+TAT_INFO: ::savePGFile REAL = 0 : CPU = 0 : MEM = 0.
+TAT_INFO: ::savePlace REAL = 0 : CPU = 0 : MEM = 0.
+Saving property file seed/viterbi_top.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1875.3M) ***
+TAT_INFO: ::db::saveSymbolTable REAL = 1 : CPU = 0 : MEM = 0.
+TAT_INFO: ::saveCongMap REAL = 1 : CPU = 0 : MEM = 0.
+% Begin Save power constraints data ... (date=12/19 16:28:05, mem=1253.0M)
+% End Save power constraints data ... (date=12/19 16:28:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=1253.1M, current mem=1253.1M)
+Generated self-contained design seed
+#% End save design ... (date=12/19 16:28:06, total cpu=0:00:02.0, real=0:00:05.0, peak res=1282.0M, current mem=1254.3M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+@@file 29: write_def seed.def -floorplan
+Writing DEF file 'seed.def', current time is Sat Dec 19 16:28:06 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'seed.def' is written, current time is Sat Dec 19 16:28:06 2026 ...
+@file 30: puts SEED_DONE
+SEED_DONE
+@file 31: see extents.tsv
+traceback	{0.92 4.93}	{0.92 4.93 34.5 26.09}
+controller	{34.5 4.93}	{34.5 4.93 52.9 21.95}
+io_reset	{52.9 4.93}	{52.9 4.93 63.94 21.95}
+history	{0.92 26.4}	{0.92 26.4 26.22 72.4}
+metric_norm	{26.22 26.4}	{26.22 26.4 64.4 72.4}
+die	{0.0 0.0 65.32 72.86}
+core	{0.92 0.46 64.4 72.4}
+#@ End verbose source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/03_scripts/22_seed.tcl
+DONE 22_seed
+IMAGE /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/images/top_22_seed.png
+@file 2: if {[catch {
+@file 3:     gui_show
+@file 4:     if {$::env(PHASE) eq "blocks"} {
+@file 5:         foreach name $::env(LIST) {
+@file 6:             begin_block $name
+@file 7:             step 10_init
+@file 8:             step 11_floor
+@file 9:             snap ${name}_floor
+@file 10:             step 12_place
+@file 11:             snap ${name}_place
+@file 12:             step 13_pg
+@file 13:             snap ${name}_pg
+@file 14:             step 14_route
+@file 15:             snap ${name}_route
+@file 16:             step 15_export
+@file 17:             reset_design
+@file 18:         }
+@file 19:     } else {
+@file 20:         foreach part $::env(LIST) {
+@file 21:             step $part
+@file 22:             if {$part ne "26_deliver"} {snap top_$part}
+@file 23:         }
+@file 24:     }
+@file 25: } msg opts]} {...}
+@file 29: puts LAB_COMPLETE
+LAB_COMPLETE
+@file 30: exit 0
+
+*** Memory Usage v#1 (Current mem = 1895.602M, initial mem = 486.113M) ***
+*** Message Summary: 52 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:31.2, real=0:00:35.0, mem=1895.6M) ---
+

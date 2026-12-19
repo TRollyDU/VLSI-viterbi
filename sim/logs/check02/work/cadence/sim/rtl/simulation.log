@@ -1,0 +1,81 @@
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:19:51 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/compact_gray_pair.v
+	module worklib.compact_gray_pair:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/controller.v
+	module worklib.controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/history.v
+	module worklib.history:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/io_reset.v
+	module worklib.io_reset:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/metric_norm.v
+	module worklib.metric_norm:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/r_sync.v
+	module worklib.r_sync:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/traceback.v
+	module worklib.traceback:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/01_inputs/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v
+        reset_design();
+                     |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v,151|21): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+            reset_design();
+                         |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v,176|25): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+	module worklib.tb_external:v
+		errors: 0, warnings: 2
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_external
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.traceback:v <0x3a611501>
+			streams:   4, words:  5770
+		worklib.history:v <0x4f620865>
+			streams:   5, words:  2381
+		worklib.compact_gray_pair:v <0x265568e2>
+			streams:  12, words:  7163
+		worklib.metric_norm:v <0x57e6aa7c>
+			streams:  23, words: 12726
+		worklib.controller:v <0x67d1d157>
+			streams:   5, words:  2061
+		worklib.r_sync:v <0x6321dce6>
+			streams:   3, words:   793
+		worklib.io_reset:v <0x5ea7c172>
+			streams:   4, words:   834
+		worklib.tb_external:v <0x7c0865e9>
+			streams:   8, words: 22001
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                10       9
+		Registers:              41      41
+		Scalar wires:           41       -
+		Expanded wires:         16       1
+		Vectored wires:         32       -
+		Always blocks:           7       7
+		Initial blocks:          2       2
+		Cont. assignments:      35      48
+		Pseudo assignments:      6       -
+		Process Clocks:          6       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_external:v
+Loading snapshot worklib.tb_external:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+Simulation complete via $finish(1) at time 3949932600 PS + 0
+/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v:193         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:19:54 +07  (total: 00:00:03)

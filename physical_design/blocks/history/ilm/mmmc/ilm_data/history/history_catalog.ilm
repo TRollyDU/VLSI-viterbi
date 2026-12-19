@@ -1,0 +1,5 @@
+setvar mergedTimingModel = TRUE
+ilmModelPostCTS  
+sdc	history	ff_view	history_postRoute_ff_view.core.sdc.gz
+sdc	history	ss_view	history_postRoute_ss_view.core.sdc.gz
+spef	history	rc	history_postRoute_rc.spef.gz

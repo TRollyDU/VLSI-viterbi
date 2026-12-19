@@ -1,0 +1,8 @@
+    Hinst Name       Module Name          Inst Count           Total Area
+----------------------------------------------------------------------
+viterbi_top                                      290             4241.099
+ controller          controller                   21              297.086
+ history             history                      52             1129.309
+ io_reset            io_reset                      7              173.300
+ metric_norm         metric_norm                 161             1698.725
+ traceback           traceback                    38              687.488

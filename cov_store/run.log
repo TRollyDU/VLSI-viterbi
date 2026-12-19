@@ -1,0 +1,43 @@
+Reading pref.tcl
+
+# 2021.2_1
+
+# vsim -c -coverage -voptargs="+acc" work.tb_external -do "onerror {quit -code 2}; onfinish stop; run -all; coverage save rtl.ucdb; quit -f" 
+# Start time: 11:36:09 on Dec 19,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_external(fast)
+# Loading work.viterbi_top(fast)
+# Loading work.io_reset(fast)
+# Loading work.r_sync(fast)
+# Loading work.controller(fast)
+# Loading work.metric_norm(fast)
+# Loading work.compact_gray_pair(fast)
+# Loading work.history(fast)
+# Loading work.traceback(fast)
+# onerror {quit -code 2}
+#  Warning: onerror command for use within macro
+#  onfinish stop
+#  run -all
+# PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+# ** Note: $finish    : /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/02_test/tb_external.v(193)
+#    Time: 3949932600 ps  Iteration: 0  Instance: /tb_external
+# Break in Module tb_external at /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/02_test/tb_external.v line 193
+# Stopped at /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/02_test/tb_external.v line 193
+#  coverage save rtl.ucdb
+#  quit -f
+# End time: 11:36:16 on Dec 19,2026, Elapsed time: 0:00:07
+# Errors: 0, Warnings: 0

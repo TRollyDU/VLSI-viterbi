@@ -1,0 +1,8 @@
+Estimated cell power/ground rail width = 0.517 um
+
+Begin checking placement ... (start mem=2412.5M, init mem=2412.6M)
+*info: Placed = 303            (Fixed = 11)
+*info: Unplaced = 0           
+Placement Density:99.58%(4024/4041)
+Placement Density (including fixed std cells):99.60%(4279/4296)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2380.5M)

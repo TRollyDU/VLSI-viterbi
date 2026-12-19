@@ -1,0 +1,1 @@
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814

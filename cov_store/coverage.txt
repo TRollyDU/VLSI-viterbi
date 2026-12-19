@@ -1,0 +1,1013 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_external/dut/io_reset/reset_ins
+=== Design Unit: work.r_sync
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/io_reset/reset_ins
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/r_sync.v
+------------------------------------IF Branch------------------------------------
+    12                                        60     Count coming in to IF
+    12              1                         24     
+    15              1                         36     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/io_reset/reset_ins --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/r_sync.v
+    11              1                         60     
+    13              1                         24     
+    14              1                         24     
+    16              1                         36     
+    17              1                         36     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         10        10         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/io_reset/reset_ins --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =          5 
+Toggled Node Count   =          5 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (10 of 10 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/io_reset
+=== Design Unit: work.io_reset
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/io_reset
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/io_reset.v
+------------------------------------IF Branch------------------------------------
+    26                                    197492     Count coming in to IF
+    26              1                         27     
+    28              1                     197465     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      5         5         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_external/dut/io_reset --
+
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/io_reset.v
+----------------Focused Expression View-----------------
+Line       15 Item    1  ((enable_i && reset_n) && ready_i)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       16 Item    1  (core_done && reset_n)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       6         6         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/io_reset --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/io_reset.v
+    15              1                     263394     
+    16              1                     131656     
+    24              1                     197492     
+    25              1                     197492     
+    27              1                         27     
+    29              1                     197465     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         20        20         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/io_reset --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         10 
+Toggled Node Count   =         10 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (20 of 20 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/controller
+=== Design Unit: work.controller
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         4         4         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/controller
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/controller.v
+------------------------------------IF Branch------------------------------------
+    27                                    789882     Count coming in to IF
+    27              1                         23     
+    29              1                     789859     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    41                                   1184776     Count coming in to IF
+    41              1                     394920     
+    41              2                     789856     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     18        18         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_external/dut/controller --
+
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/controller.v
+----------------Focused Expression View-----------------
+Line       36 Item    1  (current_state == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       38 Item    1  (~current_state[0] && (start || ~idle_now))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       39 Item    1  (current_state[1] ^ current_state[0])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       40 Item    1  (~current_state[3] && (current_state[2] ^ carry))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       41 Item    1  (carry? current_state[2]: current_state[3])
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       44 Item    1  (rst_n && idle_now)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       45 Item    1  (current_state == 1)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       46 Item    1  (~current_state[3] && |current_state[2:1])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       47 Item    1  (current_state == 11)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/controller --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/controller.v
+    26              1                     789882     
+    28              1                         23     
+    30              1                     789859     
+    36              1                     789857     
+    37              1                     789857     
+    38              1                    1053183     
+    39              1                     789857     
+    40              1                    1184778     
+    41              1                    1184778     
+    44              1                     131675     
+    45              1                     789857     
+    46              1                     789857     
+    47              1                     789857     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         34        34         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/controller --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         17 
+Toggled Node Count   =         17 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (34 of 34 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/metric_norm/pair_02
+=== Design Unit: work.compact_gray_pair
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        24        24         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/metric_norm/pair_02
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/compact_gray_pair.v
+------------------------------------IF Branch------------------------------------
+    26                                    644394     Count coming in to IF
+    26              1                     263781     
+    26              2                     380613     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    27                                    829879     Count coming in to IF
+    27              1                     351159     
+    27              2                     478720     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                    542381     Count coming in to IF
+    28              1                     218728     
+    29              1                     323653     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    30                                    549586     Count coming in to IF
+    30              1                     210138     
+    31              1                     339448     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                   1020920     Count coming in to IF
+    32              1                     494596     
+    32              2                     526324     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                    526324     Count coming in to IF
+    32              3                     265036     
+    32              4                     261288     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                   1020920     Count coming in to IF
+    33              1                     494596     
+    33              2                     526324     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                    526324     Count coming in to IF
+    33              3                     265036     
+    33              4                     261288     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                    395106     Count coming in to IF
+    34              1                     188098     
+    34              2                     207008     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                    207008     Count coming in to IF
+    34              3                     105138     
+    34              4                     101870     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                    395106     Count coming in to IF
+    35              1                     188098     
+    35              2                     207008     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                    207008     Count coming in to IF
+    35              3                     105138     
+    35              4                     101870     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     26        21         5    80.76%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_external/dut/metric_norm/pair_02 --
+
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/compact_gray_pair.v
+-----------Focused Expression View (Bimodal)------------
+Line       20 Item    1  (((pm_a[1] & ~pm_b[1]) | ((pm_a[1] | pm_a[0]) & (pm_b[1] ~| pm_b[0]))) | ((~pm_a[0] & pm_a[1]) & (pm_b[1] ~& ~pm_b[0])))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (((pm_a[0] | pm_b[1]) ~| pm_b[0]) & pm_a[1])
+Expression totals: 2 of 4 input terms covered = 50.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+     pm_a[0]         Y
+     pm_b[1]         N  '_1' not hit             Hit '_1'
+     pm_b[0]         N  '_1' not hit             Hit '_1'
+     pm_a[1]         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  pm_a[0]_0             (pm_a[1] && ~pm_b[0] && ~pm_b[1])
+  Row   2:          1  pm_a[0]_1             (pm_a[1] && ~pm_b[0] && ~pm_b[1])
+  Row   3:          1  pm_b[1]_0             (pm_a[1] && ~pm_b[0] && ~pm_a[0])
+  Row   4:    ***0***  pm_b[1]_1             (pm_a[1] && ~pm_b[0] && ~pm_a[0])
+  Row   5:          1  pm_b[0]_0             (pm_a[1] && ~(pm_a[0] | pm_b[1]))
+  Row   6:    ***0***  pm_b[0]_1             (pm_a[1] && ~(pm_a[0] | pm_b[1]))
+  Row   7:          1  pm_a[1]_0             ((pm_a[0] | pm_b[1]) ~| pm_b[0])
+  Row   8:          1  pm_a[1]_1             ((pm_a[0] | pm_b[1]) ~| pm_b[0])
+
+----------------Focused Expression View-----------------
+Line       24 Item    1  ((~pm_b[1] | pm_a[1]) | (pm_a[0] & pm_b[0]))
+Expression totals: 3 of 4 input terms covered = 75.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+     pm_b[1]         Y
+     pm_a[1]         Y
+     pm_a[0]         Y
+     pm_b[0]         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  pm_b[1]_0             (~(pm_a[0] & pm_b[0]) && ~pm_a[1])
+  Row   2:          1  pm_b[1]_1             (~(pm_a[0] & pm_b[0]) && ~pm_a[1])
+  Row   3:          1  pm_a[1]_0             (~(pm_a[0] & pm_b[0]) && pm_b[1])
+  Row   4:          1  pm_a[1]_1             (~(pm_a[0] & pm_b[0]) && pm_b[1])
+  Row   5:          1  pm_a[0]_0             (~(~pm_b[1] | pm_a[1]) && pm_b[0])
+  Row   6:          1  pm_a[0]_1             (~(~pm_b[1] | pm_a[1]) && pm_b[0])
+  Row   7:    ***0***  pm_b[0]_0             (~(~pm_b[1] | pm_a[1]) && pm_a[0])
+  Row   8:          1  pm_b[0]_1             (~(~pm_b[1] | pm_a[1]) && pm_a[0])
+
+----------------Focused Expression View-----------------
+Line       25 Item    1  (((pm_b[0] | pm_a[1]) ~| pm_a[0]) & pm_b[1])
+Expression totals: 2 of 4 input terms covered = 50.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+     pm_b[0]         Y
+     pm_a[1]         N  '_1' not hit             Hit '_1'
+     pm_a[0]         N  '_1' not hit             Hit '_1'
+     pm_b[1]         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  pm_b[0]_0             (pm_b[1] && ~pm_a[0] && ~pm_a[1])
+  Row   2:          1  pm_b[0]_1             (pm_b[1] && ~pm_a[0] && ~pm_a[1])
+  Row   3:          1  pm_a[1]_0             (pm_b[1] && ~pm_a[0] && ~pm_b[0])
+  Row   4:    ***0***  pm_a[1]_1             (pm_b[1] && ~pm_a[0] && ~pm_b[0])
+  Row   5:          1  pm_a[0]_0             (pm_b[1] && ~(pm_b[0] | pm_a[1]))
+  Row   6:    ***0***  pm_a[0]_1             (pm_b[1] && ~(pm_b[0] | pm_a[1]))
+  Row   7:          1  pm_b[1]_0             ((pm_b[0] | pm_a[1]) ~| pm_a[0])
+  Row   8:          1  pm_b[1]_1             ((pm_b[0] | pm_a[1]) ~| pm_a[0])
+
+-----------Focused Expression View (Bimodal)------------
+Line       34 Item    1  (metric[0]? gt_zero: (metric[1]? gt_minus2: gt_plus2))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       35 Item    1  (metric[0]? gt_zero: (metric[1]? gt_plus2: gt_minus2))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      12        12         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/metric_norm/pair_02 --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/compact_gray_pair.v
+    20              1                     414368     
+    23              1                     414368     
+    24              1                     414368     
+    25              1                     414368     
+    26              1                     644396     
+    27              1                     829881     
+    28              1                     542384     
+    30              1                     549589     
+    32              1                    1020921     
+    33              1                    1020921     
+    34              1                     395107     
+    35              1                     395107     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         50        50         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/metric_norm/pair_02 --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         25 
+Toggled Node Count   =         25 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (50 of 50 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/metric_norm/pair_13
+=== Design Unit: work.compact_gray_pair
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        24        24         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/metric_norm/pair_13
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/compact_gray_pair.v
+------------------------------------IF Branch------------------------------------
+    26                                    621861     Count coming in to IF
+    26              1                     252088     
+    26              2                     369773     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    27                                    815792     Count coming in to IF
+    27              1                     336358     
+    27              2                     479434     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                    550438     Count coming in to IF
+    28              1                     211959     
+    29              1                     338479     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    30                                    543255     Count coming in to IF
+    30              1                     220601     
+    31              1                     322654     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                   1004626     Count coming in to IF
+    32              1                     513582     
+    32              2                     491044     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                    491044     Count coming in to IF
+    32              3                     248012     
+    32              4                     243032     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                   1004626     Count coming in to IF
+    33              1                     513582     
+    33              2                     491044     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                    491044     Count coming in to IF
+    33              3                     248012     
+    33              4                     243032     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                    380869     Count coming in to IF
+    34              1                     184549     
+    34              2                     196320     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                    196320     Count coming in to IF
+    34              3                     101450     
+    34              4                      94870     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                    380869     Count coming in to IF
+    35              1                     184549     
+    35              2                     196320     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                    196320     Count coming in to IF
+    35              3                     101450     
+    35              4                      94870     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     26        21         5    80.76%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_external/dut/metric_norm/pair_13 --
+
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/compact_gray_pair.v
+-----------Focused Expression View (Bimodal)------------
+Line       20 Item    1  (((pm_a[1] & ~pm_b[1]) | ((pm_a[1] | pm_a[0]) & (pm_b[1] ~| pm_b[0]))) | ((~pm_a[0] & pm_a[1]) & (pm_b[1] ~& ~pm_b[0])))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (((pm_a[0] | pm_b[1]) ~| pm_b[0]) & pm_a[1])
+Expression totals: 2 of 4 input terms covered = 50.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+     pm_a[0]         Y
+     pm_b[1]         N  '_1' not hit             Hit '_1'
+     pm_b[0]         N  '_1' not hit             Hit '_1'
+     pm_a[1]         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  pm_a[0]_0             (pm_a[1] && ~pm_b[0] && ~pm_b[1])
+  Row   2:          1  pm_a[0]_1             (pm_a[1] && ~pm_b[0] && ~pm_b[1])
+  Row   3:          1  pm_b[1]_0             (pm_a[1] && ~pm_b[0] && ~pm_a[0])
+  Row   4:    ***0***  pm_b[1]_1             (pm_a[1] && ~pm_b[0] && ~pm_a[0])
+  Row   5:          1  pm_b[0]_0             (pm_a[1] && ~(pm_a[0] | pm_b[1]))
+  Row   6:    ***0***  pm_b[0]_1             (pm_a[1] && ~(pm_a[0] | pm_b[1]))
+  Row   7:          1  pm_a[1]_0             ((pm_a[0] | pm_b[1]) ~| pm_b[0])
+  Row   8:          1  pm_a[1]_1             ((pm_a[0] | pm_b[1]) ~| pm_b[0])
+
+----------------Focused Expression View-----------------
+Line       24 Item    1  ((~pm_b[1] | pm_a[1]) | (pm_a[0] & pm_b[0]))
+Expression totals: 3 of 4 input terms covered = 75.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+     pm_b[1]         Y
+     pm_a[1]         Y
+     pm_a[0]         Y
+     pm_b[0]         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  pm_b[1]_0             (~(pm_a[0] & pm_b[0]) && ~pm_a[1])
+  Row   2:          1  pm_b[1]_1             (~(pm_a[0] & pm_b[0]) && ~pm_a[1])
+  Row   3:          1  pm_a[1]_0             (~(pm_a[0] & pm_b[0]) && pm_b[1])
+  Row   4:          1  pm_a[1]_1             (~(pm_a[0] & pm_b[0]) && pm_b[1])
+  Row   5:          1  pm_a[0]_0             (~(~pm_b[1] | pm_a[1]) && pm_b[0])
+  Row   6:          1  pm_a[0]_1             (~(~pm_b[1] | pm_a[1]) && pm_b[0])
+  Row   7:    ***0***  pm_b[0]_0             (~(~pm_b[1] | pm_a[1]) && pm_a[0])
+  Row   8:          1  pm_b[0]_1             (~(~pm_b[1] | pm_a[1]) && pm_a[0])
+
+----------------Focused Expression View-----------------
+Line       25 Item    1  (((pm_b[0] | pm_a[1]) ~| pm_a[0]) & pm_b[1])
+Expression totals: 2 of 4 input terms covered = 50.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+     pm_b[0]         Y
+     pm_a[1]         N  '_1' not hit             Hit '_1'
+     pm_a[0]         N  '_1' not hit             Hit '_1'
+     pm_b[1]         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  pm_b[0]_0             (pm_b[1] && ~pm_a[0] && ~pm_a[1])
+  Row   2:          1  pm_b[0]_1             (pm_b[1] && ~pm_a[0] && ~pm_a[1])
+  Row   3:          1  pm_a[1]_0             (pm_b[1] && ~pm_a[0] && ~pm_b[0])
+  Row   4:    ***0***  pm_a[1]_1             (pm_b[1] && ~pm_a[0] && ~pm_b[0])
+  Row   5:          1  pm_a[0]_0             (pm_b[1] && ~(pm_b[0] | pm_a[1]))
+  Row   6:    ***0***  pm_a[0]_1             (pm_b[1] && ~(pm_b[0] | pm_a[1]))
+  Row   7:          1  pm_b[1]_0             ((pm_b[0] | pm_a[1]) ~| pm_a[0])
+  Row   8:          1  pm_b[1]_1             ((pm_b[0] | pm_a[1]) ~| pm_a[0])
+
+-----------Focused Expression View (Bimodal)------------
+Line       34 Item    1  (metric[0]? gt_zero: (metric[1]? gt_minus2: gt_plus2))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       35 Item    1  (metric[0]? gt_zero: (metric[1]? gt_plus2: gt_minus2))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      12        12         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/metric_norm/pair_13 --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/compact_gray_pair.v
+    20              1                     414363     
+    23              1                     414363     
+    24              1                     414363     
+    25              1                     414363     
+    26              1                     621863     
+    27              1                     815794     
+    28              1                     550441     
+    30              1                     543258     
+    32              1                    1004627     
+    33              1                    1004627     
+    34              1                     380870     
+    35              1                     380870     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         50        50         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/metric_norm/pair_13 --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         25 
+Toggled Node Count   =         25 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (50 of 50 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/metric_norm
+=== Design Unit: work.metric_norm
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         7         7         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/metric_norm
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/metric_norm.v
+------------------------------------IF Branch------------------------------------
+    41                                    684672     Count coming in to IF
+    41              1                     334117     
+    41              2                     350555     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                    526377     Count coming in to IF
+    47              1                     206872     
+    47              2                     319505     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    58                                    525200     Count coming in to IF
+    58              1                      65825     
+    63              1                     393527     
+                                           65848     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     37        37         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_external/dut/metric_norm --
+
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/metric_norm.v
+-----------Focused Expression View (Bimodal)------------
+Line       41 Item    1  (bm_00[0]? (|pm_s2 & |pm_s3): (|pm_s0 & |pm_s1))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       48 Item    1  (((((((first_pairs[0] | first_pairs[1]) | first_pairs[2]) & ((first_pairs[0] | first_pairs[1]) | first_pairs[3])) & ((first_pairs[0] | first_pairs[2]) | first_pairs[3])) & ((first_pairs[1] | first_pairs[2]) | first_pairs[3])) & ((first_pairs[0] & first_pairs[2]) ~& first_pairs[3])) & ((first_pairs[1] & first_pairs[2]) ~& first_pairs[3]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       49 Item    1  (((first_pairs[0] & first_pairs[1]) | ((first_pairs[0] & first_pairs[2]) & first_pairs[3])) | ((first_pairs[1] & first_pairs[2]) & first_pairs[3]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       50 Item    1  (((((((~first_pairs[1] & first_pairs[0]) & first_pairs[2]) | ((~first_pairs[3] & first_pairs[0]) & first_pairs[2])) | ((~first_pairs[2] & first_pairs[0]) & first_pairs[3])) | ((first_pairs[1] ~| first_pairs[3]) & first_pairs[2])) | ((first_pairs[1] ~| first_pairs[2]) & first_pairs[3])) | (((first_pairs[0] | first_pairs[2]) ~| first_pairs[3]) & first_pairs[1]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       51 Item    1  (((first_pairs[0] & ~first_pairs[1]) | ((first_pairs[2] ~| first_pairs[3]) & first_pairs[0])) | ((first_pairs[1] | first_pairs[2]) ~| first_pairs[3]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       52 Item    1  (((((((~first_pairs[0] | first_pairs[2]) | first_pairs[3]) & ((~first_pairs[1] | first_pairs[2]) | first_pairs[3])) & ((first_pairs[2] ~& first_pairs[3]) | first_pairs[0])) & ((first_pairs[2] ~& first_pairs[3]) | first_pairs[1])) & ((first_pairs[0] ~& first_pairs[1]) | first_pairs[2])) & ((first_pairs[0] ~& first_pairs[1]) | first_pairs[3]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       53 Item    1  (((first_pairs[0] ~| first_pairs[1]) | ((~first_pairs[0] & first_pairs[2]) & first_pairs[3])) | ((~first_pairs[1] & first_pairs[2]) & first_pairs[3]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       54 Item    1  (((((((~first_pairs[0] & first_pairs[1]) & first_pairs[2]) | ((~first_pairs[3] & first_pairs[1]) & first_pairs[2])) | ((~first_pairs[2] & first_pairs[1]) & first_pairs[3])) | ((first_pairs[0] ~| first_pairs[3]) & first_pairs[2])) | ((first_pairs[0] ~| first_pairs[2]) & first_pairs[3])) | (((first_pairs[1] | first_pairs[2]) ~| first_pairs[3]) & first_pairs[0]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       55 Item    1  (((first_pairs[1] & ~first_pairs[0]) | ((first_pairs[2] ~| first_pairs[3]) & first_pairs[1])) | ((first_pairs[0] | first_pairs[2]) ~| first_pairs[3]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      30        30         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/metric_norm --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/metric_norm.v
+    35              1                     284507     
+    36              1                     326735     
+    37              1                     326740     
+    38              1                     284476     
+    39              1                     333307     
+    40              1                     333307     
+    41              1                     684674     
+    42              1                     414368     
+    43              1                     414363     
+    44              1                     414368     
+    45              1                     414363     
+    46              1                     345749     
+    47              1                     526379     
+    48              1                     131651     
+    49              1                     131651     
+    50              1                     131651     
+    51              1                     131651     
+    52              1                     131651     
+    53              1                     131651     
+    54              1                     131651     
+    55              1                     131651     
+    57              1                     525200     
+    59              1                      65825     
+    60              1                      65825     
+    61              1                      65825     
+    62              1                      65825     
+    64              1                     393527     
+    65              1                     393527     
+    66              1                     393527     
+    67              1                     393527     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        130       126         4    96.92%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/metric_norm --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                    high_metric[2]           0           0        0.00 
+                                     low_metric[2]           0           0        0.00 
+
+Total Node Count     =         65 
+Toggled Node Count   =         63 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =      96.92% (126 of 130 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/history
+=== Design Unit: work.history
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/history
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/history.v
+------------------------------------IF Branch------------------------------------
+    18                                    592277     Count coming in to IF
+    18              1                      65825     
+    21              1                     394832     
+                                          131620     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    25                                    460196     Count coming in to IF
+    25              1                     394369     
+                                           65827     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       8         8         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/history --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/history.v
+    14              1                     460392     
+    17              1                     592277     
+    19              1                      65825     
+    20              1                      65825     
+    22              1                     394832     
+    23              1                     394832     
+    26              1                     394369     
+    27              1                     394369     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         90        90         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/history --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         45 
+Toggled Node Count   =         45 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (90 of 90 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut/traceback
+=== Design Unit: work.traceback
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         7         7         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_external/dut/traceback
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/traceback.v
+------------------------------------CASE Branch------------------------------------
+    30                                   5316840     Count coming in to CASE
+    31              1                    1608670     
+    32              1                    1344259     
+    33              1                    1225972     
+    34              1                    1137939     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    46                                    583841     Count coming in to IF
+    46              1                         24     
+    48              1                      65815     
+                                          518002     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      16        16         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_external/dut/traceback --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /mnt/d/HDL_Verilog/viterbi/PhDung/Guide200/01_inputs/rtl/traceback.v
+    25              1                     886140     
+    26              1                     886140     
+    27              1                     886140     
+    28              1                     886140     
+    29              1                     886140     
+    29              2                    5316840     
+    31              1                    1608670     
+    32              1                    1344259     
+    33              1                    1225972     
+    34              1                    1137939     
+    36              1                    5316840     
+    37              1                    5316840     
+    42              1                     886140     
+    45              1                     583841     
+    47              1                         24     
+    49              1                      65815     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         90        90         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut/traceback --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         45 
+Toggled Node Count   =         45 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (90 of 90 bins)
+
+=================================================================================
+=== Instance: /tb_external/dut
+=== Design Unit: work.viterbi_top
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        132       132         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_external/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         66 
+Toggled Node Count   =         66 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (132 of 132 bins)
+
+
+Total Coverage By Instance (filtered view): 97.52%
+

@@ -1,0 +1,37 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:23:10 2026
+
+Design Name: io_reset
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (11.0400, 17.0200)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 4 pthreads
+Net clk: no routing.
+Net finish_i: no routing.
+Net done_bar: no routing.
+Net reset_n: no routing.
+Net rst_n: no routing.
+Net start_o: no routing.
+Net sync_bar: no routing.
+Net enable_i: no routing.
+Net core_reset_n_o: no routing.
+Net ready_i: no routing.
+Net done_o: no routing.
+Net n_0: no routing.
+Net reset_ins/meta_n: no routing.
+
+Begin Summary 
+    13 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.
+    13 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 16:23:10 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 13 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 32.016M)
+

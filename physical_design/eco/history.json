@@ -1,0 +1,455 @@
+{
+  "before": "66dab16594a31696ce87ffb9cda51705620f6b5428eeb8c4fec6e7198dd9c259",
+  "after": "4d4fadb52a2dba461927f5c22b6cd90176bd776bcea89dfa927fa88285d4582d",
+  "remove": [
+    "g601__6131",
+    "g602__1881",
+    "g603__5115",
+    "g604__7098",
+    "g605__1666",
+    "g606__6161",
+    "g607__9315",
+    "g608__9945",
+    "g609__2883",
+    "g610__2346",
+    "g611__4733",
+    "g612__8246"
+  ],
+  "insert": {
+    "FE_OFC0_n_33": [
+      "BUFX2",
+      {
+        "Y": "FE_OFN0_n_33",
+        "A": "n_33"
+      }
+    ]
+  },
+  "resize": {
+    "g567": "INVX1",
+    "g565": "INVX1",
+    "g566": "INVX1",
+    "g569": "INVX1",
+    "g570": "INVX1",
+    "g577": "INVX1",
+    "g578": "INVX1",
+    "g579": "INVX1",
+    "g580": "INVX1",
+    "g581": "INVX1",
+    "g613__7410": "NOR2X1"
+  },
+  "rewire": {
+    "decision_s0_reg[5]": {
+      "Q": "decision_s0[5]"
+    },
+    "decision_s1_reg[5]": {
+      "Q": "decision_s1[5]"
+    },
+    "g574__2398": {
+      "C0": "FE_OFN0_n_33"
+    },
+    "g588__5107": {
+      "C0": "FE_OFN0_n_33"
+    },
+    "g586__6260": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g585__4319": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g573__8428": {
+      "B0": "FE_OFN0_n_33",
+      "B1": "decision_s0[5]"
+    },
+    "g587__5526": {
+      "B0": "FE_OFN0_n_33",
+      "B1": "decision_s1[5]"
+    },
+    "g575__6783": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g572__3680": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g571__1617": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g576__2802": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g583__1705": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "g584__5122": {
+      "A0": "FE_OFN0_n_33"
+    },
+    "decision_s2_reg[5]": {
+      "CK": "shift_ck",
+      "D": "decision_s2[4]"
+    },
+    "decision_s3_reg[4]": {
+      "CK": "shift_east_ck",
+      "D": "decision_s3[3]"
+    },
+    "decision_s3_reg[0]": {
+      "CK": "shift_east_ck",
+      "D": "decisions_i[3]"
+    },
+    "decision_s2_reg[3]": {
+      "CK": "shift_ck",
+      "D": "decision_s2[2]"
+    },
+    "decision_s2_reg[4]": {
+      "CK": "shift_ck",
+      "D": "decision_s2[3]"
+    },
+    "decision_s2_reg[2]": {
+      "CK": "shift_ck",
+      "D": "decision_s2[1]"
+    },
+    "decision_s3_reg[5]": {
+      "CK": "shift_east_ck",
+      "D": "decision_s3[4]"
+    },
+    "decision_s3_reg[1]": {
+      "CK": "shift_east_ck",
+      "D": "decision_s3[0]"
+    },
+    "decision_s3_reg[3]": {
+      "CK": "shift_east_ck",
+      "D": "decision_s3[2]"
+    },
+    "decision_s3_reg[2]": {
+      "CK": "shift_east_ck",
+      "D": "decision_s3[1]"
+    },
+    "decision_s2_reg[0]": {
+      "CK": "shift_ck",
+      "D": "decisions_i[2]"
+    },
+    "decision_s2_reg[1]": {
+      "CK": "shift_ck",
+      "D": "decision_s2[0]"
+    }
+  },
+  "declarations": "module history (\n\tclk, shift_ck, shift_east_ck, \n\tload, \n\tupdate, \n\tdata_i, \n\tdecisions_i, \n\tpair_bits_o, \n\tdecision_s0, \n\tdecision_s1, \n\tdecision_s2, \n\tdecision_s3);\n   input clk, shift_ck, shift_east_ck;\n   input load;\n   input update;\n   input [11:0] data_i;\n   input [3:0] decisions_i;\n   output [1:0] pair_bits_o;\n   output [5:0] decision_s0;\n   output [5:0] decision_s1;\n   output [5:0] decision_s2;\n   output [5:0] decision_s3;\n\n   // Internal wires\n   wire FE_OFN0_n_33;\n   wire UNCONNECTED;\n   wire UNCONNECTED0;\n   wire UNCONNECTED1;\n   wire UNCONNECTED2;\n   wire UNCONNECTED3;\n   wire UNCONNECTED4;\n   wire UNCONNECTED5;\n   wire UNCONNECTED6;\n   wire UNCONNECTED7;\n   wire UNCONNECTED8;\n   wire UNCONNECTED9;\n   wire UNCONNECTED10;\n   wire UNCONNECTED11;\n   wire UNCONNECTED12;\n   wire UNCONNECTED13;\n   wire UNCONNECTED14;\n   wire UNCONNECTED15;\n   wire UNCONNECTED16;\n   wire UNCONNECTED17;\n   wire UNCONNECTED18;\n   wire UNCONNECTED19;\n   wire UNCONNECTED20;\n   wire UNCONNECTED21;\n   wire UNCONNECTED22;\n   wire n_0;\n   wire n_13;\n   wire n_14;\n   wire n_15;\n   wire n_16;\n   wire n_17;\n   wire n_18;\n   wire n_19;\n   wire n_20;\n   wire n_21;\n   wire n_22;\n   wire n_23;\n   wire n_24;\n   wire n_25;\n   wire n_26;\n   wire n_27;\n   wire n_28;\n   wire n_29;\n   wire n_30;\n   wire n_31;\n   wire n_32;\n   wire n_33;\n   wire n_34;\n   wire n_35;\n   wire n_36;\n   wire n_37;\n   wire n_38;\n\n   assign pair_bits_o[1] = decision_s0[5];\n   assign pair_bits_o[0] = decision_s1[5];\n\n   // Module instantiations",
+  "order": {
+    "FE_OFC0_n_33": [
+      "Y",
+      "A"
+    ],
+    "decision_s0_reg[0]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s1_reg[0]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s0_reg[4]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s0_reg[3]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s0_reg[2]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s0_reg[5]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s1_reg[1]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s1_reg[3]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s1_reg[2]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s0_reg[1]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s1_reg[4]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s1_reg[5]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g568": [
+      "Y",
+      "A"
+    ],
+    "g582": [
+      "Y",
+      "A"
+    ],
+    "g574__2398": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g588__5107": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g567": [
+      "Y",
+      "A"
+    ],
+    "g565": [
+      "Y",
+      "A"
+    ],
+    "g566": [
+      "Y",
+      "A"
+    ],
+    "g569": [
+      "Y",
+      "A"
+    ],
+    "g570": [
+      "Y",
+      "A"
+    ],
+    "g577": [
+      "Y",
+      "A"
+    ],
+    "g578": [
+      "Y",
+      "A"
+    ],
+    "g579": [
+      "Y",
+      "A"
+    ],
+    "g580": [
+      "Y",
+      "A"
+    ],
+    "g581": [
+      "Y",
+      "A"
+    ],
+    "g586__6260": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g585__4319": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g573__8428": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g587__5526": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g575__6783": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g572__3680": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g571__1617": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g576__2802": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g583__1705": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "g584__5122": [
+      "Y",
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "C0",
+      "C1"
+    ],
+    "decision_s2_reg[5]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s3_reg[4]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s3_reg[0]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s2_reg[3]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s2_reg[4]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s2_reg[2]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s3_reg[5]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s3_reg[1]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s3_reg[3]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s3_reg[2]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s2_reg[0]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "decision_s2_reg[1]": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g614__7482": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g613__7410": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g615": [
+      "Y",
+      "A"
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:23:40 2026
+
+Design Name: metric_norm
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (38.1800, 46.0000)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 4 pthreads
+Net clk: no routing.
+Net first_pairs[2]: no routing.
+Net pair_bits[0]: no routing.
+Net init: no routing.
+Net decisions[0]: no routing.
+Net update: no routing.
+Net first_pairs[1]: no routing.
+Net winner_driver_1: no routing.
+Net first_pairs[0]: no routing.
+Net decisions[3]: no routing.
+Net decisions[2]: no routing.
+Net pm_s0[0]: no routing.
+Net winner[1]: no routing.
+Net winner[0]: no routing.
+Net next_s2[0]: no routing.
+Net FE_OFN0_n_63: no routing.
+Net FE_DBTN0_n_63: no routing.
+Net pm_s3[0]: no routing.
+Net pm_s1[1]: no routing.
+Net first_pairs[3]: no routing.
+Net pm_s1[0]: no routing.
+Net next_s1[0]: no routing.
+Net next_s0[0]: no routing.
+Net next_s0[1]: no routing.
+Net pair_bits[1]: no routing.
+Net pm_s2[0]: no routing.
+Net n_0: no routing.
+Net decisions[1]: no routing.
+Net pm_s2[1]: no routing.
+Net n_4: no routing.
+Net next_s3[0]: no routing.
+Net winner_driver_0: no routing.
+Net n_8: no routing.
+Net bm_10[1]: no routing.
+Net n_2: no routing.
+Net n_12: no routing.
+Net pm_s0[1]: no routing.
+Net n_6: no routing.
+Net next_s3[1]: no routing.
+Net n_10: no routing.
+Net n_16: no routing.
+Net bm_00[1]: no routing.
+Net n_1: no routing.
+Net n_14: no routing.
+Net n_20: no routing.
+Net n_5: no routing.
+Net next_s2[1]: no routing.
+Net n_24: no routing.
+Net n_18: no routing.
+Net n_9: no routing.
+Net pm_s3[1]: no routing.
+Net n_28: no routing.
+Net n_22: no routing.
+Net n_13: no routing.
+Net n_32: no routing.
+Net next_s1[1]: no routing.
+Net n_17: no routing.
+Net n_26: no routing.
+Net n_36: no routing.
+Net n_21: no routing.
+Net n_30: no routing.
+Net n_3: no routing.
+Net n_40: no routing.
+Net n_25: no routing.
+Net n_34: no routing.
+Net n_44: no routing.
+Net n_7: no routing.
+Net n_38: no routing.
+Net n_29: no routing.
+Net n_11: no routing.
+Net n_48: no routing.
+Net n_33: no routing.
+Net n_15: no routing.
+Net n_42: no routing.
+Net n_52: no routing.
+Net n_37: no routing.
+Net n_19: no routing.
+Net n_56: no routing.
+Net n_46: no routing.
+Net n_41: no routing.
+Net n_23: no routing.
+Net n_50: no routing.
+Net n_60: no routing.
+Net n_45: no routing.
+Net n_27: no routing.
+Net n_64: no routing.
+Net n_54: no routing.
+Net n_49: no routing.
+Net n_68: no routing.
+Net n_31: no routing.
+Net n_53: no routing.
+Net pair_02/n_3: no routing.
+Net n_58: no routing.
+Net n_35: no routing.
+Net n_57: no routing.
+Net pair_02/n_7: no routing.
+Net n_39: no routing.
+Net n_62: no routing.
+Net pair_02/n_11: no routing.
+Net n_61: no routing.
+Net n_43: no routing.
+Net pair_02/n_15: no routing.
+Net n_66: no routing.
+Net n_65: no routing.
+Net n_47: no routing.
+Net pair_02/n_19: no routing.
+Net n_69: no routing.
+Net n_51: no routing.
+Net normalize: no routing.
+Net pair_02/n_23: no routing.
+Net n_55: no routing.
+Net pair_02/n_4: no routing.
+Net pair_02/n_29: no routing.
+Net pair_02/n_5: no routing.
+Net n_59: no routing.
+Net pair_02/n_33: no routing.
+Net pair_02/n_8: no routing.
+Net pair_02/n_9: no routing.
+Net n_63: no routing.
+Net pair_13/n_2: no routing.
+Net pair_02/n_12: no routing.
+Net pair_02/n_13: no routing.
+Net n_67: no routing.
+Net pair_02/n_16: no routing.
+Net pair_13/n_6: no routing.
+Net pair_02/n_2: no routing.
+Net pair_02/n_17: no routing.
+Net pair_02/n_20: no routing.
+Net pair_13/n_10: no routing.
+Net pair_02/n_6: no routing.
+Net pair_02/n_21: no routing.
+Net pair_02/n_24: no routing.
+Net pair_13/n_14: no routing.
+Net pair_02/n_30: no routing.
+Net pair_02/n_25: no routing.
+Net pair_02/n_10: no routing.
+Net pair_13/n_18: no routing.
+Net pair_02/n_34: no routing.
+Net pair_02/n_31: no routing.
+Net pair_02/n_14: no routing.
+Net pair_13/n_3: no routing.
+Net pair_02/n_35: no routing.
+Net pair_13/n_22: no routing.
+Net pair_13/n_7: no routing.
+Net pair_02/n_18: no routing.
+Net pair_13/n_4: no routing.
+Net pair_13/n_26: no routing.
+Net pair_13/n_11: no routing.
+Net pair_02/n_22: no routing.
+Net pair_13/n_32: no routing.
+Net pair_13/n_8: no routing.
+Net pair_13/n_15: no routing.
+Net pair_02/n_26: no routing.
+Net pair_13/n_12: no routing.
+Net pair_13/n_19: no routing.
+Net pair_02/n_32: no routing.
+Net pair_13/n_16: no routing.
+Net pair_13/n_23: no routing.
+Net pair_13/n_0: no routing.
+Net pair_13/n_20: no routing.
+Net pair_13/n_29: no routing.
+Net pair_13/n_5: no routing.
+Net pair_13/n_24: no routing.
+Net pair_13/n_33: no routing.
+Net pair_13/n_9: no routing.
+Net pair_13/n_30: no routing.
+Net pair_13/n_13: no routing.
+Net pair_13/n_34: no routing.
+Net pair_13/n_17: no routing.
+Net pair_13/n_21: no routing.
+Net pair_13/n_25: no routing.
+Net pair_13/n_31: no routing.
+Net pair_13/n_35: no routing.
+
+Begin Summary 
+    173 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.
+    173 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 16:23:40 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 173 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 32.016M)
+

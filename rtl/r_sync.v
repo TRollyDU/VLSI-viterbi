@@ -1,11 +1,10 @@
 module r_sync (
     input clk,
     input rst_n,
-
-    output wire  reset_n
+    output wire reset_n
 );
-    reg meta_n;
-    reg sync_n;
+    (* ASYNC_REG = "TRUE" *) reg meta_n;
+    (* ASYNC_REG = "TRUE" *) reg sync_n;
 
     assign reset_n = sync_n;
 

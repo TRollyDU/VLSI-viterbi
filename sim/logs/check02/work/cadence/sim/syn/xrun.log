@@ -1,0 +1,224 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:21:23 +07
+xrun
+	-64bit
+	-access +r
+	-timescale 1ns/1ps
+	-top tb_external
+	/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/clock_xor.v
+	/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/icg.v
+	/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/lib_complete.v
+	/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/top_buffers.v
+	/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/post_syn.v
+	/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/clock_xor.v
+	module worklib.CLKXOR2X1:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/icg.v
+	module worklib.ICGX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/lib_complete.v
+	module worklib.AND2X1:v
+		errors: 0, warnings: 0
+	module worklib.AND2X2:v
+		errors: 0, warnings: 0
+	module worklib.AND3X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI211X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI221X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI222X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X1:v
+		errors: 0, warnings: 0
+	module worklib.BUFX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKAND2X2:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX4:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX8:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX1:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKMX2X2:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFX1:v
+		errors: 0, warnings: 0
+	module worklib.INVX1:v
+		errors: 0, warnings: 0
+	module worklib.INVX2:v
+		errors: 0, warnings: 0
+	module worklib.MX2X1:v
+		errors: 0, warnings: 0
+	module worklib.MX4X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR4X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI211X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI22X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X1:v
+		errors: 0, warnings: 0
+	module worklib.ANTENNA:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/models/top_buffers.v
+	module worklib.BUFX8:v
+		errors: 0, warnings: 0
+	module worklib.BUFX16:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X2:v
+		errors: 0, warnings: 0
+	module worklib.BUFX4:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/work/cadence/post_syn.v
+	module worklib.controller:v
+		errors: 0, warnings: 0
+	module worklib.history:v
+		errors: 0, warnings: 0
+	module worklib.io_reset:v
+		errors: 0, warnings: 0
+	module worklib.metric_norm:v
+		errors: 0, warnings: 0
+	module worklib.traceback:v
+		errors: 0, warnings: 0
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v
+        reset_design();
+                     |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v,151|21): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+            reset_design();
+                         |
+xmvlog: *W,TMTPAR (/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v,176|25): A task enable with no arguments must not include an empty set of parentheses [10.2.2 (IEEE Std 1364-2005)].  The compiler has ignored the parentheses.  Use 'xmhelp xmvlog TMTPAR'  for further information.
+	module worklib.tb_external:v
+		errors: 0, warnings: 2
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_external
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.MX4X1:v <0x0fc7025d>
+			streams:   0, words:     0
+		worklib.history:v <0x60257f25>
+			streams:   1, words:   143
+		worklib.NOR2X2:v <0x394b7fba>
+			streams:   0, words:     0
+		worklib.OAI211X1:v <0x5642cfd3>
+			streams:   0, words:     0
+		worklib.AOI222X1:v <0x5c16685c>
+			streams:   2, words:   951
+		worklib.AND2X2:v <0x31f8b2b8>
+			streams:   0, words:     0
+		worklib.CLKMX2X2:v <0x14df411d>
+			streams:   0, words:     0
+		worklib.AOI21X1:v <0x7a0c32e1>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x088d4ca1>
+			streams:   0, words:     0
+		worklib.OAI221X1:v <0x2de9b7f9>
+			streams:   0, words:     0
+		worklib.NAND3X1:v <0x17c81e87>
+			streams:   0, words:     0
+		worklib.AOI221X1:v <0x365c6fab>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x01c602e2>
+			streams:   0, words:     0
+		worklib.BUFX2:v <0x265cc1b9>
+			streams:   0, words:     0
+		worklib.BUFX8:v <0x3b24f24d>
+			streams:   0, words:     0
+		worklib.CLKINVX2:v <0x0a20c77e>
+			streams:   0, words:     0
+		worklib.OAI21X1:v <0x6b862f79>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x65bdd798>
+			streams:   0, words:     0
+		worklib.INVX2:v <0x75a6dca6>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x29505111>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x1e2ca75d>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x1b7aff9d>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x1fb5ea30>
+			streams:   0, words:     0
+		worklib.AND2X1:v <0x20a05087>
+			streams:   0, words:     0
+		worklib.AND3X2:v <0x1417863b>
+			streams:   0, words:     0
+		worklib.CLKAND2X2:v <0x5bd5b801>
+			streams:   0, words:     0
+		worklib.DFFX1:v <0x1d32021d>
+			streams:   3, words:   479
+		worklib.NOR2X1:v <0x0a66ddd0>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x567094df>
+			streams:   3, words:   578
+		worklib.io_reset:v <0x1566b439>
+			streams:   0, words:     0
+		worklib.ICGX4:v <0x54c0a235>
+			streams:   3, words:   521
+		worklib.NAND2X1:v <0x2cd2f20e>
+			streams:   0, words:     0
+		worklib.INVX1:v <0x21ea1a3c>
+			streams:   0, words:     0
+		worklib.BUFX4:v <0x6c0999e3>
+			streams:   0, words:     0
+		worklib.BUFX16:v <0x25dfa431>
+			streams:   0, words:     0
+		worklib.CLKBUFX8:v <0x5fc8db64>
+			streams:   0, words:     0
+		worklib.viterbi_top:v <0x650fa114>
+			streams:   0, words:     0
+		worklib.tb_external:v <0x5abf69d4>
+			streams:   8, words: 22402
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:               297      41
+		Registers:              70      21
+		Scalar wires:          394       -
+		Expanded wires:         16       1
+		Always blocks:          53       4
+		Initial blocks:          2       2
+		Cont. assignments:      67      40
+		Pseudo assignments:      2       -
+		Process Clocks:         48       7
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_external:v
+Loading snapshot worklib.tb_external:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: EXT_CONTRACT 65536 received +256 clean; E1/E11/II12; busy/hold/reset; frames=65814
+Simulation complete via $finish(1) at time 3949932600 PS + 0
+/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v1_5_final/work/check02/02_test/tb_external.v:193         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:21:28 +07  (total: 00:00:05)

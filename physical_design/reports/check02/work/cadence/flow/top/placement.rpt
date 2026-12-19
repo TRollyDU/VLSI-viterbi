@@ -1,0 +1,9 @@
+Multithreaded Timing Analysis is initialized with 4 threads
+
+Estimated cell power/ground rail width = 0.517 um
+Begin checking placement ... (start mem=1694.6M, init mem=1856.7M)
+*info: Placed = 16             (Fixed = 16)
+*info: Unplaced = 0           
+Placement Density:0.00%(0/17)
+Placement Density (including fixed std cells):93.71%(255/272)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1826.7M)

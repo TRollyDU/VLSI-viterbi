@@ -1,0 +1,67 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:29:55 2026
+
+Design Name: viterbi_top
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (65.3200, 72.8600)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 4 pthreads
+Net input_data[3]: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net finish_en: has regular routing with opens, dangling Wire.
+Net winner[1]: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net step_en: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/n_16: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net clk_tail: has regular routing with opens, dangling Wire.
+Net metric_norm/n_32: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net controller/n_6: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net history/n_25: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net history/n_29: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net core_reset_n: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/n_17: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net shift_east_ck: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net history/n_37: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/n_29: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_02/n_16: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_02/n_30: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_13/n_11: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/n_14: has regular routing with opens, dangling Wire.
+Net history/n_26: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net sample_en: has regular routing with opens, dangling Wire.
+Net history/n_30: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net traceback/n_11: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net traceback/n_23: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net history_s0[1]: has regular routing with opens, dangling Wire.
+Net metric_norm/n_18: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/n_26: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net history_s1[3]: has regular routing with opens, dangling Wire.
+Net metric_norm/n_62: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_02/n_5: has regular routing with opens, dangling Wire.
+Net controller/n_8: has regular routing with opens, dangling Wire.
+Net metric_norm/pair_02/n_25: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/n_3: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_13/n_34: has regular routing with opens, dangling Wire.
+Net metric_norm/n_19: has regular routing with opens, dangling Wire.
+Net history/n_23: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_02/n_2: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net traceback/n_16: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_02/n_32: has an unconnected terminal, has regular routing with opens, dangling Wire.
+Net metric_norm/pair_13/n_0: has regular routing with opens, dangling Wire.
+Net history/n_28: has an unconnected terminal, has regular routing with opens, dangling Wire.
+
+Begin Summary 
+    33 Problem(s) (IMPVFC-96): Terminal(s) are not connected.
+    60 Problem(s) (IMPVFC-92): Pieces of the net are not connected together.
+    52 Problem(s) (IMPVFC-94): The net has dangling wire(s).
+    145 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 16:29:55 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 145 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+

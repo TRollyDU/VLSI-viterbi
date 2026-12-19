@@ -1,0 +1,92 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:24:19 2026
+
+Design Name: traceback
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (33.5800, 21.1600)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 4 pthreads
+Net clk: no routing.
+Net winner_i[1]: no routing.
+Net history_s0_i[3]: no routing.
+Net history_s1_i[5]: no routing.
+Net history_s1_i[1]: no routing.
+Net result_west_ck: no routing.
+Net history_s2_i[3]: no routing.
+Net history_s3_i[5]: no routing.
+Net winner_i[0]: no routing.
+Net history_s3_i[1]: no routing.
+Net history_s0_i[2]: no routing.
+Net result_o[5]: no routing.
+Net history_s1_i[4]: no routing.
+Net result_o[1]: no routing.
+Net history_s1_i[0]: no routing.
+Net history_s2_i[2]: no routing.
+Net history_s3_i[4]: no routing.
+Net n_2: no routing.
+Net history_s3_i[0]: no routing.
+Net rst_n: no routing.
+Net n_6: no routing.
+Net result_o[4]: no routing.
+Net result_o[0]: no routing.
+Net n_10: no routing.
+Net history_s0_i[5]: no routing.
+Net n_3: no routing.
+Net n_14: no routing.
+Net n_7: no routing.
+Net n_11: no routing.
+Net finish_i: no routing.
+Net history_s0_i[1]: no routing.
+Net n_18: no routing.
+Net n_15: no routing.
+Net history_s0_i[4]: no routing.
+Net n_19: no routing.
+Net history_s1_i[3]: no routing.
+Net n_22: no routing.
+Net history_s0_i[0]: no routing.
+Net history_s2_i[5]: no routing.
+Net n_23: no routing.
+Net history_s1_i[2]: no routing.
+Net n_27: no routing.
+Net history_s2_i[1]: no routing.
+Net n_26: no routing.
+Net history_s2_i[4]: no routing.
+Net history_s3_i[3]: no routing.
+Net history_s2_i[0]: no routing.
+Net result_o[7]: no routing.
+Net history_s3_i[2]: no routing.
+Net result_o[3]: no routing.
+Net result_o[6]: no routing.
+Net result_o[2]: no routing.
+Net n_0: no routing.
+Net n_1: no routing.
+Net n_4: no routing.
+Net n_5: no routing.
+Net n_8: no routing.
+Net n_9: no routing.
+Net n_12: no routing.
+Net n_13: no routing.
+Net n_16: no routing.
+Net n_17: no routing.
+Net n_20: no routing.
+Net n_21: no routing.
+Net n_24: no routing.
+Net n_25: no routing.
+Net n_28: no routing.
+Net n_29: no routing.
+
+Begin Summary 
+    68 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.
+    68 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 16:24:19 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 68 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 32.016M)
+

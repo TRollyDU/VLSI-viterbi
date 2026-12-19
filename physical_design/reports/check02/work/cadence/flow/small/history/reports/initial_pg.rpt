@@ -1,0 +1,97 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:22:35 2026
+
+Design Name: history
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (25.3000, 46.0000)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 4 pthreads
+Net clk: no routing.
+Net shift_ck: no routing.
+Net data_i[11]: no routing.
+Net update: no routing.
+Net data_i[7]: no routing.
+Net data_i[3]: no routing.
+Net data_i[8]: no routing.
+Net decisions_i[3]: no routing.
+Net shift_east_ck: no routing.
+Net data_i[4]: no routing.
+Net decision_s0[3]: no routing.
+Net data_i[10]: no routing.
+Net data_i[0]: no routing.
+Net decision_s1[5]: no routing.
+Net data_i[6]: no routing.
+Net decisions_i[0]: no routing.
+Net decision_s1[1]: no routing.
+Net data_i[2]: no routing.
+Net decision_s2[3]: no routing.
+Net decisions_i[2]: no routing.
+Net decision_s3[5]: no routing.
+Net decision_s3[1]: no routing.
+Net decision_s0[2]: no routing.
+Net decision_s0[4]: no routing.
+Net n_13: no routing.
+Net decision_s1[4]: no routing.
+Net n_17: no routing.
+Net decision_s0[0]: no routing.
+Net n_21: no routing.
+Net decision_s1[0]: no routing.
+Net n_25: no routing.
+Net load: no routing.
+Net decision_s2[2]: no routing.
+Net n_29: no routing.
+Net decision_s1[2]: no routing.
+Net decision_s3[4]: no routing.
+Net data_i[9]: no routing.
+Net n_33: no routing.
+Net decision_s3[0]: no routing.
+Net n_37: no routing.
+Net decision_s2[4]: no routing.
+Net data_i[5]: no routing.
+Net decision_s2[0]: no routing.
+Net data_i[1]: no routing.
+Net decision_s3[2]: no routing.
+Net decisions_i[1]: no routing.
+Net n_14: no routing.
+Net decision_s0[5]: no routing.
+Net n_18: no routing.
+Net decision_s0[1]: no routing.
+Net n_22: no routing.
+Net n_0: no routing.
+Net decision_s1[3]: no routing.
+Net n_16: no routing.
+Net n_26: no routing.
+Net decision_s2[5]: no routing.
+Net n_20: no routing.
+Net n_30: no routing.
+Net decision_s2[1]: no routing.
+Net n_24: no routing.
+Net decision_s3[3]: no routing.
+Net n_34: no routing.
+Net n_28: no routing.
+Net FE_OFN0_n_33: no routing.
+Net n_32: no routing.
+Net n_38: no routing.
+Net n_36: no routing.
+Net n_15: no routing.
+Net n_19: no routing.
+Net n_23: no routing.
+Net n_27: no routing.
+Net n_31: no routing.
+Net n_35: no routing.
+
+Begin Summary 
+    73 Problem(s) (IMPVFC-98): Net has no global routing and no special routing.
+    73 total info(s) created.
+End Summary
+
+End Time: Sat Dec 19 16:22:35 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 73 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 32.016M)
+

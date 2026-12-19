@@ -1,0 +1,12 @@
+Multithreaded Timing Analysis is initialized with 4 threads
+
+**WARN: (IMPSP-362):	Site 'CoreSite' has one std.Cell height, so ignoring its X-symmetry.
+Type 'man IMPSP-362' for more detail.
+Estimated cell power/ground rail width = 0.517 um
+
+Begin checking placement ... (start mem=1695.2M, init mem=1855.4M)
+*info: Placed = 303            (Fixed = 11)
+*info: Unplaced = 0           
+Placement Density:99.58%(4024/4041)
+Placement Density (including fixed std cells):99.60%(4279/4296)
+Finished check_place (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1823.3M)

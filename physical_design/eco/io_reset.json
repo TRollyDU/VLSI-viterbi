@@ -1,0 +1,66 @@
+{
+  "before": "a079aa0accb7a82dacb5db541a376f1f41b08b08352c9e92debab9a341062ec2",
+  "after": "ee8c821f4c07e05e87a15549967f864ee5b5b5cd4c4e86a0a59e51ebf8c9d0ea",
+  "remove": [],
+  "insert": {},
+  "resize": {
+    "g37__2398": "NOR2X1"
+  },
+  "rewire": {
+    "reset_ins/sync_n_reg": {
+      "QN": "sync_bar"
+    },
+    "g37__2398": {
+      "A": "done_bar",
+      "B": "sync_bar"
+    },
+    "core_done_reg": {
+      "QN": "done_bar"
+    }
+  },
+  "declarations": "module io_reset (\n\tclk, \n\trst_n, \n\tenable_i, \n\tready_i, \n\tfinish_i, \n\tstart_o, \n\tcore_reset_n_o, \n\tdone_o);\n   input clk;\n   input rst_n;\n   input enable_i;\n   input ready_i;\n   input finish_i;\n   output start_o;\n   output core_reset_n_o;\n   output done_o;\n\n   // Internal wires\n   wire done_bar;\n   wire UNCONNECTED2;\n   wire core_done;\n   wire n_0;\n   wire reset_n;\n   wire sync_bar ;\n   wire \\reset_ins/UNCONNECTED0 ;\n   wire \\reset_ins/meta_n ;\n\n   // Module instantiations",
+  "order": {
+    "reset_ins/sync_n_reg": [
+      "Q",
+      "QN",
+      "CK",
+      "D",
+      "RN"
+    ],
+    "reset_ins/meta_n_reg": [
+      "Q",
+      "QN",
+      "CK",
+      "D",
+      "RN"
+    ],
+    "g37__2398": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "core_done_reg": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ],
+    "g39__5107": [
+      "Y",
+      "A",
+      "B"
+    ],
+    "g40__6260": [
+      "Y",
+      "A",
+      "B",
+      "C"
+    ],
+    "core_reset_n_o_reg": [
+      "Q",
+      "QN",
+      "CK",
+      "D"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+QuestaSim-64 vcover 2021.2_1 Coverage Utility 2021.05 May 15 2021
+Start time: 11:36:18 on Dec 19,2026
+vcover report rtl.ucdb 
+Coverage Report Summary Data by instance
+
+=================================================================================
+=== Instance: /tb_external/dut/io_reset/reset_ins
+=== Design Unit: work.r_sync
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+    Statements                       5         5         0   100.00%
+    Toggles                         10        10         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut/io_reset
+=== Design Unit: work.io_reset
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+    Expressions                      5         5         0   100.00%
+    Statements                       6         6         0   100.00%
+    Toggles                         20        20         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut/controller
+=== Design Unit: work.controller
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         4         4         0   100.00%
+    Expressions                     18        18         0   100.00%
+    Statements                      13        13         0   100.00%
+    Toggles                         34        34         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut/metric_norm/pair_02
+=== Design Unit: work.compact_gray_pair
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        24        24         0   100.00%
+    Expressions                     26        21         5    80.76%
+    Statements                      12        12         0   100.00%
+    Toggles                         50        50         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut/metric_norm/pair_13
+=== Design Unit: work.compact_gray_pair
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        24        24         0   100.00%
+    Expressions                     26        21         5    80.76%
+    Statements                      12        12         0   100.00%
+    Toggles                         50        50         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut/metric_norm
+=== Design Unit: work.metric_norm
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         7         7         0   100.00%
+    Expressions                     37        37         0   100.00%
+    Statements                      30        30         0   100.00%
+    Toggles                        130       126         4    96.92%
+
+=================================================================================
+=== Instance: /tb_external/dut/history
+=== Design Unit: work.history
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+    Statements                       8         8         0   100.00%
+    Toggles                         90        90         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut/traceback
+=== Design Unit: work.traceback
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         7         7         0   100.00%
+    Statements                      16        16         0   100.00%
+    Toggles                         90        90         0   100.00%
+
+=================================================================================
+=== Instance: /tb_external/dut
+=== Design Unit: work.viterbi_top
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        132       132         0   100.00%
+
+
+Total Coverage By Instance (filtered view): 97.52%
+
+End time: 11:36:18 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

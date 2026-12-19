@@ -1,0 +1,11 @@
+io_reset 7 placement differences 0 []
+controller 21 placement differences 0 []
+metric_norm 161 placement differences 0 []
+history 52 placement differences 0 []
+traceback 38 placement differences 0 []
+SDC identical True
+shift_ck 6 6 same flop set True
+shift_east_ck 6 6 same flop set True
+result_ck 4 4 same flop set True
+result_west_ck 4 4 same flop set True
+Matched controller 21/21
