@@ -1,120 +1,30 @@
-﻿# Viterbi Decoder
+# Nhóm 12 · A0 · v2_0 · 280 MHz
+Mở [docs/start.html](docs/start.html) để chọn cách chạy. [Hướng dẫn từng lệnh](docs/index.html) dùng thư mục thực hành độc lập, log của phiên tự gõ nằm tại thư mục mở tool. Gói thực hành độc lập nằm trong docs. Đặt PDK bằng đường dẫn tuyệt đối đến gốc phiên bản trên server.
 
-Hard-decision Viterbi, K=3, rate 1/2, generators (7,5). Each independent frame
-starts in S0 and decodes 16 received bits into eight information bits, MSB pair
-first. There is no mandatory tail. SMU combines RE histories and a PSU that
-selects the minimum-metric final state; ties prefer S0/S1/S2/S3. ACS ties prefer A.
+## Chạy trên Linux từ thư mục gốc
+Nạp môi trường Python 3, Xcelium, Genus và Innovus Stylus. Batch dùng Innovus Stylus không mở GUI.
+Dùng hai lệnh sau, giữ nguyên tên lượt giữa hai bước.
 
-The current development RTL implements [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md).
-Historical tail-00/fixed-S0 and IU/OU receipts do not describe this interface.
-Current validation and physical results belong in verification/; no new PPA
-baseline selection is implied by implementation or by flow completion.
-See the [latest RTL validation report](verification/merge_top_20261121.md)
-and the [preceding revision's PPA report](verification/smu_pulse_20261121.md).
+~~~bash
+bash synthesis/scripts/run.sh run01
+bash physical_design/scripts/run.sh run01
+~~~
 
-## Interface
+Có thể dùng bash sim/run.sh run01 để chạy nối tiếp cả hai. Mỗi lượt mới dùng một tên mới. Mỗi thư mục scripts có tệp run.sh làm điểm vào. Các tệp còn lại dùng theo đường dẫn tương đối sau khi dựng cây làm việc từ files.json. Chỉnh nguồn trước khi chạy synthesis. Không sửa nguồn giữa hai bước.
 
-Top module: `viterbi_top`.
+- work/run01/ chứa bản làm việc riêng, các tệp tạm, log gốc và database.
+- synthesis/ và physical_design/ có scripts/, logs/, outputs/, reports/. Xem logs/run01.console.log trong khi chạy. Log chi tiết, báo cáo và đầu ra được sao chép theo tên lượt khi bước kết thúc. Log có sẵn nằm ở logs/reference/ nếu có.
+- sim/logs/ chứa log mô phỏng. tb/tb_top/ chứa testbench. tb/tests/ chứa dữ liệu hoặc chương trình sinh dữ liệu và model cell. tb/sva/ để bổ sung.
+- cov_store/ lưu UCDB và báo cáo Questa. coverage_html/ chứa bản đọc HTML từ code.txt của Questa.
+- constraints/constraints.sdc là SDC top đầu vào. physical_design/viterbi_sdc.sdc là bản sao SDC này. physical_design/viterbi_netlist.v là netlist sau ECO logic.
+- rtl/, lib/, lef/, qrc/ chứa đầu vào. Genus đặt ràng buộc từng module trong synthesis/scripts/synthesis.tcl. Netlist tham chiếu được dựng lại từ genwide.tgz qua kiểm tra chữ ký genus_sha.json và eco.py. Chưa có GDS, netlist sau route hay SDF sau ghép trong gói báo cáo gốc. Đọc physical_design/reports/summary.csv.
+- docs/timing_diagram/ và PDF chờ nhóm bổ sung. Chưa thực hiện GDS/LVS signoff.
 
-| Port | Direction | Width |
-|---|---|---:|
-| clk | input | 1 |
-| rstn | input | 1 |
-| viterbi_enable | input | 1 |
-| input_data | input | 16 |
-| output_data | output | 8 |
-| output_done | output | 1 |
+## Đối chiếu sau PD
+Cần tclsh 8.6. Sau bước PD, scripts/run.sh gọi compare.tcl và ghi physical_design/reports/<tên lượt>/comparison.csv. Trên server có thể kiểm tra lại riêng bằng lệnh sau trong thư mục phiên bản.
 
-An enable pulse while idle captures the frame at E0. Inputs and enable pulses
-at E1-E10 are ignored. The registered result and one-cycle done pulse appear at
-E10; the next frame may be accepted at E11. Output data holds between results.
-There is no input queue, IU/OU, valid/ready interface or backpressure.
+~~~bash
+tclsh physical_design/scripts/compare.tcl check01
+~~~
 
-External active-low reset feeds the two-FF asynchronous-assert/synchronous-release
-r_sync, then the retained core reset FF. Public done/start are masked during
-reset. Hold reset low across at least two rising edges. After release, R1/R2
-release the synchronizer, R3 releases core readiness and R4 is the first possible
-acceptance. Reset aborts pending work. Datapaths become valid through frame load
-and eight updates; only control and output registers need reset.
-
-## Files
-
-```text
-rtl/
-|-- viterbi_top.v
-|-- r_sync.v
-|-- controller.v
-|-- piso14_7.v
-|-- bmu.v
-|-- acs.v
-|-- butterfly.v
-|-- pmu.v
-|-- smu.v
-tb/
-|-- README.md
-|-- testplan.xlsx
-|-- tb_*.sv
-|-- scripts/
-pd_config/
-|-- full/config.json
-|-- full/viterbi_pnr.sdc
-|-- full/viterbi_signoff.sdc
-|-- run_librelane.sh
-```
-
-## Simulation
-
-Latest canonical RTL validation (2026-11-21): **all nine Questa benches PASS**,
-including all 65,536 received words, 256 clean information bytes and fixed-data
-control/reset scenarios. Strict Verilator --Wall is clean; RTL/TB compilation
-has zero errors/warnings. E10/II11 is retained. The new `acs` module wraps the
-two original `butterfly` instances; `viterbi_top` connects only to `acs` for ACS
-processing. This hierarchy supports later macro integration.
-
-The former `viterbi` core is merged into `viterbi_top`; only one integration
-module remains. Reset synchronization and the registered core-reset boundary
-are retained. The legacy `pd_config/core/` configuration now targets the same
-integrated top, including r_sync; it no longer measures a separate core.
-
-Latest tested source snapshot: `smu_questa_RBfHVCxE`. Design-unit coverage is
-100%; per-instance coverage is 93.50%. Source hashes and results are recorded
-in [the validation receipt](verification/merge_top_20261121.json).
-
-No layout was rerun for this merged-top revision. Earlier PPA and the separate
-C|SA experiments are historical/trial evidence, not PPA for this RTL revision.
-
-Use licensed Questa in Linux/WSL with Python 3.10+ and Bash. All nine benches
-are SystemVerilog: seven leaf blocks, one exhaustive top test and one fixed-data
-control test. See [the test plan](tb/README.md) and [Excel Vplan](tb/testplan.xlsx).
-
-```bash
-bash tb/scripts/run_questa.sh all
-```
-
-The runner freezes sources into a fresh experiment/tb_runs/smu_questa_* folder,
-checks exits and PASS/error markers, and saves hashes, UCDB and coverage reports.
-Standalone and integrated code coverage are reported with their actual scopes.
-Simulation at 5 ns does not establish STA closure.
-
-## Physical flow
-
-Activate the LibreLane environment and select an available compatible PDK cache.
-The full config targets the exact viterbi_top interface at 5 ns. Both SDC files
-constrain data/enable inputs and output_data/output_done; only external rstn to
-asynchronous reset pins is excepted. Internal synchronized reset paths stay timed.
-
-```bash
-bash pd_config/run_librelane.sh
-```
-
-The script freezes RTL/config/SDC under experiment/pd_runs/ and invokes:
-
-```bash
-librelane --overwrite --run-tag lastest <frozen-full-config.json>
-```
-
-Read area, worst setup/hold and power from the run's final metrics and raw reports.
-The area requirement applies to core; report the integrated top scope explicitly.
-Power needs a stated corner and activity model. Default-activity estimates are
-not measured workload power. Historical baseline_results and Cadence scripts
-are retained for traceability and are outside the current one-flow procedure.
+So sánh văn bản netlist sau khi bỏ chú thích dòng và chuẩn hóa khoảng trắng. Đây là kiểm tra tái tạo, không thay thế LEC. Cột trống nghĩa là bản tham chiếu thiếu phép đo đó. Các giới hạn STA, điện và vật lý được kiểm tra riêng với chênh lệch số đo. Ngưỡng power 1 mW được đánh giá riêng.

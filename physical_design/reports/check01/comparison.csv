@@ -1,0 +1,11 @@
+metric,reference,new,delta
+setup_ns,0.314,0.314,0
+hold_ns,0.023,0.023,0
+cell_um2,2580.462,2580.462,0
+instances,150,150,0
+ss_mW,0.58244164,0.58244164,0
+tt_mW,0.72223788,0.72223788,0
+ff_mW,0.84883099,0.84883099,0
+die_um2,,2787.1998,
+core_um2,,2773.5516,
+netlist_text_match,1,1,0

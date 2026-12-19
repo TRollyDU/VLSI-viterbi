@@ -1,0 +1,2046 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
+Options:	-stylus -no_gui -files run.tcl 
+Date:		Sat Dec 19 16:17:27 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[16:17:27.445889] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8.
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+[INFO] Loading Pegasus 24.11 fill procedures
+**WARN: Tk package not loaded. The Pegasus fill DRC monitor is disabled.
+#@ Processing -files option
+@innovus 1> source run.tcl
+#@ Begin verbose source (pre): source run.tcl
+@file 1: proc build {} {
+set b result_bank
+set_multi_cpu_usage -local_cpu 2
+set_db init_power_nets VDD
+set_db init_ground_nets VSS
+read_mmmc mmmc.tcl
+set lib ../pdk/lef
+read_physical -lef [list $lib/sky130_scl_9T.tlef $lib/sky130_scl_9T.lef $lib/sky130_scl_9T_phyCells.lef]
+read_netlist mapped.v -top $b
+init_design
+source dims.tcl
+create_floorplan -no_snap_to_grid -site CoreSite -die_size [list $dx $dy 0.0 0.23 0.0 0.23]
+set_db assign_pins_edit_in_batch true
+
+source pins.tcl
+set_db assign_pins_edit_in_batch false
+foreach net {VDD VSS} {connect_global_net $net -type pg_pin -pin_base_name $net -inst_base_name * -override -netlist_override}
+add_stripes -nets {VDD VSS} -layer met4 -direction vertical -width 1.6 -spacing 1.6 -set_to_set_distance 60 -start_offset 1.8 -extend_to design_boundary -create_pins 1
+route_special -nets {VDD VSS} -connect {core_pin floating_stripe} -layer_change_range {met1 met4} -allow_jogging 1 -allow_layer_change 1 -crossover_via_layer_range {met1 met4} -target_via_layer_range {met1 met4}
+set_db place_global_ignore_scan true
+set fp [open instances.txt w]
+foreach obj [get_db insts] {puts $fp "[get_db $obj .name] [get_db $obj .base_cell.name]"}
+close $fp
+
+# Use the verified placement in exact.tcl.
+source exact.tcl
+check_place before.rpt
+set_db place_global_place_io_pins false
+place_design
+add_fillers -base_cells {FILL16 FILL8 FILL4 FILL2 FILL1} -prefix FLOW_FILL
+foreach net {VDD VSS} {connect_global_net $net -type pg_pin -pin_base_name $net -inst_base_name * -override -netlist_override}
+set_db design_bottom_routing_layer met1
+set_db design_top_routing_layer met4
+set_db route_design_detail_fix_antenna true
+route_design
+route_eco -fix_drc
+write_db database -def -verilog
+write_lef_abstract abstract.lef -top_layer met5
+write_lef_abstract cut.lef -top_layer met2 -obs_above_top_layer {met3 met4 met5} -stripe_pins -pg_pin_layers met4
+write_def routed.def -routing
+write_netlist routed.v -flat
+report_area > area.rpt
+check_drc -out_file drc.rpt
+check_connectivity -type all -out_file conn.rpt
+check_place place.rpt
+set_db extract_rc_engine post_route
+set_db extract_rc_effort_level medium
+extract_rc
+check_process_antenna > antenna.rpt
+puts BLOCK_DONE
+foreach v {ss_view tt_view ff_view} {
+ set_analysis_view -setup [list $v] -hold [list $v]
+ if {[catch {write_timing_model -view $v ${v}.lib} err]} {puts "MODEL_ERR $err"}
+}
+}
+#@ Begin verbose source mmmc.tcl (pre)
+@file 1: namespace eval ::IMEX {}
+@file 2: set r ..
+@file 3: set b viterbi_top
+@file 4: set ::IMEX::dataVar ../pdk
+@file 5: set ::IMEX::libVar $::IMEX::dataVar
+@file 6: foreach {c file} {ss sky130_ss_1.62_125_nldm.lib tt sky130_tt_1.8_25_nldm.lib ff sky130_ff_1.98_0_nldm.lib} {
+ create_library_set -name $c -timing [list $::IMEX::libVar/lib/$file]
+ create_timing_condition -name ${c}_tc -library_sets [list $c]
+}
+@@file 10: create_rc_corner -name rc -pre_route_res 1 -post_route_res 1 -pre_route_cap 1 -post_route_cap 1 -post_route_cross_cap 1 -qrc_tech ../pdk/qrc/qrcTechFile_RCgen
+@file 11: foreach c {ss tt ff} {create_delay_corner -name ${c}_dc -timing_condition ${c}_tc -rc_corner rc}
+@@file 12: create_constraint_mode -name cons -sdc_files [list block.sdc]
+@file 13: foreach c {ss tt ff} {create_analysis_view -name ${c}_view -constraint_mode cons -delay_corner ${c}_dc}
+@@file 14: set_analysis_view -setup {ss_view tt_view} -hold ff_view
+#@ End verbose source mmmc.tcl
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading ss timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_ss_1.62_125_nldm.lib.
+Read 112 cells in library sky130_ss_1.62_125.
+Library reading multithread flow ended.
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading ff timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_ff_1.98_0_nldm.lib.
+Read 112 cells in library sky130_ff_1.98_0.
+Library reading multithread flow ended.
+
+Loading LEF file ../pdk/lef/sky130_scl_9T.tlef ...
+
+Loading LEF file ../pdk/lef/sky130_scl_9T.lef ...
+Set DBUPerIGU to M2 pitch 460.
+
+Loading LEF file ../pdk/lef/sky130_scl_9T_phyCells.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+#% Begin Load netlist data ... (date=12/19 16:17:49, mem=700.4M)
+*** Begin netlist parsing (mem=990.9M) ***
+Created 112 new cells from 2 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist 'mapped.v'
+
+*** Memory Usage v#1 (Current mem = 990.949M, initial mem = 486.113M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=990.9M) ***
+#% End Load netlist data ... (date=12/19 16:17:49, total cpu=0:00:00.0, real=0:00:00.0, peak res=706.3M, current mem=706.3M)
+Set top cell to result_bank.
+Hooked 224 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell result_bank ...
+*** Netlist is unique.
+** info: there are 237 modules.
+** info: there are 10 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 1024.367M, initial mem = 486.113M) ***
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+../pdk/qrc/qrcTechFile_RCgen
+Generating auto layer map file.
+Completed (cpu: 0:00:01.6 real: 0:00:02.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ss_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '../pdk/qrc/qrcTechFile_RCgen'
+ 
+ Analysis View: tt_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '../pdk/qrc/qrcTechFile_RCgen'
+ 
+ Analysis View: ff_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '../pdk/qrc/qrcTechFile_RCgen'
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading tt timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_tt_1.8_25_nldm.lib.
+Read 112 cells in library sky130_tt_1.8_25.
+Library reading multithread flow ended.
+Reading timing constraints file 'block.sdc' ...
+Current (total cpu=0:00:24.6, real=0:00:25.0, peak res=1040.8M, current mem=1040.8M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=1056.6M, current mem=1056.6M)
+Current (total cpu=0:00:24.7, real=0:00:25.0, peak res=1056.6M, current mem=1056.6M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+#@ Begin verbose source dims.tcl (pre)
+@file 1: set dx 18.400
+@file 2: set dy 21.160
+#@ End verbose source dims.tcl
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+#@ Begin verbose source pins.tcl (pre)
+@@file 1: edit_pin -pin {trial_i[0]} -assign {1.380 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[0] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 2: edit_pin -pin {trial_i[1]} -assign {3.680 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[1] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 3: edit_pin -pin {trial_i[2]} -assign {5.980 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[2] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 4: edit_pin -pin {trial_i[3]} -assign {8.280 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[3] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 5: edit_pin -pin {trial_i[4]} -assign {10.120 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[4] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 6: edit_pin -pin {trial_i[5]} -assign {12.420 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[5] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 7: edit_pin -pin {trial_i[6]} -assign {14.720 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[6] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 8: edit_pin -pin {trial_i[7]} -assign {17.020 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin trial_i[7] has depth 0.46000 which is less than the minimum depth 0.48300 required to meet the min-area rule for layer 2. Change pin width and/or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 9: edit_pin -pin {clk} -assign {0.000 1.450} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin clk has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [clk] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 10: edit_pin -pin {rst_n} -assign {0.000 2.670} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin rst_n has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [rst_n] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 11: edit_pin -pin {publish_i} -assign {0.000 3.890} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin publish_i has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [publish_i] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 12: edit_pin -pin {data_o[7]} -assign {18.400 19.140} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[7] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[7]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 13: edit_pin -pin {data_o[6]} -assign {18.400 16.700} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[6] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[6]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 14: edit_pin -pin {data_o[5]} -assign {18.400 14.260} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[5] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[5]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 15: edit_pin -pin {data_o[4]} -assign {18.400 11.820} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[4] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[4]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 16: edit_pin -pin {data_o[3]} -assign {18.400 9.380} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[3] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[3]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 17: edit_pin -pin {data_o[2]} -assign {18.400 6.940} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[2] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[2]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 18: edit_pin -pin {data_o[1]} -assign {18.400 4.500} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[1] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[1]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 19: edit_pin -pin {data_o[0]} -assign {18.400 2.060} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin data_o[0] has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [data_o[0]] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+@@file 20: edit_pin -pin {synced_i} -assign {0.000 5.110} -layer met3 -pin_depth 0.46 -pin_width 0.30 -snap track -fixed_pin true
+**WARN: (IMPPTN-3304):	Pin synced_i has depth 0.46000 which is less than the minimum depth 0.80000 required to meet the min-area rule for layer 3. Change pin width and/or pin depth to meet minimum area rule.
+**WARN: (IMPPTN-1027):	Pin [synced_i] has area [0.1380] which is less than the minimum area [0.2400] required on layer [3]. Change pin width or pin depth to meet minimum area rule.
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1385.7M).
+#@ End verbose source pins.tcl
+
+viaInitial starts at Sat Dec 19 16:17:52 2026
+viaInitial ends at Sat Dec 19 16:17:52 2026
+
+Initialize fgc environment(mem: 1385.7M) ...  fail and won't use fgc to check drc(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1385.7M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1385.7M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1385.7M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1385.7M)
+Starting stripe generation ...
+Non-Default Mode Option Settings :
+  NONE
+Stripe generation is complete.
+vias are now being generated.
+add_stripes created 2 wires.
+ViaGen created 0 via, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|  met4  |        2       |       NA       |
++--------+----------------+----------------+
+*** Begin SPECIAL ROUTE on Sat Dec 19 16:17:52 2026 ***
+SPECIAL ROUTE ran on directory: /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/blocks/aspd5
+SPECIAL ROUTE ran on machine: edabk (Linux 3.10.0-1160.119.1.el7.x86_64 x86_64 2.80Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VDD VSS"
+routeSpecial set to true
+srouteBottomLayerLimit set to 1
+srouteBottomTargetLayerLimit set to 1
+srouteConnectBlockPin set to false
+srouteConnectConverterPin set to false
+srouteConnectPadPin set to false
+srouteCrossoverViaBottomLayer set to 1
+srouteCrossoverViaTopLayer set to 4
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteTopLayerLimit set to 4
+srouteTopTargetLayerLimit set to 4
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2765.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+**WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+Read in 11 layers, 5 routing layers, 1 overlap layer
+Read in 124 macros, 4 used
+Read in 3 components
+  3 core components: 3 unplaced, 0 placed, 0 fixed
+Read in 24 physical pins
+  24 physical pins: 0 unplaced, 0 placed, 24 fixed
+Read in 20 nets
+Read in 2 special nets, 2 routed
+Read in 30 terminals
+2 nets selected.
+
+Begin power routing ...
+CPU time for VDD FollowPin 0 seconds
+CPU time for VSS FollowPin 0 seconds
+  Number of Stripe ports routed: 0
+  Number of Core ports routed: 0
+  Number of Followpin connections: 6
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 2767.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 24 io pins ...
+ Updating DB with 0 via definition ...Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+
+route_special created 6 wires.
+ViaGen created 18 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|  met1  |        6       |       NA       |
+|   via  |        6       |        0       |
+|  via2  |        6       |        0       |
+|  via3  |        6       |        0       |
++--------+----------------+----------------+
+#@ Begin verbose source exact.tcl (pre)
+@@file 1: place_inst {data_o_reg[7]} 0.000 0.230 mx -fixed
+**WARN: (IMPFP-3938):	Height of site "CoreSite" is odd times of std.Cell height, so ignoring it's X-symmetry.
+@@file 2: place_inst {data_o_reg[2]} 9.200 0.230 mx -fixed
+@@file 3: place_inst {data_o_reg[6]} 0.000 4.370 r0 -fixed
+@@file 4: place_inst {data_o_reg[1]} 9.200 4.370 r0 -fixed
+@@file 5: place_inst {data_o_reg[5]} 0.000 8.510 mx -fixed
+@@file 6: place_inst {data_o_reg[0]} 9.200 8.510 mx -fixed
+@@file 7: place_inst {data_o_reg[4]} 0.460 12.650 r0 -fixed
+@@file 8: place_inst {u_gate} 9.660 12.650 r0 -fixed
+@@file 9: place_inst {data_o_reg[3]} 4.600 16.790 mx -fixed
+@@file 10: place_inst {rst_local} 0.000 16.790 mx -fixed
+#@ End verbose source exact.tcl
+Multithreaded Timing Analysis is initialized with 2 threads
+
+Begin checking placement ... (start mem=1509.4M, init mem=1654.5M)
+*info: Placed = 10             (Fixed = 10)
+*info: Unplaced = 0           
+Placement Density:0.00%(0/34)
+Placement Density (including fixed std cells):91.00%(347/381)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1639.5M)
+*** placeDesign #1 [begin] : totSession cpu/real = 0:00:25.4/0:00:25.0 (1.0), mem = 1639.5M
+*** Starting place_design default flow ***
+*** Start delete_buffer_trees ***
+Info: Detect buffers to remove automatically.
+Analyzing netlist ...
+Updating netlist
+
+*summary: 0 instances (buffers/inverters) removed
+*** Finish delete_buffer_trees (0:00:00.1) ***
+**INFO: Enable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 101.
+**WARN: (IMPDC-1629):	The default delay limit was set to 101. This is less than the default of 1000 and may result in inaccurate delay calculation for nets with a fanout higher than the setting.  If needed, the default delay limit may be adjusted by running the command 'set delaycal_use_default_delay_limit'.
+Set Default Net Delay as 0 ps.
+Set Default Net Load as 0 pF. 
+Set Default Input Pin Transition as 1 ps.
+**INFO: Analyzing IO path groups for slack adjustment
+Effort level <high> specified for reg2reg_tmp.16092 path_group
+AAE_INFO: opIsDesignInPostRouteState() is 0
+AAE DB initialization (MEM=1686.93 CPU=0:00:00.0 REAL=0:00:00.0) 
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: result_bank
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in BcWc mode...
+Calculate delays in BcWc mode...
+Start delay calculation (fullDC) (2 T). (MEM=1706.54)
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=1917.87 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1863.71 CPU=0:00:00.2 REAL=0:00:00.0)
+**INFO: Disable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 1000.
+Set Default Net Delay as 1000 ps.
+Set Default Input Pin Transition as 0.1 ps.
+Set Default Net Load as 0.5 pF. 
+**INFO: Pre-place timing setting for timing analysis already disabled
+Warning: No placeable instances.
+**INFO: Enable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 101.
+**WARN: (IMPDC-1629):	The default delay limit was set to 101. This is less than the default of 1000 and may result in inaccurate delay calculation for nets with a fanout higher than the setting.  If needed, the default delay limit may be adjusted by running the command 'set delaycal_use_default_delay_limit'.
+Set Default Net Delay as 0 ps.
+Set Default Net Load as 0 pF. 
+**INFO: Analyzing IO path groups for slack adjustment
+Effort level <high> specified for reg2reg_tmp.16092 path_group
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: result_bank
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in BcWc mode...
+Calculate delays in BcWc mode...
+Start delay calculation (fullDC) (2 T). (MEM=1871.71)
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=1903.87 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1903.87 CPU=0:00:00.0 REAL=0:00:00.0)
+**INFO: Disable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 1000.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Warning: No placeable instances. Skip congRepair.
+*** Finishing place_design default flow ***
+***** Total cpu  0:0:1
+***** Total real time  0:0:1
+**place_design ... cpu = 0: 0: 1, real = 0: 0: 1, mem = 1781.3M **
+Tdgp not successfully inited but do clear! skip clearing
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPDC-1629           2  The default delay limit was set to %d. T...
+*** Message Summary: 2 warning(s), 0 error(s)
+
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   final
+UM: Running design category ...
+------------------------------------------------------------
+	Current design flip-flop statistics
+
+Single-Bit FF Count          :            8
+Multi-Bit FF Count           :            0
+Total Bit Count              :            8
+Total FF Count               :            8
+Bits Per Flop                :        1.000
+Total Clock Pin Cap(FF)      :       14.480
+Multibit Conversion Ratio(%) :         0.00
+------------------------------------------------------------
+------------------------------------------------------------
+            Multi-bit cell usage statistics
+
+------------------------------------------------------------
+============================================================
+Sequential Multibit cells usage statistics
+------------------------------------------------------------
+            Not Merged-bits         Merged-bits     Multibit Conversion %     Bits Per Flop
+------------------------------------------------------------
+-FlipFlops                8                    0        0.00                    1.00
+------------------------------------------------------------
+
+------------------------------------------------------------
+Seq_Mbit libcell              Bitwidth        Count
+------------------------------------------------------------
+Total 0
+============================================================
+------------------------------------------------------------
+Category            Num of Insts Rejected     Reasons
+------------------------------------------------------------
+------------------------------------------------------------
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:          26.96             27                                      place_design
+*** placeDesign #1 [finish] : cpu/real = 0:00:01.6/0:00:01.7 (0.9), totSession cpu/real = 0:00:27.0/0:00:26.7 (1.0), mem = 1799.3M
+*INFO: Adding fillers to top-module.
+*INFO:   Added 0 filler inst  (cell FILL16 / prefix FLOW_FILL).
+*INFO:   Added 1 filler inst  (cell FILL8 / prefix FLOW_FILL).
+*INFO:   Added 1 filler inst  (cell FILL4 / prefix FLOW_FILL).
+*INFO:   Added 2 filler insts (cell FILL2 / prefix FLOW_FILL).
+*INFO:   Added 2 filler insts (cell FILL1 / prefix FLOW_FILL).
+*INFO: Total 6 filler insts added - prefix FLOW_FILL (CPU: 0:00:00.0).
+For 6 new insts, #route_design: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1233.61 (MB), peak = 1267.69 (MB)
+AAE_INFO: Pre Route call back at the beginning of routeDesign
+#**INFO: setDesignMode -flowEffort standard
+#**INFO: setDesignMode -powerEffort none
+**INFO: User settings:
+delaycal_default_net_delay                               1000ps
+delaycal_default_net_load                                0.5pf
+delaycal_ignore_net_load                                 false
+delaycal_input_transition_delay                          0.1ps
+delaycal_use_default_delay_limit                         1000
+setAnalysisMode -cts                                     postCTS
+setDelayCalMode -engine                                  aae
+design_bottom_routing_layer                              met1
+design_top_routing_layer                                 met4
+extract_rc_engine                                        pre_route
+route_design_detail_fix_antenna                          true
+route_design_extract_third_party_compatible              false
+getAnalysisMode -cts                                     postCTS
+getDelayCalMode -engine                                  aae
+getAnalysisMode -cts                                     postCTS
+#**INFO: multi-cut via swapping will be performed after routing.
+#**INFO: All auto set options tuned by route_design will be restored to their original settings on command completion.
+Begin checking placement ... (start mem=1781.2M, init mem=1797.3M)
+*info: Placed = 16             (Fixed = 10)
+*info: Unplaced = 0           
+Placement Density:100.00%(34/34)
+Placement Density (including fixed std cells):100.00%(381/381)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1781.3M)
+
+changeUseClockNetStatus Option :  -noFixedNetWires 
+*** Changed status on (0) nets in Clock.
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=1781.3M) ***
+#**INFO: auto set of droutePostRouteSwapVia to multiCut
+
+route_global_detail
+
+#Start route_global_detail on Sat Dec 19 16:18:01 2026
+#
+#Generating timing data, please wait...
+#30 total nets, 0 already routed, 0 will ignore in trialRoute
+**WARN: (IMPPTN-1250):	Pin placement has been enabled on metal layer 1.
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command set_design_mode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+#Reporting timing...
+###############################################################
+#  Generated by:      Cadence Innovus 21.19-s058_1
+#  OS:                Linux x86_64(Host ID edabk)
+#  Generated on:      Sat Dec 19 16:18:02 2026
+#  Design:            result_bank
+###############################################################
+#Normalized TNS: 0.000 -> 0.000, r2r 0.000 -> 0.000, unit 1000.000, clk period 3.571 (ns)
+#OPT Pruned View (First enabled view): ss_view
+#Default setup view is reset to ss_view.
+#Stage 1: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1303.36 (MB), peak = 1311.75 (MB)
+#Library Standard Delay: 64.10ps
+#Slack threshold: 128.20ps
+#*** Analyzed 0 timing critical paths, and collected 0.
+#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1303.47 (MB), peak = 1311.75 (MB)
+#Stage 3: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1316.93 (MB), peak = 1316.94 (MB)
+#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1316.93 (MB), peak = 1316.94 (MB)
+#Current view: ss_view tt_view 
+#Current enabled view: ss_view tt_view 
+#Generating timing data took: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1316.24 (MB), peak = 1322.42 (MB)
+#Done generating timing data.
+#WARNING (NRIG-1303) The congestion map does not match the GCELL grid. Clearing the map.
+#num needed restored net=0
+#need_extraction net=0 (total=32)
+#NanoRoute Version 21.19-s058_1 NR231113-0413/21_19-UB
+#Start routing data preparation on Sat Dec 19 16:18:03 2026
+#
+#WARNING (NRDB-2040) Rule LEF_DEFAULT doesn't specify any vias that satisfy all of the area rules for layer met3 
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Rebuild pin access data for design.
+#Initial pin access analysis.
+#Detail pin access analysis.
+# met1         H   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met2         V   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met3         H   Track-Pitch = 0.6100    Line-2-Via Pitch = 0.6100
+# met4         V   Track-Pitch = 0.6150    Line-2-Via Pitch = 0.6150
+# met5         H   Track-Pitch = 3.6600    Line-2-Via Pitch = 3.2000
+#Bottom routing layer index=1(met1), bottom routing layer for shielding=1(met1), bottom shield layer=1(met1)
+#shield_bottom_stripe_layer=1(met1), shield_top_stripe_layer=4(met4)
+#pin_access_rlayer=2(met2)
+#shield_top_dpt_rlayer=-1 top_rlayer=4 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1329.93 (MB), peak = 1397.22 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer met2's pitch = 0.4600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1333.02 (MB), peak = 1397.22 (MB)
+#
+#Summary of active signal nets routing constraints set by OPT:
+#	preferred routing layers      : 0
+#	preferred routing layer effort: 0
+#	preferred extra space         : 0
+#	preferred multi-cut via       : 0
+#	avoid detour                  : 0
+#	expansion ratio               : 0
+#	net priority                  : 0
+#	s2s control                   : 0
+#	avoid chaining                : 0
+#	inst-based stacking via       : 0
+#
+#Summary of active signal nets routing constraints set by USER:
+#	preferred routing layers      : 0
+#	preferred routing layer effort     : 0
+#	preferred extra space              : 0
+#	preferred multi-cut via            : 0
+#	avoid detour                       : 0
+#	net weight                         : 0
+#	avoid chaining                     : 0
+#	cell-based stacking via (required) : 0
+#	cell-based stacking via (optional) : 0
+#
+#Start timing driven prevention iteration...
+#
+#----------------------------------------------------
+# Summary of active signal nets routing constraints
+#+--------------------------+-----------+
+#+--------------------------+-----------+
+#
+#----------------------------------------------------
+#Done timing-driven prevention
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1333.06 (MB), peak = 1397.22 (MB)
+#Total number of trivial nets (e.g. < 2 pins) = 10 (skipped).
+#Total number of routable nets = 22.
+#Total number of nets in the design = 32.
+#22 routable nets do not have any wires.
+#22 nets will be global routed.
+#Using multithreading with 2 threads.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Finished routing data preparation on Sat Dec 19 16:18:03 2026
+#
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.14 (MB)
+#Total memory = 1333.22 (MB)
+#Peak memory = 1397.22 (MB)
+#
+#
+#Start global routing on Sat Dec 19 16:18:03 2026
+#
+#
+#Start global routing initialization on Sat Dec 19 16:18:03 2026
+#
+#Number of eco nets is 0
+#
+#Start global routing data preparation on Sat Dec 19 16:18:03 2026
+#
+#Start routing resource analysis on Sat Dec 19 16:18:03 2026
+#
+#Routing resource analysis is done on Sat Dec 19 16:18:03 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  met1           H           2          44           9    66.67%
+#  met2           V          28          11           9     0.00%
+#  met3           H          25           8           9     0.00%
+#  met4           V          21           8           9     0.00%
+#  --------------------------------------------------------------
+#  Total                     77      42.95%          36    16.67%
+#
+#
+#
+#
+#Global routing data preparation is done on Sat Dec 19 16:18:03 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1337.86 (MB), peak = 1397.22 (MB)
+#
+#
+#Global routing initialization is done on Sat Dec 19 16:18:03 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1337.92 (MB), peak = 1397.22 (MB)
+#
+#Skip 1/2 round for no nets in the round...
+#Route nets in 2/2 round...
+#start global routing iteration 1...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.43 (MB), peak = 1397.22 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.61 (MB), peak = 1397.22 (MB)
+#
+#start global routing iteration 3...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.61 (MB), peak = 1397.22 (MB)
+#
+#start global routing iteration 4...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.61 (MB), peak = 1397.22 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 10 (skipped).
+#Total number of routable nets = 22.
+#Total number of nets in the design = 32.
+#
+#22 routable nets have routed wires.
+#
+#Routed nets constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default              22  
+#-----------------------------
+#        Total              22  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default              22  
+#-----------------------------
+#        Total              22  
+#-----------------------------
+#
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon          
+#                  #Gcell    %Gcell
+#     Layer           (1)   OverCon
+#  --------------------------------
+#  met1          0(0.00%)   (0.00%)
+#  met2          0(0.00%)   (0.00%)
+#  met3          1(11.1%)   (11.1%)
+#  met4          0(0.00%)   (0.00%)
+#  --------------------------------
+#     Total      1(3.33%)   (3.33%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 1
+#  Overflow after GR: 3.33% H + 0.00% V
+#
+#Hotspot report including placement blocked areas
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |      layer     |    max hotspot    |   total hotspot   |            hotspot bbox             |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |     met1(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |     met2(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |     met3(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |     met4(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |      worst     |              0.00 |              0.00 |                                     |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |   all layers   |              0.00 |              0.00 |                                     |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total hotspot area = 0.00/0.00 (area is in unit of 4 std-cell row bins)
+#Complete Global Routing.
+#Total wire length = 296 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 0 um.
+#Total wire length on LAYER met2 = 133 um.
+#Total wire length on LAYER met3 = 142 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 78
+#Up-Via Summary (total 78):
+#           
+#-----------------------
+# met1               38
+# met2               36
+# met3                4
+#-----------------------
+#                    78 
+#
+#Total number of involved regular nets 2
+#Maximum src to sink distance  39.6
+#Average of max src_to_sink distance  38.2
+#Average of ave src_to_sink distance  26.0
+#Max overcon = 1 tracks.
+#Total overcon = 3.33%.
+#Worst layer Gcell overcon rate = 11.11%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 5.73 (MB)
+#Total memory = 1338.96 (MB)
+#Peak memory = 1397.22 (MB)
+#
+#Finished global routing on Sat Dec 19 16:18:03 2026
+#
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1338.97 (MB), peak = 1397.22 (MB)
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Start Track Assignment.
+#Done with 20 horizontal wires in 1 hboxes and 17 vertical wires in 1 hboxes.
+#Done with 6 horizontal wires in 1 hboxes and 1 vertical wires in 1 hboxes.
+#Done with 1 horizontal wires in 1 hboxes and 1 vertical wires in 1 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# met1           0.00 	  0.00%  	  0.00% 	  0.00%
+# met2         134.47 	  0.00%  	  0.00% 	  0.00%
+# met3         153.47 	  1.99%  	  0.00% 	  0.00%
+# met4          20.40 	  0.00%  	  0.00% 	  0.00%
+#------------------------------------------------------------------------
+# All         308.33  	  0.99% 	  0.00% 	  0.00%
+#Complete Track Assignment.
+#Total wire length = 301 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 0 um.
+#Total wire length on LAYER met2 = 133 um.
+#Total wire length on LAYER met3 = 149 um.
+#Total wire length on LAYER met4 = 20 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 78
+#Up-Via Summary (total 78):
+#           
+#-----------------------
+# met1               38
+# met2               36
+# met3                4
+#-----------------------
+#                    78 
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1339.69 (MB), peak = 1397.22 (MB)
+#
+#Start post global route fixing for timing critical nets ...
+#
+#* Updating design timing data...
+#Extracting RC...
+Un-suppress "**WARN ..." messages.
+#
+#Start tQuantus RC extraction...
+#Finish check_net_pin_list step Enter extract_rc_after_routing
+#Extract in track assign mode
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
+#(i=5, n=5 1000)
+#metal1 -> met1 (1)
+#metal2 -> met2 (2)
+#metal3 -> met3 (3)
+#metal4 -> met4 (4)
+#metal5 -> met5 (5)
+#SADV_On
+# Corner(s) : 
+#rc [25.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 25.000000
+# Ref. Temp   : 25.000000
+#SADV_Off
+#
+#layer[5] tech width 1600 != ict width 800.0
+#
+#layer[5] tech spc 1600 != ict spc 800.0
+#total pattern=35 [5, 90]
+#Generating the tQuantus model file automatically.
+#num_tile=2988 avg_aspect_ratio=1.175574 
+#Vertical num_row 20 per_row= 148 halo= 82500 
+#hor_num_col = 50 final aspect_ratio= 1.016739
+#Build RC corners: cpu time = 00:00:04, elapsed time = 00:00:04, memory = 1362.77 (MB), peak = 1461.59 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.00 (MB)
+#Total memory = 1367.02 (MB)
+#Peak memory = 1461.59 (MB)
+#Using multithreading with 2 threads.
+#begin processing metal fill model file
+#end processing metal fill model file
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start Post Track Assignment Wire Spread.
+#Done with 1 horizontal wires in 1 hboxes and 8 vertical wires in 1 hboxes.
+#Complete Post Track Assignment Wire Spread.
+#
+#Length limit = 200 pitches
+#opt mode = 2
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#2x2 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Extract 1 hboxes with 2 threads on machine with  2.80GHz 512KB Cache 48CPU...
+#Process 0 special clock nets for rc extraction
+#Total 22 nets were built. 0 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     3.83 (MB), total memory =  1371.05 (MB), peak memory =  1461.59 (MB)
+#
+#Scale RC for track assignment: res 1.000000; cap 1.000000; clk res 1.000000; clk cap 1.000000, xcap 1.000000
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1371.01 (MB), peak = 1461.59 (MB)
+#RC Statistics: 43 Res, 25 Ground Cap, 2 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.32, Avg V/H Edge Length: 2765.42 (24), Avg L-Edge Length: 12891.82 (11)
+#Register nets and terms for rcdb /tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_W4VKgI.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 83 nodes, 61 edges, and 4 xcaps
+#0 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Remove Post Track Assignment Wire Spread
+Restoring parasitic data from file '/tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_W4VKgI.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 2023.969M)
+Following multi-corner parasitics specified:
+	/tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_W4VKgI.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell result_bank has rcdb /tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_W4VKgI.rcdb.d specified
+Cell result_bank, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.5 real: 0:00:01.0 mem: 2023.973M)
+#
+#Restore RCDB.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Remove Post Track Assignment Wire Spread
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:05
+#Elapsed time = 00:00:06
+#Increased memory = 31.68 (MB)
+#Total memory = 1371.38 (MB)
+#Peak memory = 1461.59 (MB)
+#
+Un-suppress "**WARN ..." messages.
+#RC Extraction Completed...
+AAE_INFO: switching -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+#Reporting timing...
+###############################################################
+#  Generated by:      Cadence Innovus 21.19-s058_1
+#  OS:                Linux x86_64(Host ID edabk)
+#  Generated on:      Sat Dec 19 16:18:10 2026
+#  Design:            result_bank
+###############################################################
+#Normalized TNS: 0.000 -> 0.000, r2r 0.000 -> 0.000, unit 1000.000, clk period 3.571 (ns)
+#Stage 1: cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1389.38 (MB), peak = 1461.59 (MB)
+#Library Standard Delay: 64.10ps
+#Slack threshold: 0.00ps
+#*** Analyzed 0 timing critical paths, and collected 0.
+#Stage 2: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1389.38 (MB), peak = 1461.59 (MB)
+#Stage 3: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1390.98 (MB), peak = 1461.59 (MB)
+Worst slack reported in the design = 3.262595 (late)
+
+*** writeDesignTiming (0:00:00.0) ***
+#Stage 4: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1391.54 (MB), peak = 1461.59 (MB)
+Un-suppress "**WARN ..." messages.
+#Number of victim nets: 0
+#Number of aggressor nets: 0
+#Number of weak nets: 0
+#Number of critical nets: 0
+#	level 1 [   0.0, -1000.0]: 0 nets
+#	level 2 [   0.0, -1000.0]: 0 nets
+#	level 3 [   0.0, -1000.0]: 0 nets
+#Total number of nets: 22
+#Total number of significant detoured timing critical nets is 0
+#Total number of selected detoured timing critical nets is 0
+#
+#----------------------------------------------------
+# Summary of active signal nets routing constraints
+#+--------------------------+-----------+
+#+--------------------------+-----------+
+#
+#----------------------------------------------------
+Current (total cpu=0:00:42.0, real=0:00:44.0, peak res=1461.6M, current mem=1304.2M)
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1313.2M, current mem=1313.2M)
+Current (total cpu=0:00:42.0, real=0:00:44.0, peak res=1461.6M, current mem=1313.2M)
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1313.66 (MB), peak = 1461.59 (MB)
+#* Importing design timing data...
+#Number of victim nets: 0
+#Number of aggressor nets: 0
+#Number of weak nets: 0
+#Number of critical nets: 0
+#	level 1 [   0.0, -1000.0]: 0 nets
+#	level 2 [   0.0, -1000.0]: 0 nets
+#	level 3 [   0.0, -1000.0]: 0 nets
+#Total number of nets: 22
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#timing driven effort level: 3
+#Start Track Assignment With Timing Driven.
+#Done with 1 horizontal wires in 1 hboxes and 0 vertical wires in 1 hboxes.
+#Done with 0 horizontal wires in 1 hboxes and 0 vertical wires in 1 hboxes.
+#Done with 1 horizontal wires in 1 hboxes and 1 vertical wires in 1 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# met1           0.00 	  0.00%  	  0.00% 	  0.00%
+# met2         136.05 	  0.00%  	  0.00% 	  0.00%
+# met3         153.47 	  0.50%  	  0.00% 	  0.00%
+# met4          20.40 	  0.00%  	  0.00% 	  0.00%
+#------------------------------------------------------------------------
+# All         309.91  	  0.25% 	  0.00% 	  0.00%
+#Complete Track Assignment With Timing Driven.
+#Total wire length = 303 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 0 um.
+#Total wire length on LAYER met2 = 134 um.
+#Total wire length on LAYER met3 = 149 um.
+#Total wire length on LAYER met4 = 20 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 78
+#Up-Via Summary (total 78):
+#           
+#-----------------------
+# met1               38
+# met2               36
+# met3                4
+#-----------------------
+#                    78 
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1315.20 (MB), peak = 1461.59 (MB)
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:07
+#Elapsed time = 00:00:08
+#Increased memory = -8.01 (MB)
+#Total memory = 1315.21 (MB)
+#Peak memory = 1461.59 (MB)
+#Using multithreading with 2 threads.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Start reading timing information from file .timing_file_16092.tif.gz ...
+#Read in timing information for 20 ports, 10 instances from timing file .timing_file_16092.tif.gz.
+#
+#Start Detail Routing..
+#start initial detail routing ...
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1318.76 (MB), peak = 1461.59 (MB)
+#Complete Detail Routing.
+#Total wire length = 450 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 233 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 3.55 (MB)
+#Total memory = 1318.77 (MB)
+#Peak memory = 1461.59 (MB)
+#
+#start routing for process antenna violation fix ...
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1319.71 (MB), peak = 1461.59 (MB)
+#
+#Total wire length = 450 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 233 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#
+#Total wire length = 450 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 233 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start Post Route via swapping...
+#90.00% of area are rerouted by ECO routing.
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1320.16 (MB), peak = 1461.59 (MB)
+#CELL_VIEW result_bank,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#No via is swapped.
+#Post Route via swapping is done.
+#Total wire length = 450 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 233 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start Post Route wire spreading..
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start DRC checking..
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1320.50 (MB), peak = 1461.59 (MB)
+#CELL_VIEW result_bank,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start data preparation for wire spreading...
+#
+#Data preparation is done on Sat Dec 19 16:18:11 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start Post Route Wire Spread.
+#Done with 0 horizontal wires in 1 hboxes and 6 vertical wires in 1 hboxes.
+#Complete Post Route Wire Spread.
+#
+#Total wire length = 453 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 236 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start DRC checking..
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1320.27 (MB), peak = 1461.59 (MB)
+#CELL_VIEW result_bank,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1320.06 (MB), peak = 1461.59 (MB)
+#CELL_VIEW result_bank,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#Post Route wire spread is done.
+#Total wire length = 453 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 236 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#route_detail Statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 4.80 (MB)
+#Total memory = 1320.02 (MB)
+#Peak memory = 1461.59 (MB)
+#
+#route_global_detail statistics:
+#Cpu time = 00:00:09
+#Elapsed time = 00:00:10
+#Increased memory = 90.39 (MB)
+#Total memory = 1324.89 (MB)
+#Peak memory = 1461.59 (MB)
+#Number of warnings = 3
+#Total number of warnings = 4
+#Number of fails = 0
+#Total number of fails = 0
+#Complete route_global_detail on Sat Dec 19 16:18:11 2026
+#
+#Default setup view is reset to ss_view.
+#Default setup view is reset to ss_view.
+AAE_INFO: Post Route call back at the end of routeDesign
+#route_design: cpu time = 00:00:16, elapsed time = 00:00:17, memory = 1319.35 (MB), peak = 1461.59 (MB)
+**INFO: User settings:
+design_bottom_routing_layer                                                                met1
+design_top_routing_layer                                                                   met4
+extract_rc_model_file                                                                      rc_model.bin
+route_design_detail_fix_antenna                                                            true
+route_design_detail_use_lef_pin_taper_rule                                                 true
+route_design_extract_third_party_compatible                                                false
+route_design_global_exp_timing_driven_use_tif_timing_engine_for_import_design              false
+setNanoRouteMode -timingEngine                                                             .timing_file_16092.tif.gz
+getAnalysisMode -cts                                                                       postCTS
+getDelayCalMode -engine                                                                    aae
+getNanoRouteMode -timingEngine                                                             .timing_file_16092.tif.gz
+getAnalysisMode -cts                                                                       postCTS
+
+route_detail -fix_drc
+
+#Start route_detail on Sat Dec 19 16:18:18 2026
+#
+#num needed restored net=0
+#need_extraction net=0 (total=32)
+#NanoRoute Version 21.19-s058_1 NR231113-0413/21_19-UB
+#WARNING (NRDB-942) Reset route_design_exp_with_eco_for_shielding to false because there is no existing shielding wire.
+#Using multithreading with 2 threads.
+#Start routing data preparation on Sat Dec 19 16:18:18 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Initial pin access analysis.
+#Detail pin access analysis.
+# met1         H   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met2         V   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met3         H   Track-Pitch = 0.6100    Line-2-Via Pitch = 0.6100
+# met4         V   Track-Pitch = 0.6150    Line-2-Via Pitch = 0.6150
+# met5         H   Track-Pitch = 3.6600    Line-2-Via Pitch = 3.2000
+#Bottom routing layer index=1(met1), bottom routing layer for shielding=1(met1), bottom shield layer=1(met1)
+#shield_bottom_stripe_layer=1(met1), shield_top_stripe_layer=4(met4)
+#pin_access_rlayer=2(met2)
+#shield_top_dpt_rlayer=-1 top_rlayer=4 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#Processed 0/0 dirty instances, 0/0 dirty terms, 0/0 dirty fterms, 0/0 dirty pgterms, 0/0 misc dirty regions(0 insts marked dirty, reset pre-exisiting dirty flag on 0 insts, 0 nets marked need extraction)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1323.88 (MB), peak = 1461.59 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer met2's pitch = 0.4600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1325.78 (MB), peak = 1461.59 (MB)
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#
+#Start Detail Routing..
+#start initial detail routing ...
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1325.88 (MB), peak = 1461.59 (MB)
+#Complete Detail Routing.
+#Total wire length = 453 um.
+#Total half perimeter of net bounding box = 424 um.
+#Total wire length on LAYER met1 = 14 um.
+#Total wire length on LAYER met2 = 236 um.
+#Total wire length on LAYER met3 = 182 um.
+#Total wire length on LAYER met4 = 21 um.
+#Total wire length on LAYER met5 = 0 um.
+#Total number of vias = 82
+#Up-Via Summary (total 82):
+#           
+#-----------------------
+# met1               38
+# met2               38
+# met3                6
+#-----------------------
+#                    82 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 5.88 (MB)
+#Total memory = 1325.88 (MB)
+#Peak memory = 1461.59 (MB)
+#
+#route_detail statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 4.17 (MB)
+#Total memory = 1323.56 (MB)
+#Peak memory = 1461.59 (MB)
+#Number of warnings = 1
+#Total number of warnings = 5
+#Number of fails = 0
+#Total number of fails = 0
+#Complete route_detail on Sat Dec 19 16:18:18 2026
+#
+#% Begin save design ... (date=12/19 16:18:18, mem=1326.5M)
+% Begin Save ccopt configuration ... (date=12/19 16:18:18, mem=1326.5M)
+% End Save ccopt configuration ... (date=12/19 16:18:18, total cpu=0:00:00.0, real=0:00:00.0, peak res=1327.4M, current mem=1327.4M)
+% Begin Save netlist data ... (date=12/19 16:18:18, mem=1327.4M)
+Writing Binary DB to database/vbin/result_bank.v.bin in multi-threaded mode...
+% End Save netlist data ... (date=12/19 16:18:18, total cpu=0:00:00.0, real=0:00:00.0, peak res=1327.5M, current mem=1327.5M)
+Writing Netlist "database/result_bank.v.gz" ...
+Saving symbol-table file ...
+Saving congestion map file database/result_bank.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/19 16:18:19, mem=1327.7M)
+Saving AAE Data ...
+AAE DB initialization (MEM=1947.49 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End Save AAE data ... (date=12/19 16:18:19, total cpu=0:00:00.0, real=0:00:00.0, peak res=1328.5M, current mem=1328.5M)
+Saving preference file database/gui.pref.tcl ...
+Saving mode setting ...
+Saving root attributes to be loaded post write_db ...
+Saving global file ...
+Saving root attributes to be loaded previous write_db ...
+% Begin Save floorplan data ... (date=12/19 16:18:21, mem=1333.9M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=12/19 16:18:21, total cpu=0:00:00.0, real=0:00:00.0, peak res=1333.9M, current mem=1333.9M)
+Saving PG file database/result_bank.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:18:21 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1948.0M) ***
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/19 16:18:21, mem=1334.0M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/19 16:18:21, total cpu=0:00:00.0, real=0:00:00.0, peak res=1334.0M, current mem=1334.0M)
+% Begin Save routing data ... (date=12/19 16:18:21, mem=1334.0M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:01.0 mem=1948.0M) ***
+% End Save routing data ... (date=12/19 16:18:22, total cpu=0:00:00.0, real=0:00:01.0, peak res=1334.1M, current mem=1334.1M)
+Saving Def ...
+Writing DEF file 'database/result_bank.def.gz', current time is Sat Dec 19 16:18:22 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'database/result_bank.def.gz' is written, current time is Sat Dec 19 16:18:22 2026 ...
+Saving property file database/result_bank.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1951.0M) ***
+#Saving pin access data to file database/result_bank.apa ...
+#
+Saving preRoute extracted patterns in file 'database/result_bank.techData.gz' ...
+% Begin Save power constraints data ... (date=12/19 16:18:22, mem=1334.9M)
+% End Save power constraints data ... (date=12/19 16:18:22, total cpu=0:00:00.0, real=0:00:00.0, peak res=1335.0M, current mem=1335.0M)
+Generated self-contained design database
+#% End save design ... (date=12/19 16:18:23, total cpu=0:00:02.2, real=0:00:05.0, peak res=1337.6M, current mem=1337.6M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   NRDB-942             3  Reset route_design_exp_with_eco_for_shie...
+*** Message Summary: 2 warning(s), 0 error(s)
+
+Writing DEF file 'routed.def', current time is Sat Dec 19 16:18:23 2026 ...
+unitPerMicron=1000, dbgMicronPerDBU=0.001000, unitPerDBU=1.000000
+DEF file 'routed.def' is written, current time is Sat Dec 19 16:18:23 2026 ...
+Writing Netlist "routed.v" ...
+# of physical inst of cell result_bank = 6 but actual = 16
+#-check_same_via_cell true               # bool, default=false, user setting
+#-report drc.rpt                         # string, default="", user setting
+ *** Starting Verify DRC (MEM: 1976.3) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+**WARN: (IMPVFG-1198):	The number of CPUs requested 2 is larger than that check_drc used 1. In Multithreading mode, the number of CPUs check_drc used is not larger than the number of subareas.
+ Use 'set_multi_cpu_usage -local_cpu' to specify the less cup number if the verify area is not large.
+  VERIFY DRC ...... Using new threading
+  VERIFY DRC ...... Sub-Area: {0.000 0.000 18.400 21.160} 1 of 1
+  VERIFY DRC ...... Sub-Area : 1 complete 0 Viols.
+
+  Verification Complete : 0 Viols.
+
+ *** End Verify DRC (CPU: 0:00:00.0  ELAPSED TIME: 0.00  MEM: 264.1M) ***
+
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 16:18:23 2026
+
+Design Name: result_bank
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (18.4000, 21.1600)
+Error Limit = 1000; Warning Limit = 50
+Check all nets
+Use 2 pthreads
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sat Dec 19 16:18:23 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 16.008M)
+
+Begin checking placement ... (start mem=2256.4M, init mem=2256.4M)
+*info: Placed = 16             (Fixed = 10)
+*info: Unplaced = 0           
+Placement Density:100.00%(34/34)
+Placement Density (including fixed std cells):100.00%(381/381)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2240.4M)
+#num needed restored net=0
+#need_extraction net=0 (total=32)
+#Extract in post route mode
+#Finish check_net_pin_list step Enter extract_rc_in_nr_cmd
+#Fast data preparation for tQuantus.
+#Start routing data preparation on Sat Dec 19 16:18:23 2026
+#
+# met1         H   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met2         V   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met3         H   Track-Pitch = 0.6100    Line-2-Via Pitch = 0.6100
+# met4         V   Track-Pitch = 0.6150    Line-2-Via Pitch = 0.6150
+# met5         H   Track-Pitch = 3.6600    Line-2-Via Pitch = 3.2000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer met2's pitch = 0.4600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1342.30 (MB), peak = 1461.59 (MB)
+#Start routing data preparation on Sat Dec 19 16:18:23 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 30 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Bottom routing layer index=1(met1), bottom routing layer for shielding=1(met1), bottom shield layer=1(met1)
+#shield_bottom_stripe_layer=1(met1), shield_top_stripe_layer=4(met4)
+#pin_access_rlayer=2(met2)
+#shield_top_dpt_rlayer=-1 top_rlayer=4 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer met2's pitch = 0.4600.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1348.26 (MB), peak = 1461.59 (MB)
+#
+#Start tQuantus RC extraction...
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
+#(i=5, n=5 1000)
+#metal1 -> met1 (1)
+#metal2 -> met2 (2)
+#metal3 -> met3 (3)
+#metal4 -> met4 (4)
+#metal5 -> met5 (5)
+#SADV-On
+# Corner(s) : 
+#rc [25.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 25.000000
+# Ref. Temp   : 25.000000
+#SADV-Off
+#
+#layer[5] tech width 1600 != ict width 800.0
+#
+#layer[5] tech spc 1600 != ict spc 800.0
+#total pattern=35 [5, 90]
+#Reading previously stored rc_model file ( rc_model.bin ) ...
+#found CAPMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen
+#found RESMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 
+#number model r/c [1,1] [5,90] read
+#0 rcmodel(s) requires rebuild
+#Build RC corners: cpu time = 00:00:00, elapsed time = 00:00:01, memory = 1352.99 (MB), peak = 1461.59 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.00 (MB)
+#Total memory = 1352.99 (MB)
+#Peak memory = 1461.59 (MB)
+#Using multithreading with 2 threads.
+#begin processing metal fill model file
+#end processing metal fill model file
+#Length limit = 200 pitches
+#opt mode = 2
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#2x2 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Extract 1 hboxes with 2 threads on machine with  1.50GHz 512KB Cache 48CPU...
+#Process 0 special clock nets for rc extraction
+#Total 22 nets were built. 0 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     5.71 (MB), total memory =  1360.31 (MB), peak memory =  1461.59 (MB)
+#Register nets and terms for rcdb /tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_eSCCoZ.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1365.84 (MB), peak = 1461.59 (MB)
+#RC Statistics: 67 Res, 32 Ground Cap, 7 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.13, Avg V/H Edge Length: 1327.43 (35), Avg L-Edge Length: 11066.07 (28)
+#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_eSCCoZ.rcdb.d.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 90 nodes, 68 edges, and 14 xcaps
+#cpu time = 00:00:00, elapsed time = 00:00:03, memory = 1362.12 (MB), peak = 1461.59 (MB)
+Restoring parasitic data from file '/tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_eSCCoZ.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 2027.082M)
+Following multi-corner parasitics specified:
+	/tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_eSCCoZ.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell result_bank has rcdb /tmp/innovus_temp_16092_edabk_tdung_k68_SOp8S8/nr16092_eSCCoZ.rcdb.d specified
+Cell result_bank, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.5 real: 0:00:00.0 mem: 2027.082M)
+#
+#Restore RCDB.
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:04
+#Increased memory = 13.88 (MB)
+#Total memory = 1362.14 (MB)
+#Peak memory = 1461.59 (MB)
+#
+#0 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#Start Inst Signature in MT(0)
+#Start Net Signature in MT(49790229)
+#Calculate SNet Signature in MT (54311393)
+#Run time and memory report for RC extraction:
+#RC extraction running on  1.50GHz 512KB Cache 48CPU.
+#Run Statistics for snet signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.80/2, scale score = 0.90.
+#    Increased memory =     0.01 (MB), total memory =  1356.87 (MB), peak memory =  1461.59 (MB)
+#Run Statistics for Net Final Signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  1356.86 (MB), peak memory =  1461.59 (MB)
+#Run Statistics for Net launch:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.78/2, scale score = 0.89.
+#    Increased memory =     0.00 (MB), total memory =  1356.86 (MB), peak memory =  1461.59 (MB)
+#Run Statistics for Net init_dbsNet_slist:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  1356.85 (MB), peak memory =  1461.59 (MB)
+#Run Statistics for net signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.55/2, scale score = 0.78.
+#    Increased memory =     0.01 (MB), total memory =  1356.86 (MB), peak memory =  1461.59 (MB)
+#Run Statistics for inst signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.51/2, scale score = 0.75.
+#    Increased memory =    -0.03 (MB), total memory =  1356.85 (MB), peak memory =  1461.59 (MB)
+BLOCK_DONE
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Completed (cpu: 0:00:00.0 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ss_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '../pdk/qrc/qrcTechFile_RCgen'
+set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file 'block.sdc' ...
+Current (total cpu=0:00:53.6, real=0:01:01, peak res=1461.6M, current mem=1322.2M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1331.4M, current mem=1331.4M)
+Current (total cpu=0:00:53.6, real=0:01:01, peak res=1461.6M, current mem=1331.4M)
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: deleting AAE DB due to opIsDesignInPostRouteState() is changed ...
+AAE DB initialization (MEM=1995.26 CPU=0:00:00.0 REAL=0:00:00.0) 
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: result_bank
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (2 T). (MEM=2015.77)
+Initializing multi-corner resistance tables ...
+Reading RCDB with compressed RC data.
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2106.22 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2069.6 CPU=0:00:00.1 REAL=0:00:01.0)
+Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1355.7M, current mem=1355.7M)
+TAMODEL Cpu User Time =    0.4 sec
+TAMODEL Memory Usage  =   14.1 MB
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Completed (cpu: 0:00:00.0 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: tt_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '../pdk/qrc/qrcTechFile_RCgen'
+set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file 'block.sdc' ...
+Current (total cpu=0:00:55.2, real=0:01:04, peak res=1461.6M, current mem=1324.2M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1333.3M, current mem=1333.3M)
+Current (total cpu=0:00:55.3, real=0:01:04, peak res=1461.6M, current mem=1333.3M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE DB initialization (MEM=1968.87 CPU=0:00:00.0 REAL=0:00:00.0) 
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: result_bank
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (2 T). (MEM=1998.89)
+Reading RCDB with compressed RC data.
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2130.89 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2076.74 CPU=0:00:00.2 REAL=0:00:00.0)
+Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1351.4M, current mem=1351.4M)
+TAMODEL Cpu User Time =    0.4 sec
+TAMODEL Memory Usage  =    8.1 MB
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Completed (cpu: 0:00:00.0 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ff_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '../pdk/qrc/qrcTechFile_RCgen'
+set_analysis_view/update_rc_corner called to change MMMC setup. RC Corner setup information has remained the same. Therefore, parasitic data in the tool brought as per the previous MMMC setup is being maintained.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file 'block.sdc' ...
+Current (total cpu=0:00:56.8, real=0:01:06, peak res=1461.6M, current mem=1329.0M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1338.1M, current mem=1338.1M)
+Current (total cpu=0:00:56.9, real=0:01:06, peak res=1461.6M, current mem=1338.1M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE DB initialization (MEM=1978.49 CPU=0:00:00.0 REAL=0:00:00.0) 
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: result_bank
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (2 T). (MEM=2009.52)
+Reading RCDB with compressed RC data.
+Total number of fetched objects 31
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2141.52 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2087.37 CPU=0:00:00.1 REAL=0:00:00.0)
+Ending "input_glitch_extraction" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1366.5M, current mem=1366.5M)
+TAMODEL Cpu User Time =    0.4 sec
+TAMODEL Memory Usage  =    6.1 MB
+@file 56: if {[catch build msg opts]} {...}
+@file 57: exit 0
+
+*** Memory Usage v#1 (Current mem = 1986.250M, initial mem = 486.113M) ***
+*** Message Summary: 51 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:57.8, real=0:01:06, mem=1986.2M) ---
+

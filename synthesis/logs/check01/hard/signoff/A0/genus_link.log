@@ -1,0 +1,125 @@
+TMPDIR is being set to /tmp/genus_temp_45413_edabk_tdung_k68_CqLPAT
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[16:18:47.445913] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+Version: 21.19-s055_1, built Wed May 29 02:33:07 PDT 2024
+Options: -batch -files ../check_genus.tcl 
+Date:    Sat Dec 19 16:18:47 2026
+Host:    edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*2physical cpus*AMD EPYC 7402 24-Core Processor 512KB) (395944776KB)
+PID:     45413
+OS:      CentOS Linux release 7.9.2009 (Core)
+
+
+[16:18:47.218800] Periodic Lic check successful
+[16:18:47.218824] Feature usage summary:
+[16:18:47.218825] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (8 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source ../check_genus.tcl
+#@ Begin verbose source ../check_genus.tcl
+@file(check_genus.tcl) 1: set_db max_cpus_per_server 2
+  Setting attribute of root '/': 'max_cpus_per_server' = 2
+@file(check_genus.tcl) 2: read_libs ../pdk/lib/sky130_ss_1.62_125_nldm.lib
+
+Threads Configured:2
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 1.620000, 125.000000) in library 'sky130_ss_1.62_125_nldm.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Warning : Unusable clock gating integrated cell found at the time of loading libraries. This warning happens because a particular library cell is defined as 'clock_gating_integrated_cell', but 'dont_use' attribute is defined as true in the liberty library. To make Genus use this cell for clock gating insertion, 'dont_use' attribute should be set to false. [LBR-101]
+        : Clock gating integrated cell name: 'ICGPRECX1'
+        : To make the cell usable, change the value of 'dont_use' attribute to false.
+Warning : Unusable clock gating integrated cell found at the time of loading libraries. This warning happens because a particular library cell is defined as 'clock_gating_integrated_cell', but 'dont_use' attribute is defined as true in the liberty library. To make Genus use this cell for clock gating insertion, 'dont_use' attribute should be set to false. [LBR-101]
+        : Clock gating integrated cell name: 'ICGPRECX2'
+Warning : Unusable clock gating integrated cell found at the time of loading libraries. This warning happens because a particular library cell is defined as 'clock_gating_integrated_cell', but 'dont_use' attribute is defined as true in the liberty library. To make Genus use this cell for clock gating insertion, 'dont_use' attribute should be set to false. [LBR-101]
+        : Clock gating integrated cell name: 'ICGPRECX4'
+Warning : Unusable clock gating integrated cell found at the time of loading libraries. This warning happens because a particular library cell is defined as 'clock_gating_integrated_cell', but 'dont_use' attribute is defined as true in the liberty library. To make Genus use this cell for clock gating insertion, 'dont_use' attribute should be set to false. [LBR-101]
+        : Clock gating integrated cell name: 'ICGX1'
+Warning : Unusable clock gating integrated cell found at the time of loading libraries. This warning happens because a particular library cell is defined as 'clock_gating_integrated_cell', but 'dont_use' attribute is defined as true in the liberty library. To make Genus use this cell for clock gating insertion, 'dont_use' attribute should be set to false. [LBR-101]
+        : Clock gating integrated cell name: 'ICGX2'
+Warning : Unusable clock gating integrated cell found at the time of loading libraries. This warning happens because a particular library cell is defined as 'clock_gating_integrated_cell', but 'dont_use' attribute is defined as true in the liberty library. To make Genus use this cell for clock gating insertion, 'dont_use' attribute should be set to false. [LBR-101]
+        : Clock gating integrated cell name: 'ICGX4'
+@file(check_genus.tcl) 3: read_hdl synth.v
+@file(check_genus.tcl) 4: elaborate viterbi_top
+Info    : Elaborating Design. [ELAB-1]
+        : Elaborating top-level block 'viterbi_top' from file 'synth.v'.
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'viterbi_top'.
+Checking for analog nets...
+Check completed for analog nets.
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_elab
+-------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (s) | 
+-------------------------------------------------------
+| ume_constant_bmux |       0 |       0 |        0.00 | 
+-------------------------------------------------------
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: viterbi_top, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: viterbi_top, recur: true)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: post_elab
+--------------------------------------------------------
+| Transform          | Accepts | Rejects | Runtime (s) | 
+--------------------------------------------------------
+| hlo_clip_mux_input |       0 |       0 |        0.00 | 
+| hlo_clip           |       0 |       0 |        0.00 | 
+--------------------------------------------------------
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+@file(check_genus.tcl) 5: check_design -unresolved > unresolved.rpt
+
+@file(check_genus.tcl) 6: read_sdc top.sdc
+Warning::The 'set_timing_derate' command needs delay corner, Now Using delay corner default_emulate_delay_corner
+.Warning::The 'set_timing_derate' command needs delay corner, Now Using delay corner default_emulate_delay_corner
+.Statistics for commands executed by read_sdc:
+ "all_registers"            - successful      1 , failed      0 (runtime  0.00)
+ "create_clock"             - successful      1 , failed      0 (runtime  0.01)
+ "current_design"           - successful      3 , failed      0 (runtime  0.01)
+ "get_clocks"               - successful      1 , failed      0 (runtime  0.00)
+ "get_ports"                - successful      7 , failed      0 (runtime  0.01)
+ "set_clock_transition"     - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_uncertainty"    - successful      2 , failed      0 (runtime  0.00)
+ "set_false_path"           - successful      1 , failed      0 (runtime  0.00)
+ "set_input_delay"          - successful      4 , failed      0 (runtime  0.01)
+ "set_input_transition"     - successful      2 , failed      0 (runtime  0.00)
+ "set_load"                 - successful      1 , failed      0 (runtime  0.01)
+ "set_max_capacitance"      - successful      1 , failed      0 (runtime  0.01)
+ "set_max_fanout"           - successful      1 , failed      0 (runtime  0.01)
+ "set_max_transition"       - successful      1 , failed      0 (runtime  0.01)
+ "set_output_delay"         - successful      2 , failed      0 (runtime  0.00)
+ "set_timing_derate"        - successful      2 , failed      0 (runtime  0.01)
+read_sdc completed in 00:00:00 (hh:mm:ss)
+@file(check_genus.tcl) 7: report_area > genus_area.rpt
+@file(check_genus.tcl) 8: report_timing -max_paths 10 > genus_timing.rpt
+@file(check_genus.tcl) 9: write_sdc > genus.sdc
+Finished SDC export (command execution time mm:ss (real) = 00:01).
+@file(check_genus.tcl) 10: write_hdl > genus_net.v
+@file(check_genus.tcl) 11: puts GENUS_LINK_OK
+GENUS_LINK_OK
+@file(check_genus.tcl) 12: exit
+
+Lic Summary:
+[16:18:57.137234] Cdslmd servers: vm-fsemi-edu02-h4l0gt0b
+[16:18:57.137243] Feature usage summary:
+[16:18:57.137248] Genus_Synthesis
+
+Normal exit.

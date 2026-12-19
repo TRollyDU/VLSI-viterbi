@@ -1,0 +1,16 @@
+edit_pin -pin {a_i[0]} -assign {1.380 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {c_i[0]} -assign {2.760 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {u_i[0]} -assign {3.680 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {v_i[0]} -assign {5.060 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {q_i} -assign {6.440 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {parity_i} -assign {7.820 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {target_i[1]} -assign {8.740 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {winner_o[0]} -assign {10.120 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {a_i[1]} -assign {1.380 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {c_i[1]} -assign {2.760 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {u_i[1]} -assign {3.680 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {v_i[1]} -assign {5.060 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {flip_i} -assign {6.440 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {target_i[0]} -assign {7.820 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {survivor_o} -assign {8.740 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {winner_o[1]} -assign {10.120 21.160} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true

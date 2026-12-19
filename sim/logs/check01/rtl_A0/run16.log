@@ -1,0 +1,91 @@
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:16:45 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: ../tb_top.sv
+	module worklib.tb:sv
+		errors: 0, warnings: 0
+file: ../ICGX1.v
+	module worklib.ICGX1:v
+		errors: 0, warnings: 0
+file: ../rtl/acs_pmu.v
+	module worklib.acs_pmu:v
+		errors: 0, warnings: 0
+file: ../rtl/bmu.v
+	module worklib.bmu:v
+		errors: 0, warnings: 0
+file: ../rtl/controller.v
+	module worklib.controller:v
+		errors: 0, warnings: 0
+file: ../rtl/decision_re.v
+	module worklib.decision_re:v
+		errors: 0, warnings: 0
+file: ../rtl/decision.v
+	module worklib.decision:v
+		errors: 0, warnings: 0
+file: ../rtl/iu.v
+	module worklib.iu:v
+		errors: 0, warnings: 0
+file: ../rtl/re_bank.v
+	module worklib.re_bank:v
+		errors: 0, warnings: 0
+file: ../rtl/reset_sync.v
+	module worklib.reset_sync:v
+		errors: 0, warnings: 0
+file: ../rtl/result_bank.v
+	module worklib.result_bank:v
+		errors: 0, warnings: 0
+file: ../rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.result_bank:v <0x4682e9f0>
+			streams:   2, words:   484
+		worklib.ICGX1:v <0x44564fe5>
+			streams:   3, words:   525
+		worklib.re_bank:v <0x527f5a9d>
+			streams:   6, words:  2671
+		worklib.decision:v <0x207cb286>
+			streams:   8, words:  3145
+		worklib.acs_pmu:v <0x20e1aca9>
+			streams:  13, words:  4768
+		worklib.bmu:v <0x2257e2da>
+			streams:   4, words:  1937
+		worklib.reset_sync:v <0x058c44a7>
+			streams:   3, words:   660
+		worklib.viterbi_top:v <0x613db343>
+			streams:   1, words:   249
+		worklib.tb:sv <0x66bd3cda>
+			streams:   4, words: 21824
+		worklib.controller:v <0x48882541>
+			streams:  10, words:  5051
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                   Instances  Unique
+		Modules:                  11      12
+		Registers:                37      37
+		Scalar wires:             48       -
+		Expanded wires:           24       2
+		Vectored wires:           11       -
+		Always blocks:            11      11
+		Initial blocks:            1       1
+		Cont. assignments:        30      40
+		Pseudo assignments:        1       -
+		Assertions:                3       3
+		Process Clocks:            8       4
+		Simulation timescale:  100fs
+	Writing initial simulation snapshot: worklib.tb:sv
+Loading snapshot worklib.tb:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+T3 frames=          1 n=         43
+UNIQUE input=16 output=15
+PASS frames=         16 max=         43 sum=        688
+Simulation complete via $finish(1) at time 3998396600 FS + 0
+../tb_top.sv:199         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:16:46 +07  (total: 00:00:01)

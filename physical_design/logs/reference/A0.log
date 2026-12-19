@@ -1,0 +1,14 @@
+PASS frames=      65536 max=         43 sum=    2818048
+GENUS_LINK_OK
+PASS frames=      65536 max=         43 sum=    2818048
+EXPORT_OK
+No DRC violations were found
+Verification Complete: 0 Violations
+EXTRACT_OK
+PASS frames=      65536 max=         43 sum=    2818048
+PASS frames=      65536 max=         43 sum=    2818048
+PASS frames=      65536 max=         43 sum=    2818048
+PASS frames=      65536 max=         43 sum=    2818048
+PASS frames=      65536 max=         43 sum=    2818048
+PASS frames=      65536 max=         43 sum=    2818048
+FINISHED A0

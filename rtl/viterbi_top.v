@@ -1,174 +1,139 @@
-//E0 reserve, E1 input, E11 result, II12.
-module viterbi_top (
-    input clk,
-    input rstn,
+// A word is captured at E1 with USE_IU, otherwise hold the bus until done.
+module viterbi_top #(
+    parameter USE_IU = 1,
+    parameter MERGE_RE = 0
+) (
+    // Request and input
+    input wire clk,
+    input wire rstn,
+    input wire viterbi_enable,
+    input wire [15:0] input_data,
 
-    input viterbi_enable,
-    input [15:0] input_data,
-
+    // Result
     output wire [7:0] output_data,
-    output wire       output_done
+    output wire output_done
 );
+    wire sync_n;
+    wire capture, win, gate, load, seed, publish;
+    wire [7:0] hit, trace;
+    wire [1:0] a, c, u, v;
+    wire parity, rx, flip, q;
+    wire [1:0] winner;
+    wire survivor;
+    wire [15:0] frame;
+    wire reset_n;
 
-    // Reset and frame control
-    wire  reset_n;
-    wire  core_start;
-    reg   core_done;
-    wire  step_en;
-    wire  sample_en;
-    wire  ready;
-    wire  re_en;
-    wire  finish_en;
-    wire  smu_select_en;
-    wire  piso_load;
-    wire  piso_shift;
-    reg   core_reset_n;
-
-    // Input and branch metrics
-    wire [1:0] queued_pair;
-    wire [1:0] prefetch_pair;
-    wire       bm_parity_next;
-    wire       bm_00_carry_next;
-    wire       bm_10_carry_next;
-    reg        bm_parity;
-    reg        bm_00_carry;
-    reg        bm_10_carry;
-    wire [1:0] bm_00;
-    wire [1:0] bm_10;
-
-    // Path metrics
-    wire [2:0] pm_s0;
-    wire [2:0] pm_s1;
-    wire [2:0] pm_s2;
-    wire [2:0] pm_s3;
-    wire [2:0] next_s0;
-    wire [2:0] next_s1;
-    wire [2:0] next_s2;
-    wire [2:0] next_s3;
-
-    // Survivor decisions
-    wire       decision_s0;
-    wire       decision_s1;
-    wire       decision_s2;
-    wire       decision_s3;
-    reg  [3:0] decisions_q;
-
-    assign core_start  = viterbi_enable && reset_n && ready;
-    assign output_done = core_done && reset_n;
-
-    r_sync u_reset (
-        .clk     (clk),
-        .rst_n   (rstn),
-        .reset_n (reset_n)
+    reset_sync u_reset (
+        .clk(clk),
+        .rst_n(rstn),
+        .sync_n_o(sync_n)
     );
 
-    // Reset must span two rising edges.
-    always @(posedge clk) begin
-        core_reset_n <= reset_n;
-    end
+    assign reset_n = rstn & sync_n;
 
-    controller u_controller (
-        .clk        (clk),
-        .rst_n      (core_reset_n),
-        .start      (core_start),
-        .ready      (ready),
-        .step_en    (step_en),
-        .sample_en  (sample_en),
-        .re_en      (re_en),
-        .finish_en  (finish_en),
-        .select_en  (smu_select_en),
-        .piso_load  (piso_load),
-        .piso_shift (piso_shift)
+    controller u_ctrl (
+        .clk(clk),
+        .rst_n(reset_n),
+        .enable_i(viterbi_enable),
+        .trace_i(trace[5:0]),
+        .hit_o(hit),
+        .capture_o(capture),
+        .win_o(win),
+        .gate_o(gate),
+        .load_o(load),
+        .seed_o(seed),
+        .publish_o(publish),
+        .done_o(output_done)
     );
 
-    piso14_7 u_piso (
-        .clk    (clk),
-        .load   (piso_load),
-        .shift  (piso_shift),
-        .data_i (input_data[13:0]),
-        .data_o (queued_pair)
-    );
+    generate
+        if (USE_IU) begin : g_use_iu
+            iu u_iu (
+                .clk(clk),
+                .rst_n(reset_n),
+                .capture_i(capture),
+                .data_i(input_data),
+                .frame_o(frame)
+            );
+        end else begin : g_no_use_iu
+            assign frame = input_data;
+        end
+    endgenerate
 
-    assign prefetch_pair = sample_en ? input_data[15:14] : queued_pair;
-    
     bmu u_bmu (
-        .data_in  (prefetch_pair),
-        .parity   (bm_parity_next),
-        .carry_00 (bm_00_carry_next),
-        .carry_10 (bm_10_carry_next)
+        .clk(clk),
+        .rst_n(reset_n),
+        .frame_i(frame[13:0]),
+        .hit_i({hit[2],hit[5],hit[6],hit[7],hit[3],hit[1],hit[0]}),
+        .parity_o(parity),
+        .rx_o(rx)
     );
 
-    // Two metrics share parity
-    always @(posedge clk) begin
-        if (sample_en || step_en) begin
-            bm_parity   <= bm_parity_next;
-            bm_00_carry <= bm_00_carry_next;
-            bm_10_carry <= bm_10_carry_next;
+    acs_pmu u_pm (
+        .clk(clk),
+        .rst_n(reset_n),
+        .seed_i(seed),
+        .prefix_i(frame[15:14]),
+        .parity_i(parity),
+        .rx_i(rx),
+        .a_o(a),
+        .c_o(c),
+        .q_o(q),
+        .u_o(u),
+        .v_o(v),
+        .flip_o(flip)
+    );
+
+    generate
+        if (MERGE_RE) begin : g_merge_re
+            decision_re u_comb (
+                .clk(clk),
+                .rst_n(reset_n),
+                .gate_i(gate),
+                .load_i(load),
+                .win_i(win),
+                .a_i(a),
+                .c_i(c),
+                .u_i(u),
+                .v_i(v),
+                .target_i({trace[6],trace[7]}),
+                .q_i(q),
+                .flip_i(flip),
+                .parity_i(parity),
+                .trace_o(trace)
+            );
+        end else begin : g_no_merge_re
+            decision u_dec (
+                .a_i(a),
+                .c_i(c),
+                .u_i(u),
+                .v_i(v),
+                .target_i({trace[6],trace[7]}),
+                .q_i(q),
+                .flip_i(flip),
+                .parity_i(parity),
+                .winner_o(winner),
+                .survivor_o(survivor)
+            );
+
+            re_bank u_re (
+                .clk(clk),
+                .rst_n(reset_n),
+                .gate_i(gate),
+                .load_i(load),
+                .win_i(win),
+                .winner_i(winner),
+                .survivor_i(survivor),
+                .trace_o(trace)
+            );
         end
-    end
-    assign bm_00 = {bm_00_carry, bm_parity};
-    assign bm_10 = {bm_10_carry, ~bm_parity};
+    endgenerate
 
-    acs u_acs (
-        .pm_s0       (pm_s0),
-        .pm_s1       (pm_s1),
-        .pm_s2       (pm_s2),
-        .pm_s3       (pm_s3),
-        .bm_00       (bm_00),
-        .bm_10       (bm_10),
-        .next_s0     (next_s0),
-        .next_s1     (next_s1),
-        .next_s2     (next_s2),
-        .next_s3     (next_s3),
-        .decision_s0 (decision_s0),
-        .decision_s1 (decision_s1),
-        .decision_s2 (decision_s2),
-        .decision_s3 (decision_s3)
+    result_bank u_ou (
+        .clk(clk),
+        .rst_n(reset_n),
+        .publish_i(publish),
+        .trial_i(trace),
+        .data_o(output_data)
     );
-
-    //  ACS decisions FF
-    always @(posedge clk) begin
-        if (step_en) begin
-            decisions_q <= {decision_s3,
-                            decision_s2, 
-                            decision_s1, 
-                            decision_s0};
-        end
-    end
-
-    pmu u_pmu (
-        .clk        (clk),
-        .init       (sample_en),
-        .update     (step_en),
-        .pm_new_s0  (next_s0),
-        .pm_new_s1  (next_s1),
-        .pm_new_s2  (next_s2),
-        .pm_new_s3  (next_s3),
-        .pm_prev_s0 (pm_s0),
-        .pm_prev_s1 (pm_s1),
-        .pm_prev_s2 (pm_s2),
-        .pm_prev_s3 (pm_s3)
-    );
-
-    smu u_smu (
-        .clk       (clk),
-        .rst_n     (core_reset_n),
-        .update    (re_en),
-        .select_en (smu_select_en),
-        .finish    (finish_en),
-        .decisions (decisions_q),
-        .pm_s0     (pm_s0),
-        .pm_s1     (pm_s1),
-        .pm_s2     (pm_s2),
-        .pm_s3     (pm_s3),
-        .result    (output_data)
-    );
-
-    always @(posedge clk) begin
-        if (!core_reset_n) begin
-            core_done <= 1'b0;
-        end else begin
-            core_done <= finish_en;
-        end
-    end
 endmodule

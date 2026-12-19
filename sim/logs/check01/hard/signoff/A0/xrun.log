@@ -1,0 +1,238 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 19, 2026 at 16:21:48 +07
+xrun
+	-64bit
+	-access +r
+	-v200x
+	+define+GATE
+	power_tb.sv
+	cells.v
+	routed.v
+	+VCD
+	+N=1024
+
+   User defined plus("+") options:
+	+VCD
+	+N=1024
+
+file: power_tb.sv
+	module worklib.tb:sv
+		errors: 0, warnings: 0
+file: cells.v
+	module worklib.AND2X1:v
+		errors: 0, warnings: 0
+	module worklib.AND2X2:v
+		errors: 0, warnings: 0
+	module worklib.AND3X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI211X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI21X2:v
+		errors: 0, warnings: 0
+	module worklib.AOI221X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI222X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X1:v
+		errors: 0, warnings: 0
+	module worklib.AOI22X2:v
+		errors: 0, warnings: 0
+	module worklib.BUFX2:v
+		errors: 0, warnings: 0
+	module worklib.CLKAND2X2:v
+		errors: 0, warnings: 0
+	module worklib.CLKBUFX8:v
+		errors: 0, warnings: 0
+	module worklib.CLKINVX1:v
+		errors: 0, warnings: 0
+	module worklib.CLKXOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFRX4:v
+		errors: 0, warnings: 0
+	module worklib.DFFSX1:v
+		errors: 0, warnings: 0
+	module worklib.DFFSX4:v
+		errors: 0, warnings: 0
+	module worklib.DLY1X4:v
+		errors: 0, warnings: 0
+	module worklib.ICGX4:v
+		errors: 0, warnings: 0
+	module worklib.INVX2:v
+		errors: 0, warnings: 0
+	module worklib.MX2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND2X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X1:v
+		errors: 0, warnings: 0
+	module worklib.NAND3X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X2:v
+		errors: 0, warnings: 0
+	module worklib.NOR2X4:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X1:v
+		errors: 0, warnings: 0
+	module worklib.NOR3X2:v
+		errors: 0, warnings: 0
+	module worklib.OAI211X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI21X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI221X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI222X1:v
+		errors: 0, warnings: 0
+	module worklib.OAI22X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X1:v
+		errors: 0, warnings: 0
+	module worklib.OR2X2:v
+		errors: 0, warnings: 0
+	module worklib.OR3X1:v
+		errors: 0, warnings: 0
+	module worklib.XOR2X2:v
+		errors: 0, warnings: 0
+file: routed.v
+	module worklib.reset_sync:v
+		errors: 0, warnings: 0
+	module worklib.controller:v
+		errors: 0, warnings: 0
+	module worklib.acs_pmu:v
+		errors: 0, warnings: 0
+	module worklib.re_bank:v
+		errors: 0, warnings: 0
+	module worklib.decision:v
+		errors: 0, warnings: 0
+	module worklib.bmu:v
+		errors: 0, warnings: 0
+	module worklib.result_bank:v
+		errors: 0, warnings: 0
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.INVX2:v <0x2674e88e>
+			streams:   0, words:     0
+		worklib.CLKAND2X2:v <0x319d8709>
+			streams:   0, words:     0
+		worklib.ICGX4:v <0x2929f421>
+			streams:   3, words:   561
+		worklib.AND3X2:v <0x4b926e97>
+			streams:   0, words:     0
+		worklib.AOI221X1:v <0x3fc1aa82>
+			streams:   0, words:     0
+		worklib.NAND3X1:v <0x420c1a28>
+			streams:   0, words:     0
+		worklib.AOI22X2:v <0x3612ee5c>
+			streams:   0, words:     0
+		worklib.AOI21X2:v <0x53b55d26>
+			streams:   0, words:     0
+		worklib.OR2X1:v <0x53fdfa27>
+			streams:   0, words:     0
+		worklib.CLKXOR2X1:v <0x118962e7>
+			streams:   0, words:     0
+		worklib.NOR3X1:v <0x5bf0fa2c>
+			streams:   0, words:     0
+		worklib.OAI221X1:v <0x7bf0c3ec>
+			streams:   0, words:     0
+		worklib.NAND3X2:v <0x40dc9bb4>
+			streams:   0, words:     0
+		worklib.XOR2X2:v <0x1ad4c93d>
+			streams:   0, words:     0
+		worklib.DFFRX4:v <0x0f8682ba>
+			streams:   3, words:   619
+		worklib.AOI21X1:v <0x5165dcba>
+			streams:   0, words:     0
+		worklib.OR2X2:v <0x214dac96>
+			streams:   0, words:     0
+		worklib.MX2X1:v <0x1bf6adcf>
+			streams:   0, words:     0
+		worklib.NOR2X4:v <0x08ec57bd>
+			streams:   0, words:     0
+		worklib.NOR3X2:v <0x3b47e235>
+			streams:   0, words:     0
+		worklib.AND2X1:v <0x2ddbc590>
+			streams:   0, words:     0
+		worklib.NOR2X2:v <0x3962d356>
+			streams:   0, words:     0
+		worklib.AOI211X1:v <0x15c8d7d3>
+			streams:   0, words:     0
+		worklib.CLKINVX1:v <0x66dccc92>
+			streams:   0, words:     0
+		worklib.OAI22X1:v <0x1b4ccd7a>
+			streams:   0, words:     0
+		worklib.NOR2X1:v <0x6508fad8>
+			streams:   0, words:     0
+		worklib.OR3X1:v <0x6f3377b1>
+			streams:   0, words:     0
+		worklib.NAND2X1:v <0x19e3f6eb>
+			streams:   0, words:     0
+		worklib.AOI22X1:v <0x7c511ce0>
+			streams:   0, words:     0
+		worklib.OAI222X1:v <0x796cab4e>
+			streams:   0, words:     0
+		worklib.AOI222X1:v <0x09b8048c>
+			streams:   2, words:  1031
+		worklib.OAI21X1:v <0x49588f6d>
+			streams:   0, words:     0
+		worklib.OAI211X1:v <0x5585b685>
+			streams:   0, words:     0
+		worklib.DFFSX1:v <0x593bcb6e>
+			streams:   3, words:   632
+		worklib.DFFSX4:v <0x30d82dc6>
+			streams:   3, words:   632
+		worklib.DFFRX1:v <0x0a22f56c>
+			streams:   3, words:   619
+		worklib.BUFX2:v <0x7ab8b41c>
+			streams:   0, words:     0
+		worklib.AND2X2:v <0x53c4ac4b>
+			streams:   0, words:     0
+		worklib.CLKBUFX8:v <0x2003b8b5>
+			streams:   0, words:     0
+		worklib.DLY1X4:v <0x64466fe0>
+			streams:   0, words:     0
+		worklib.DFFRX1:v <0x5288400f>
+			streams:   3, words:   619
+		worklib.reset_sync:v <0x5872f1c5>
+			streams:   0, words:     0
+		worklib.viterbi_top:v <0x48768b9b>
+			streams:   0, words:     0
+		worklib.tb:sv <0x492d6a99>
+			streams:   4, words: 25519
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                   Instances  Unique
+		Modules:                 159      49
+		Registers:                57      27
+		Scalar wires:            222       -
+		Expanded wires:           16       1
+		Always blocks:            36       6
+		Initial blocks:            1       1
+		Cont. assignments:        38      48
+		Pseudo assignments:        1       -
+		Assertions:                3       3
+		Process Clocks:           33       4
+		Simulation timescale:  100fs
+	Writing initial simulation snapshot: worklib.tb:sv
+Loading snapshot worklib.tb:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+T3 frames=          1 n=         43
+UNIQUE input=1024 output=246
+PASS frames=       1024 max=         43 sum=      44032
+Simulation complete via $finish(1) at time 162047132200 FS + 0
+./power_tb.sv:199         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 19, 2026 at 16:21:49 +07  (total: 00:00:01)

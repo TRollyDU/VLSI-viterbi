@@ -1,0 +1,637 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.19-s058_1, built Thu Apr 4 09:59:17 PDT 2024
+Options:	-stylus -no_gui -files ../power.tcl 
+Date:		Sat Dec 19 16:21:50 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[16:21:50.445817] Configured Lic search path (21.01-s002): 5280@192.168.32.10
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP.
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+[INFO] Loading Pegasus 24.11 fill procedures
+**WARN: Tk package not loaded. The Pegasus fill DRC monitor is disabled.
+#@ Processing -files option
+@innovus 1> source ../power.tcl
+#@ Begin verbose source (pre): source ../power.tcl
+@@file 1: set_multi_cpu_usage -local_cpu 2
+@@file 2: read_db database
+#% Begin load design ... (date=12/19 16:22:11, mem=680.8M)
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+AAE_INFO: switching -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+Set Default Input Pin Transition as 0.1 ps.
+Set Using Default Delay Limit as 1000.
+Set Default Input Pin Transition as 0.1 ps.
+Loading design 'viterbi_top' saved by 'Innovus' '21.19-s058_1' on 'Sat Dec 19 16:21:47 2026'.
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading ss timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_ss_1.62_125_nldm.lib.
+Read 112 cells in library sky130_ss_1.62_125.
+Library reading multithread flow ended.
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading ff timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_ff_1.98_0_nldm.lib.
+Read 112 cells in library sky130_ff_1.98_0.
+Library reading multithread flow ended.
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/sky130_scl_9T.tlef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/sky130_scl_9T.lef ...
+Set DBUPerIGU to M2 pitch 460.
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/sky130_scl_9T_phyCells.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/antenna.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/antenna.1.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/antenna.2.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/antenna.3.lef ...
+
+Loading LEF file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/lef/antenna.4.lef ...
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viewDefinition.tcl
+% Begin Load netlist data ... (date=12/19 16:22:12, mem=702.9M)
+*** Begin netlist parsing (mem=982.2M) ***
+Created 112 new cells from 2 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/vbin/viterbi_top.v.bin'
+Reading binary database version 2 in multi-threaded mode
+
+*** Memory Usage v#1 (Current mem = 1002.211M, initial mem = 486.113M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1002.2M) ***
+% End Load netlist data ... (date=12/19 16:22:12, total cpu=0:00:00.0, real=0:00:00.0, peak res=708.7M, current mem=708.7M)
+Set top cell to viterbi_top.
+Hooked 224 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell viterbi_top ...
+*** Netlist is unique.
+** info: there are 244 modules.
+** info: there are 150 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 1015.629M, initial mem = 486.113M) ***
+*info: set bottom ioPad orient R0
+Adjusting Core to Bottom to: 0.4600.
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+Loading preference file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/gui.pref.tcl ...
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading tt timing library /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/lib/sky130_tt_1.8_25_nldm.lib.
+Read 112 cells in library sky130_tt_1.8_25.
+Library reading multithread flow ended.
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+Reading floorplan file - /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.fp.gz (mem = 1290.1M).
+% Begin Load floorplan data ... (date=12/19 16:22:13, mem=1005.1M)
+*info: reset 207 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 59340 46970)
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.22 defined in technology file in preferred direction.
+Generated pitch 0.615 in met4 is different from 0.69 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.69 defined in technology file in preferred direction.
+ ... processed partition successfully.
+ ... processed partition successfully.
+ ... processed partition successfully.
+ ... processed partition successfully.
+ ... processed partition successfully.
+ ... processed partition successfully.
+Reading binary special route file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.fp.spr.gz (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:21:45 2026, version: 1)
+Convert 0 swires and 0 svias from compressed groups
+64 swires and 148 svias were compressed
+64 swires and 148 svias were decompressed from small or sparse groups
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1006.3M, current mem=1006.3M)
+Reading partition pin assignment from the file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.fp.ptn.
+Reading pin assignment for the partition decision.
+Partition decision: 16 pins processed.
+Reading pin assignment for the partition re_bank.
+Partition re_bank: 17 pins processed.
+Reading pin assignment for the partition acs_pmu.
+Partition acs_pmu: 18 pins processed.
+Reading pin assignment for the partition bmu.
+Partition bmu: 26 pins processed.
+Reading pin assignment for the partition result_bank.
+Partition result_bank: 20 pins processed.
+Set (u_dec) in fence {(29.4400000000 , 0.4500000000) (40.9400000000 , 21.6100000000)}
+Set (u_re) in fence {(40.9400000000 , 21.6500000000) (59.3400000000 , 46.9500000000)}
+Set (u_pm) in fence {(15.6400000000 , 21.6200000000) (40.4800000000 , 46.9200000000)}
+Set (u_bmu) in fence {(0.0000000000 , 29.5400000000) (13.3400000000 , 46.5600000000)}
+Set (u_ou) in fence {(40.9400000000 , 0.3900000000) (59.3400000000 , 21.5500000000)}
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Delete all existing relative floorplan constraints.
+% End Load floorplan data ... (date=12/19 16:22:14, total cpu=0:00:00.1, real=0:00:01.0, peak res=1006.7M, current mem=1006.7M)
+Reading congestion map file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.route.congmap.gz ...
+% Begin Load SymbolTable ... (date=12/19 16:22:14, mem=1006.8M)
+% End Load SymbolTable ... (date=12/19 16:22:14, total cpu=0:00:00.0, real=0:00:00.0, peak res=1007.0M, current mem=1007.0M)
+Loading place ...
+% Begin Load placement data ... (date=12/19 16:22:14, mem=1006.4M)
+Reading placement file - /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:21:46 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** Checked 2 GNC rules.
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=1293.1M) ***
+Total net length = 3.704e+03 (1.721e+03 1.982e+03) (ext = 5.399e+02)
+% End Load placement data ... (date=12/19 16:22:14, total cpu=0:00:00.0, real=0:00:00.0, peak res=1007.0M, current mem=1007.0M)
+Reading PG file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.pg.gz, version#2, (Created by Innovus v21.19-s058_1 on       Sat Dec 19 16:21:45 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:01.0 mem=1290.1M) ***
+% Begin Load routing data ... (date=12/19 16:22:15, mem=1007.2M)
+Reading routing file - /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.route.gz.
+Reading Innovus routing data (Created by Innovus v21.19-s058_1 on Sat Dec 19 16:21:46 2026 Format: 20.1) ...
+*** Total 204 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1290.1M) ***
+% End Load routing data ... (date=12/19 16:22:15, total cpu=0:00:00.0, real=0:00:00.0, peak res=1008.5M, current mem=1007.6M)
+TAT_INFO: restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1293.1M) ***
+Reading dirtyarea snapshot file /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.db.da.gz (Create by Innovus v21.19-s058_1 on Sat Dec 19 16:21:46 2026, version: 6).
+Change floorplan default-technical-site to 'CoreSite'.
+Loading preRoute extraction data from directory '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/extraction/' ...
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Loading preRoute extracted patterns from file '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top.techData.gz' ...
+Completed (cpu: 0:00:00.4 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ss_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/mmmc/rc/qrcTechFile_RCgen'
+ 
+ Analysis View: tt_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/mmmc/rc/qrcTechFile_RCgen'
+ 
+ Analysis View: ff_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/mmmc/rc/qrcTechFile_RCgen'
+Initializing multi-corner resistance tables ...
+Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/19 16:22:16, mem=1034.8M)
+source /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/viterbi_top_power_constraints.tcl
+% End Load power constraints ... (date=12/19 16:22:16, total cpu=0:00:00.0, real=0:00:00.0, peak res=1034.9M, current mem=1034.9M)
+% Begin load AAE data ... (date=12/19 16:22:16, mem=1090.5M)
+**WARN: (IMPESI-3505):	set_db delaycal_eng_taskCompressionMode 2 (default=2) will be obsoleted along with its sgs2set equivalent.  This parameter will continue to be supported in the current release, but will be removed in the next major release of the software.
+AAE DB initialization (MEM=1405.98 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/19 16:22:17, total cpu=0:00:00.6, real=0:00:01.0, peak res=1095.8M, current mem=1095.8M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+#% End load design ... (date=12/19 16:22:17, total cpu=0:00:04.2, real=0:00:06.0, peak res=1122.5M, current mem=1096.2M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPESI-3505          1  set_db delaycal_eng_%s (default=%s) will...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+*** Message Summary: 7 warning(s), 0 error(s)
+
+@@file 3: set_analysis_view -setup {ss_view tt_view} -hold ff_view
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Completed (cpu: 0:00:00.0 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: ss_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/mmmc/rc/qrcTechFile_RCgen'
+ 
+ Analysis View: tt_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/mmmc/rc/qrcTechFile_RCgen'
+ 
+ Analysis View: ff_view
+    RC-Corner Name        : rc
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel medium)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel medium)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 	[Derived from postRoute_xcap (effortLevel medium)]
+    RC-Corner Technology file: '/home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/mmmc/rc/qrcTechFile_RCgen'
+Initializing multi-corner resistance tables ...
+Reading timing constraints file '/tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/.mmmcal87k2/modes/cons/cons.sdc' ...
+Current (total cpu=0:00:25.4, real=0:00:28.0, peak res=1122.5M, current mem=1074.8M)
+viterbi_top
+Multithreaded Timing Analysis is initialized with 2 threads
+ (File /tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/.mmmcal87k2/modes/cons/cons.sdc, Line 110).
+
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:00.0, peak res=1171.5M, current mem=1171.5M)
+Current (total cpu=0:00:25.6, real=0:00:28.0, peak res=1171.5M, current mem=1171.5M)
+Current (total cpu=0:00:25.7, real=0:00:28.0, peak res=1173.8M, current mem=1173.8M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1175.6M, current mem=1175.6M)
+Current (total cpu=0:00:25.8, real=0:00:28.0, peak res=1175.6M, current mem=1175.6M)
+Current (total cpu=0:00:25.8, real=0:00:28.0, peak res=1175.6M, current mem=1175.6M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1177.5M, current mem=1177.5M)
+Current (total cpu=0:00:25.9, real=0:00:28.0, peak res=1177.5M, current mem=1177.5M)
+Current (total cpu=0:00:25.9, real=0:00:28.0, peak res=1177.5M, current mem=1177.5M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1179.3M, current mem=1179.3M)
+Current (total cpu=0:00:26.0, real=0:00:28.0, peak res=1179.3M, current mem=1179.3M)
+Total number of combinational cells: 85
+Total number of sequential cells: 24
+Total number of tristate cells: 3
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFX16 BUFX2 BUFX4 BUFX8 CLKBUFX2 CLKBUFX4 CLKBUFX8
+Total number of usable buffers: 7
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 INVX1 CLKINVX2 CLKINVX4 CLKINVX8 INVX16 INVX2 INVX4 INVX8
+Total number of usable inverters: 9
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X4 DLY4X4
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@@file 4: set_interactive_constraint_modes {cons}
+@@file 5: set_propagated_clock [all_clocks]
+@@file 6: set_db timing_analysis_type ocv
+@@file 7: set_db timing_analysis_cppr both
+@file 8: foreach corner {ss_dc ff_dc tt_dc} {
+ set_timing_derate -delay_corner $corner -early 0.95
+ set_timing_derate -delay_corner $corner -late 1.05
+}
+@@file 12: set_db extract_rc_engine post_route
+@@file 13: set_db extract_rc_effort_level medium
+@@file 14: extract_rc
+#create default rule from bind_ndr_rule rule=0x7f138be7c270 0x7f136bcbf538
+#num needed restored net=0
+#need_extraction net=0 (total=207)
+#Extract in post route mode
+#Finish check_net_pin_list step Enter extract_rc_in_nr_cmd
+#Fast data preparation for tQuantus.
+#Start routing data preparation on Sat Dec 19 16:22:18 2026
+#
+#WARNING (NRDB-2040) Rule LEF_DEFAULT doesn't specify any vias that satisfy all of the area rules for layer met3 
+# met1         H   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met2         V   Track-Pitch = 0.4600    Line-2-Via Pitch = 0.3400
+# met3         H   Track-Pitch = 0.6100    Line-2-Via Pitch = 0.6100
+# met4         V   Track-Pitch = 0.6150    Line-2-Via Pitch = 0.6150
+# met5         H   Track-Pitch = 3.6600    Line-2-Via Pitch = 3.2000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer met3's pitch = 0.6150.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1195.04 (MB), peak = 1195.04 (MB)
+#Start routing data preparation on Sat Dec 19 16:22:18 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.980.
+#Voltage range [0.000 - 1.980] has 205 nets.
+#Voltage range [1.620 - 1.980] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Bottom routing layer index=1(met1), bottom routing layer for shielding=1(met1), bottom shield layer=1(met1)
+#shield_bottom_stripe_layer=1(met1), shield_top_stripe_layer=5(met5)
+#pin_access_rlayer=2(met2)
+#shield_top_dpt_rlayer=-1 top_rlayer=5 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer met3's pitch = 0.6150.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1203.09 (MB), peak = 1203.09 (MB)
+#
+#Start tQuantus RC extraction...
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner rc /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 (real) 
+#(i=5, n=5 1000)
+#metal1 -> met1 (1)
+#metal2 -> met2 (2)
+#metal3 -> met3 (3)
+#metal4 -> met4 (4)
+#metal5 -> met5 (5)
+#SADV-On
+# Corner(s) : 
+#rc [25.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 25.000000
+# Ref. Temp   : 25.000000
+#SADV-Off
+#
+#layer[5] tech width 1600 != ict width 800.0
+#
+#layer[5] tech spc 1600 != ict spc 800.0
+#total pattern=35 [5, 90]
+#Reading previously stored rc_model file ( /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/work/check01/hard/signoff/A0/database/libs/misc/rc_model.bin ) ...
+#found CAPMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen
+#found RESMODEL /home/tdung_k68/Desktop/PhDung/check_1912a/viterbi_project_v2_0_final/qrc/qrcTechFile_RCgen 25.000000 
+#number model r/c [1,1] [5,90] read
+#0 rcmodel(s) requires rebuild
+#Build RC corners: cpu time = 00:00:00, elapsed time = 00:00:01, memory = 1209.66 (MB), peak = 1210.98 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.02 (MB)
+#Total memory = 1209.68 (MB)
+#Peak memory = 1210.98 (MB)
+#Using multithreading with 2 threads.
+#begin processing metal fill model file
+#end processing metal fill model file
+#Length limit = 200 pitches
+#opt mode = 2
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#2x2 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Extract 1 hboxes with 2 threads on machine with  1.50GHz 512KB Cache 48CPU...
+#Process 0 special clock nets for rc extraction
+#Total 173 nets were built. 0 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =    13.77 (MB), total memory =  1224.83 (MB), peak memory =  1224.83 (MB)
+#Register nets and terms for rcdb /tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/nr26313_e40cy0.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1225.84 (MB), peak = 1225.86 (MB)
+#RC Statistics: 723 Res, 310 Ground Cap, 115 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.06, Avg V/H Edge Length: 828.21 (280), Avg L-Edge Length: 9505.74 (376)
+#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/nr26313_e40cy0.rcdb.d.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 900 nodes, 727 edges, and 230 xcaps
+#cpu time = 00:00:00, elapsed time = 00:00:01, memory = 1224.16 (MB), peak = 1228.23 (MB)
+Restoring parasitic data from file '/tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/nr26313_e40cy0.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 1595.543M)
+Following multi-corner parasitics specified:
+	/tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/nr26313_e40cy0.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell viterbi_top has rcdb /tmp/innovus_temp_26313_edabk_tdung_k68_G17XYP/nr26313_e40cy0.rcdb.d specified
+Cell viterbi_top, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.6 real: 0:00:00.0 mem: 1595.543M)
+#
+#Restore RCDB.
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:02
+#Increased memory = 21.38 (MB)
+#Total memory = 1224.47 (MB)
+#Peak memory = 1228.23 (MB)
+#
+#0 inserted nodes are removed
+#Restored 0 tie nets, 0 tie snets, 0 partial nets
+#Start Inst Signature in MT(0)
+#Start Net Signature in MT(14450545)
+#Calculate SNet Signature in MT (32498157)
+#Run time and memory report for RC extraction:
+#RC extraction running on  1.50GHz 512KB Cache 48CPU.
+#Run Statistics for snet signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.71/2, scale score = 0.85.
+#    Increased memory =     0.01 (MB), total memory =  1230.76 (MB), peak memory =  1235.23 (MB)
+#Run Statistics for Net Final Signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  1230.75 (MB), peak memory =  1235.23 (MB)
+#Run Statistics for Net launch:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.95/2, scale score = 0.97.
+#    Increased memory =     0.01 (MB), total memory =  1230.75 (MB), peak memory =  1235.23 (MB)
+#Run Statistics for Net init_dbsNet_slist:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  1230.73 (MB), peak memory =  1235.23 (MB)
+#Run Statistics for net signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.85/2, scale score = 0.92.
+#    Increased memory =     0.02 (MB), total memory =  1230.75 (MB), peak memory =  1235.23 (MB)
+#Run Statistics for inst signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 , scale factor =  1.68/2, scale score = 0.84.
+#    Increased memory =    -0.03 (MB), total memory =  1230.73 (MB), peak memory =  1235.23 (MB)
+@file 15: foreach view {ss_view tt_view ff_view} {
+ if {$view eq "ff_view"} {set m -early} else {set m -late}
+ redirect -file reports/reload_$view.rpt {report_timing $m -view $view -max_paths 20}
+}
+@@file 19: redirect -file reports/reload_check.rpt {check_timing -verbose}
+@file 20: puts RELOAD_OK
+RELOAD_OK
+@@file 21: read_activity_file -format VCD -scope tb/dut activity.vcd
+clk(280MHz) CK: assigning clock clk to net clk
+Parsing VCD file activity.vcd
+
+Starting Reading VCD variables
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT)
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 10%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 20%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 30%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 40%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 50%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 60%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 70%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 80%
+2026-Dec-19 16:22:23 (2026-Dec-19 09:22:23 GMT): 90%
+
+Finished Reading VCD variables
+2026-Dec-19 16:22:24 (2026-Dec-19 09:22:24 GMT)
+   With this vcd command,  2395020 value changes and 0.000162046 second
+simulation time were counted for power consumption calculation.
+
+  Filename (activity)                    : activity.vcd
+  Names in file that matched to design   : 338/341
+  Annotation coverage for this file
+   (Unique nets matched/Total nets)       : 202/202 = 100%
+
+  3 nets were found in the VCD file(s) but were not in
+  the design.  These nets are not reported because
+  'set_power_analysis_mode' -report_missing_nets' is set to false
+(default).
+
+  Total annotation coverage for all files of type VCD: 202/202 = 100%
+  Percent of VCD annotated nets with zero toggles: 0/202 = 0%
+
+'read_activity_file' finished successfully.
+@file 22: foreach view {ss_view tt_view ff_view} {
+    redirect -file reports/power_$view.rpt {report_power -view $view}
+}
+@file 25: puts POWER_DONE
+POWER_DONE
+@file 26: exit 0
+
+*** Memory Usage v#1 (Current mem = 1800.156M, initial mem = 486.113M) ***
+*** Message Summary: 7 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:32.8, real=0:00:35.0, mem=1800.2M) ---
+

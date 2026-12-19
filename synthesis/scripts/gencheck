@@ -1,0 +1,11 @@
+set -eu
+f=""
+
+cd $1
+genus -batch -files ../check_genus.tcl >genus_link.log 2>&1 </dev/null
+grep '^GENUS_LINK_OK' genus_link.log
+mkdir -p genus_sim
+cd genus_sim
+cp ../oracle.hex .
+xrun -64bit -v200x +define+GATE $f ../tb_top.sv ../cells.v ../genus_net.v +N=65536 >genus_check.log 2>&1 </dev/null
+grep '^PASS' genus_check.log

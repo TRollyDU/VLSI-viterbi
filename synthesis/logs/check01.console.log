@@ -1,0 +1,28 @@
++ bash front.sh
+{"received_words": 65536, "clean_bytes": 256, "codebook_checks": 65536, "initial_state": 0, "tail_required": false, "endpoint": "minimum metric; tie S0/S1/S2/S3", "predecessor_tie": "A", "endpoint_counts": [29056, 18560, 8960, 8960]}
+UNIQUE input=16 output=15
+PASS frames=         16 max=         43 sum=        688
+FCOV decode=100.000000 reset=100.000000
+UNIQUE input=65536 output=256
+PASS frames=      65536 max=         43 sum=    2818048
+SYNTH_OK
+SYNTH_OK
+SYNTH_OK
+SYNTH_OK
+SYNTH_OK
+SYNTH_OK
+SYNTH_OK
+ECO acs_pmu 0934550d546e
+ECO re_bank fce1bbd19058
+ECO decision 97a793dad1db
+ECO bmu 5447dd9c53e5
+ECO result_bank 710cbd6a3ad5
+ECO controller 15bfec8fdbe6
+ECO reset_sync f61e389af800
+WRAPPER hard/A0 5
+blocks/aspd1 19 instances
+blocks/aspd5 10 instances
+blocks/aspl2 26 instances
+blocks/aspn3 11 instances
+blocks/aspx0 39 instances
+hard/A0 45 instances

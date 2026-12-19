@@ -1,0 +1,793 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb/dut/u_reset
+=== Design Unit: work.reset_sync
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/u_reset
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/reset_sync.v
+------------------------------------IF Branch------------------------------------
+    12                                        27     Count coming in to IF
+    12              1                         12     
+    15              1                         15     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/u_reset --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/reset_sync.v
+    11              1                         27     
+    13              1                         12     
+    14              1                         12     
+    16              1                         15     
+    17              1                         15     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          8         8         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/u_reset --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =          4 
+Toggled Node Count   =          4 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (8 of 8 bins)
+
+=================================================================================
+=== Instance: /tb/dut/u_ctrl
+=== Design Unit: work.controller
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         4         4         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/u_ctrl
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/controller.v
+------------------------------------IF Branch------------------------------------
+    47                                   2883691     Count coming in to IF
+    47              1                         12     
+    49              1                    2883679     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    60                                   2883701     Count coming in to IF
+    60              1                         16     
+    63              1                    2883685     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     46        46         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb/dut/u_ctrl --
+
+  File ../rtl/controller.v
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=0) (addr == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=1) (addr == 1)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=2) (addr == 2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=3) (addr == 3)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=4) (addr == 4)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=5) (addr == 5)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=6) (addr == 6)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1 (GI=7) (addr == 7)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       38 Item    1  (col[3] & col[2])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       39 Item    1  (col == 8)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       41 Item    1  (col[3] | shift)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       42 Item    1  (col[3] & col[0])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       43 Item    1  (col[3] & col[1])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       50 Item    1  (advance && |({trace_i[2],trace_i[3],trace_i[4],0,trace_i[1],trace_i[5],trace_i[0],0} & hit_o))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       54 Item    1  (publish_o || (idle && ~enable_i))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       55 Item    1  (hit_o[3] && trace_i[0])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       56 Item    1  (take ~| col[3])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       57 Item    1  ((~col[3] && hit_o[4]) && ~trace_i[5])
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       67 Item    1  (((publish_o || idle) || last) || terminal)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       68 Item    1  ((advance && col[1]) || (idle && enable_i))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       69 Item    1  ((advance && col[0]) || last)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       70 Item    1  ((win_o || waiting) || (advance && (col[2] ~^ (col[1] & ~col[0]))))
+Expression totals: 6 of 6 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      29        29         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/u_ctrl --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/controller.v
+    31              1                    2883684     
+    34       1 (GI=0)                    2883684     
+    34       1 (GI=1)                    2883684     
+    34       1 (GI=2)                    2883684     
+    34       1 (GI=3)                    2883684     
+    34       1 (GI=4)                    2883684     
+    34       1 (GI=5)                    2883684     
+    34       1 (GI=6)                    2883684     
+    34       1 (GI=7)                    2883684     
+    38              1                    2883684     
+    39              1                    2883684     
+    41              1                    2883684     
+    42              1                    2883684     
+    43              1                    2883684     
+    46              1                    2883691     
+    48              1                         12     
+    50              1                    2883679     
+    54              1                     786456     
+    55              1                    1048609     
+    56              1                    3670137     
+    57              1                    3580352     
+    59              1                    2883701     
+    61              1                         16     
+    62              1                         16     
+    64              1                    2883685     
+    67              1                    2883685     
+    68              1                    2883685     
+    69              1                    2883685     
+    70              1                    2883685     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         76        76         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/u_ctrl --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         38 
+Toggled Node Count   =         38 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (76 of 76 bins)
+
+=================================================================================
+=== Instance: /tb/dut/u_bmu
+=== Design Unit: work.bmu
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/u_bmu
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/bmu.v
+------------------------------------IF Branch------------------------------------
+    28                                   2703471     Count coming in to IF
+    28              1                         12     
+    31              1                    2703459     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       6         6         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/u_bmu --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/bmu.v
+    19              1                    2949222     
+    27              1                    2703471     
+    29              1                         12     
+    30              1                         12     
+    32              1                    2703459     
+    33              1                    2703459     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         54        54         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/u_bmu --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         27 
+Toggled Node Count   =         27 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (54 of 54 bins)
+
+=================================================================================
+=== Instance: /tb/dut/u_pm
+=== Design Unit: work.acs_pmu
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        17        17         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/u_pm
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/acs_pmu.v
+------------------------------------IF Branch------------------------------------
+    30                                   2392147     Count coming in to IF
+    30              1                         12     
+    32              1                    2392135     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                   2392135     Count coming in to IF
+    33              1                     458766     
+    33              2                    1933369     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   3879377     Count coming in to IF
+    37              1                    1853997     
+    37              2                    2025380     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    38                                   3879377     Count coming in to IF
+    38              1                    1853997     
+    38              2                    2025380     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                   6541294     Count coming in to IF
+    51              1                    2536647     
+    51              2                    4004647     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                   2877327     Count coming in to IF
+    55              1                         12     
+    59              1                     458766     
+    63              1                    2418549     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    64                                   2418549     Count coming in to IF
+    64              1                    1209343     
+    64              2                    1209206     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    65                                   2418549     Count coming in to IF
+    65              1                    1209343     
+    65              2                    1209206     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      6         6         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb/dut/u_pm --
+
+  File ../rtl/acs_pmu.v
+----------------Focused Expression View-----------------
+Line       33 Item    1  (seed_i? 1'b0: parity_i)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       39 Item    1  (rx_i ^ q_o)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       43 Item    1  (nu & nc)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      20        20         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/u_pm --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/acs_pmu.v
+    29              1                    2392147     
+    31              1                         12     
+    33              1                    2392135     
+    37              1                    3879379     
+    38              1                    3879379     
+    39              1                    2883685     
+    43              1                    3689065     
+    49              1                    4400507     
+    50              1                    6541296     
+    52              1                    7007751     
+    54              1                    2877327     
+    56              1                         12     
+    57              1                         12     
+    58              1                         12     
+    60              1                     458766     
+    61              1                     458766     
+    62              1                     458766     
+    64              1                    2418549     
+    65              1                    2418549     
+    66              1                    2418549     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         58        58         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/u_pm --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         29 
+Toggled Node Count   =         29 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (58 of 58 bins)
+
+=================================================================================
+=== Instance: /tb/dut/g_no_merge_re/u_dec
+=== Design Unit: work.decision
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        12        12         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/g_no_merge_re/u_dec
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/decision.v
+------------------------------------IF Branch------------------------------------
+    29                                   4052992     Count coming in to IF
+    29              1                    1942207     
+    29              2                    2110785     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    30                                   3651297     Count coming in to IF
+    30              1                    1653097     
+    30              2                    1998200     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                   3745057     Count coming in to IF
+    31              1                    1635886     
+    31              2                    2109171     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                   4445308     Count coming in to IF
+    32              1                    2171016     
+    32              2                    2274292     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                   5860625     Count coming in to IF
+    33              1                    2760479     
+    33              2                    3100146     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   2568270     Count coming in to IF
+    37              1                    1153622     
+    37              2                    1414648     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     33        33         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb/dut/g_no_merge_re/u_dec --
+
+  File ../rtl/decision.v
+----------------Focused Expression View-----------------
+Line       27 Item    1  ((nv & ~nc) | (v_i[1] & ~c_i[1]))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  ((nc & ~nv) | (c_i[1] & (v_i[1] ~& c_i[0])))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       29 Item    1  (q_i? lt: gt)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       30 Item    1  (q_i? (u_i[1] ~& ~nc): ((u_i == 2) && ~nc))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       31 Item    1  (q_i? ((c_i == 2) && ~nu): (c_i[1] ~& ~nu))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       32 Item    1  ((target_i[1] ^ flip_i)? cheap_c: cheap_u)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       33 Item    1  ((target_i[0] ^ parity_i)? odd_sel: even_sel)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       36 Item    1  (|a_i & nc)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       37 Item    1  (q_i? nc: (|a_i & ~nc))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       9         9         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/g_no_merge_re/u_dec --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/decision.v
+    27              1                    3729117     
+    28              1                    3790820     
+    29              1                    4052993     
+    30              1                    3651298     
+    31              1                    3745058     
+    32              1                    4445310     
+    33              1                    5860626     
+    36              1                    2280911     
+    37              1                    2568271     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         50        50         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/g_no_merge_re/u_dec --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         25 
+Toggled Node Count   =         25 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (50 of 50 bins)
+
+=================================================================================
+=== Instance: /tb/dut/g_no_merge_re/u_re
+=== Design Unit: work.re_bank
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/g_no_merge_re/u_re
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/re_bank.v
+------------------------------------IF Branch------------------------------------
+    28                                    653005     Count coming in to IF
+    28              1                         12     
+    30              1                     652993     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                    652993     Count coming in to IF
+    31              1                     259769     
+    31              2                     393224     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                    652993     Count coming in to IF
+    32              1                     259769     
+    32              2                     393224     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                    652993     Count coming in to IF
+    33              1                     259769     
+    33              2                     393224     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      9         9         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb/dut/g_no_merge_re/u_re --
+
+  File ../rtl/re_bank.v
+-----------Focused Expression View (Bimodal)------------
+Line       31 Item    1  (load_i? winner_i[0]: survivor_i)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       32 Item    1  (load_i? winner_i[1]: trace_o[7])
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       33 Item    1  (load_i? win_i: trace_o[6])
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       6         6         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/g_no_merge_re/u_re --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/re_bank.v
+    27              1                     653005     
+    29              1                         12     
+    31              1                     652993     
+    32              1                     652993     
+    33              1                     652993     
+    34              1                     652993     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         34        34         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/g_no_merge_re/u_re --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         17 
+Toggled Node Count   =         17 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (34 of 34 bins)
+
+=================================================================================
+=== Instance: /tb/dut/u_ou
+=== Design Unit: work.result_bank
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb/dut/u_ou
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/result_bank.v
+------------------------------------IF Branch------------------------------------
+    21                                     65542     Count coming in to IF
+    21              1                          6     
+    23              1                      65536     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       3         3         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut/u_ou --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/result_bank.v
+    20              1                      65542     
+    22              1                          6     
+    24              1                      65536     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         40        40         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut/u_ou --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         20 
+Toggled Node Count   =         20 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (40 of 40 bins)
+
+=================================================================================
+=== Instance: /tb/dut
+=== Design Unit: work.viterbi_top
+=================================================================================
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb/dut --
+
+  File ../rtl/viterbi_top.v
+----------------Focused Expression View-----------------
+Line       32 Item    1  (rstn & sync_n)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       1         1         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/viterbi_top.v
+    32              1                         24     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        166       166         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         83 
+Toggled Node Count   =         83 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (166 of 166 bins)
+
+
+Total Coverage By Instance (filtered view): 100.00%
+

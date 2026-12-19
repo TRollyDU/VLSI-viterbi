@@ -1,0 +1,17 @@
+edit_pin -pin {clk} -assign {2.300 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {rst_n} -assign {5.520 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {gate_i} -assign {9.200 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {load_i} -assign {12.880 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {win_i} -assign {16.100 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {survivor_i} -assign {1.380 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {winner_i[0]} -assign {2.760 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {winner_i[1]} -assign {4.600 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[7]} -assign {5.980 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[6]} -assign {7.820 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[5]} -assign {9.200 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[4]} -assign {10.580 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[3]} -assign {12.420 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[2]} -assign {13.800 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[1]} -assign {15.640 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {trace_o[0]} -assign {17.020 25.300} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
+edit_pin -pin {synced_i} -assign {7.360 0.000} -layer met2 -pin_depth 0.46 -pin_width 0.18 -snap track -fixed_pin true
