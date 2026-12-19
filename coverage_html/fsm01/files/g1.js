@@ -1,0 +1,2 @@
+var g_data = {"12":{"pr":"/tb","ty":2,"dui":1,"dun":"work.tb","cvgs":[{"h":["\\/tb/dec ",2,1,18,13],"sc":[1,19],"cov":[65795,65795,100.00],"opts":{"goal":"100","per_instance":"true"}},{"h":["/tb/decode_cg",1,1,13],"sc":[1,8],"cov":[65795,65795,100.00],"opts":{"goal":"100"}},{"h":["\\/tb/resets ",2,1,25,23],"sc":[1,20],"cov":[6,6,100.00],"opts":{"goal":"100","per_instance":"true"}},{"h":["/tb/reset_cg",1,1,23],"sc":[1,15],"cov":[6,6,100.00],"opts":{"goal":"100"}}]}};
+processCovergroupsData(g_data);

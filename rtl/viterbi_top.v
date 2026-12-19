@@ -1,8 +1,4 @@
-// A word is captured at E1 with USE_IU, otherwise hold the bus until done.
-module viterbi_top #(
-    parameter USE_IU = 1,
-    parameter MERGE_RE = 0
-) (
+module viterbi_top (
     // Request and input
     input wire clk,
     input wire rstn,
@@ -18,8 +14,6 @@ module viterbi_top #(
     wire [7:0] hit, trace;
     wire [1:0] a, c, u, v;
     wire parity, rx, flip, q;
-    wire [1:0] winner;
-    wire survivor;
     wire [15:0] frame;
     wire reset_n;
 
@@ -46,19 +40,14 @@ module viterbi_top #(
         .done_o(output_done)
     );
 
-    generate
-        if (USE_IU) begin : g_use_iu
-            iu u_iu (
-                .clk(clk),
-                .rst_n(reset_n),
-                .capture_i(capture),
-                .data_i(input_data),
-                .frame_o(frame)
-            );
-        end else begin : g_no_use_iu
-            assign frame = input_data;
-        end
-    endgenerate
+    iu u_iu (
+        .clk(clk),
+        .rst_n(reset_n),
+        .capture_i(capture),
+        .data_i(input_data),
+        .frame_o(frame)
+    );
+
 
     bmu u_bmu (
         .clk(clk),
@@ -84,50 +73,23 @@ module viterbi_top #(
         .flip_o(flip)
     );
 
-    generate
-        if (MERGE_RE) begin : g_merge_re
-            decision_re u_comb (
-                .clk(clk),
-                .rst_n(reset_n),
-                .gate_i(gate),
-                .load_i(load),
-                .win_i(win),
-                .a_i(a),
-                .c_i(c),
-                .u_i(u),
-                .v_i(v),
-                .target_i({trace[6],trace[7]}),
-                .q_i(q),
-                .flip_i(flip),
-                .parity_i(parity),
-                .trace_o(trace)
-            );
-        end else begin : g_no_merge_re
-            decision u_dec (
-                .a_i(a),
-                .c_i(c),
-                .u_i(u),
-                .v_i(v),
-                .target_i({trace[6],trace[7]}),
-                .q_i(q),
-                .flip_i(flip),
-                .parity_i(parity),
-                .winner_o(winner),
-                .survivor_o(survivor)
-            );
+    decision_re u_comb (
+        .clk(clk),
+        .rst_n(reset_n),
+        .gate_i(gate),
+        .load_i(load),
+        .win_i(win),
+        .a_i(a),
+        .c_i(c),
+        .u_i(u),
+        .v_i(v),
+        .target_i({trace[6],trace[7]}),
+        .q_i(q),
+        .flip_i(flip),
+        .parity_i(parity),
+        .trace_o(trace)
+    );
 
-            re_bank u_re (
-                .clk(clk),
-                .rst_n(reset_n),
-                .gate_i(gate),
-                .load_i(load),
-                .win_i(win),
-                .winner_i(winner),
-                .survivor_i(survivor),
-                .trace_o(trace)
-            );
-        end
-    endgenerate
 
     result_bank u_ou (
         .clk(clk),

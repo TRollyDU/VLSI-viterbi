@@ -1,0 +1,110 @@
+Coverage Report Summary Data by instance
+
+=================================================================================
+=== Instance: /tb/dut/u_reset
+=== Design Unit: work.reset_sync
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+    Statements                       5         5         0   100.00%
+    Toggles                          8         8         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_ctrl
+=== Design Unit: work.controller
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        32        32         0   100.00%
+    Conditions                       2         2         0   100.00%
+    Expressions                     15        15         0   100.00%
+    FSM States                      12        12         0   100.00%
+    FSM Transitions                 28        28         0   100.00%
+    Statements                      41        41         0   100.00%
+    Toggles                         66        66         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_iu
+=== Design Unit: work.iu
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         3         3         0   100.00%
+    Statements                       3         3         0   100.00%
+    Toggles                         70        70         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_bmu
+=== Design Unit: work.bmu
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+    Statements                       6         6         0   100.00%
+    Toggles                         54        54         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_pm
+=== Design Unit: work.acs_pmu
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        17        17         0   100.00%
+    Expressions                      6         6         0   100.00%
+    Statements                      20        20         0   100.00%
+    Toggles                         58        58         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_comb/u_decision
+=== Design Unit: work.decision
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        12        12         0   100.00%
+    Expressions                     33        33         0   100.00%
+    Statements                       9         9         0   100.00%
+    Toggles                         50        50         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_comb/u_re
+=== Design Unit: work.re_bank
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         9         9         0   100.00%
+    Expressions                      9         9         0   100.00%
+    Statements                       6         6         0   100.00%
+    Toggles                         32        32         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_comb
+=== Design Unit: work.decision_re
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         58        58         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut/u_ou
+=== Design Unit: work.result_bank
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         3         3         0   100.00%
+    Statements                       3         3         0   100.00%
+    Toggles                         38        38         0   100.00%
+
+=================================================================================
+=== Instance: /tb/dut
+=== Design Unit: work.viterbi_top
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+    Statements                       1         1         0   100.00%
+    Toggles                        160       160         0   100.00%
+
+
+Total Coverage By Instance (filtered view): 100.00%
+

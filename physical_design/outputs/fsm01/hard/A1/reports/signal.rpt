@@ -1,0 +1,22 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Dec 19 22:32:11 2026
+
+Design Name: viterbi_top
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (72.2200, 71.3000)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sat Dec 19 22:32:11 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+

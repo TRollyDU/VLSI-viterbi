@@ -1,0 +1,4 @@
+view,setup_ns,hold_ns,area_um2,delta_setup_ps,delta_hold_ps,delta_area_um2
+ss,0.236,0.291,3551.706,125,62,34.279
+tt,1.608,0.198,3551.706,40,20,34.279
+ff,2.284,0.112,3551.706,4,1,34.279

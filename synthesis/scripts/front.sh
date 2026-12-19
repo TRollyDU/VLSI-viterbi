@@ -14,7 +14,7 @@ for a in A1;do
  for n in 16 65536;do
  cov=""
  if [[ $n == 65536 ]];then cov="+define+FCOV -coverage all -covdut viterbi_top -covtest $a -covoverwrite";fi
- xrun -64bit -v200x $f $cov ../tb_top.sv ../ICGX1.v ../rtl/*.v +N=$n >run$n.log 2>&1
+ xrun -64bit -v200x $f $cov ../tb_top.sv ../rtl/*.v +N=$n >run$n.log 2>&1
  grep -E "^UNIQUE|^FCOV" run$n.log
  grep -E "^PASS frames= +$n +max= +43" run$n.log
  done)

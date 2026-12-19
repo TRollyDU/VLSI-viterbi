@@ -16,18 +16,10 @@ module re_bank (
     // Recovered bits
     output reg [7:0] trace_o
 );
-    wire shift_clk;
-
-    ICGX1 u_shift (
-        .CK(clk),
-        .E(gate_i),
-        .ECK(shift_clk)
-    );
-
-    always @(posedge shift_clk or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             trace_o <= 8'b0;
-        end else begin
+        end else if (gate_i) begin
             trace_o[7] <= load_i ? winner_i[0] : survivor_i;
             trace_o[6] <= load_i ? winner_i[1] : trace_o[7];
             trace_o[5] <= load_i ? win_i : trace_o[6];

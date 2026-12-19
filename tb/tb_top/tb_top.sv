@@ -33,15 +33,8 @@ module tb;
 
     integer expected_edge;
 
-    `ifdef CHECK_FRAME
     localparam bit IU=1;
-`else
-    localparam bit IU=0;
-`endif
     viterbi_top
-`ifndef GATE
-    #(.USE_IU(IU), .MERGE_RE(0))
-`endif
     dut (
         .clk(clk),
         .rstn(rstn),
@@ -83,9 +76,24 @@ module tb;
             lim = 65536;
         end
         $readmemh("oracle.hex",oracle);
-        if ($test$plusargs("VCD")) begin
-            $dumpfile("activity.vcd");
-            $dumpvars(1,tb.dut);
+        if ($test$plusargs("DUMP")) begin
+            $dumpfile("wave.vcd");
+            $dumpvars(0,tb.dut);
+        end
+        // Abort at every busy edge, including capture and terminal selection.
+        for (j=0; j<43; j=j+1) begin
+            #1 rstn = 0;
+            #1;
+            if ({done,dout} !== 9'd0) fail("reset sweep");
+            repeat (2) @(negedge clk);
+            rstn = 1;
+            repeat (3) @(negedge clk);
+            din = 16'h5c36;
+            en = 1;
+            @(negedge clk);
+            en = 0;
+            repeat (j) @(negedge clk);
+            if (done !== 1'b0) fail("early completion before abort");
         end
         // T1
         for (j=0;j<4;j=j+1) begin
